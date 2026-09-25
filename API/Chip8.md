@@ -16,7 +16,7 @@ Construct a Chip8 instance with memory, registers and the font set initialized, 
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `run() override`
+### `run()`
 
 **Return type:** `int`
 
@@ -24,9 +24,13 @@ Run the emulator's main loop (input, timers, cycles, rendering) until the progra
 
 Implementation-defined exit code; by convention 1 signals the whole application should quit.
 
+#### Returns
+
+Implementation-defined exit code; by convention 1 signals the whole application should quit.
+
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `loadProgram(const std::string &filename) override`
+### `loadProgram(const std::string &filename)`
 
 **Return type:** `void`
 
@@ -37,9 +41,15 @@ filename
 
 Path to the ROM file to load.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `filename` | Path to the ROM file to load. |
+
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `setRenderer(SDL_Renderer *renderer) override`
+### `setRenderer(SDL_Renderer *renderer)`
 
 **Return type:** `void`
 
@@ -49,6 +59,12 @@ renderer
 
 
 SDL renderer to draw to.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `renderer` | SDL renderer to draw to. |
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
@@ -101,6 +117,12 @@ opcode
 
 The 16-bit CHIP-8 opcode to execute.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `opcode` | The 16-bit CHIP-8 opcode to execute. |
+
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
 ### `cycle()`
@@ -138,6 +160,12 @@ on
 
 True to start beeping, false to stop.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `on` | True to start beeping, false to stop. |
+
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
 ### `audioCallback(void *userdata, Uint8 *stream, int len)`
@@ -166,6 +194,14 @@ len
 
 
 Length of stream, in bytes.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `userdata` | Pointer to the owning Chip8 instance. |
+| `stream` | Destination buffer, as raw bytes. |
+| `len` | Length of stream, in bytes. |
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 

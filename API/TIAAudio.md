@@ -54,6 +54,17 @@ Desired SDL audio buffer size, in samples.
 
 True on success, false if SDL audio init or device open failed.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `freq` | Desired sample rate, in Hz. |
+| `bufferSamples` | Desired SDL audio buffer size, in samples. |
+
+#### Returns
+
+True on success, false if SDL audio init or device open failed.
+
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
 ### `close()`
@@ -88,6 +99,13 @@ value
 
 Byte value written; masked to the register's valid bits.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Register address; only the low 6 bits are used, and only 0x15..0x1A are audio registers. |
+| `value` | Byte value written; masked to the register's valid bits. |
+
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
 ### `update()`
@@ -108,6 +126,12 @@ hz
 
 
 New sample rate, in Hz.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `hz` | New sample rate, in Hz. |
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
@@ -133,6 +157,13 @@ count
 
 Number of samples to generate.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `out` | Destination buffer for count mono 16-bit samples. |
+| `count` | Number of samples to generate. |
+
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
 ### `lfsr4(uint8_t &r)`
@@ -147,6 +178,16 @@ r
 In/out: register state. 
 
 
+
+New output bit.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `r` | In/out: register state. |
+
+#### Returns
 
 New output bit.
 
@@ -167,6 +208,16 @@ In/out: register state.
 
 New output bit.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `r` | In/out: register state. |
+
+#### Returns
+
+New output bit.
+
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
 ### `lfsr9(uint16_t &r)`
@@ -184,6 +235,16 @@ In/out: register state.
 
 New output bit.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `r` | In/out: register state. |
+
+#### Returns
+
+New output bit.
+
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
 ### `pattern31(int pos)`
@@ -198,6 +259,16 @@ pos
 Position within the 31-step cycle. 
 
 
+
+True while the pattern is "high".
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `pos` | Position within the 31-step cycle. |
+
+#### Returns
 
 True while the pattern is "high".
 
@@ -230,6 +301,14 @@ audf
 
 AUDFx register value (frequency divider).
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `ch` | Channel state to update. |
+| `audc` | AUDCx register value (waveform/noise type). |
+| `audf` | AUDFx register value (frequency divider). |
+
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
 ### `callback(void *userdata, Uint8 *stream, int len)`
@@ -258,6 +337,14 @@ len
 
 
 Length of stream, in bytes.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `userdata` | Pointer to the owning TIAAudio instance. |
+| `stream` | Destination buffer, as raw bytes. |
+| `len` | Length of stream, in bytes. |
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 

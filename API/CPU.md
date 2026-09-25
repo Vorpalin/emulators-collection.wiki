@@ -14,6 +14,10 @@ Execute the next instruction.
 
 The number of cycles the executed instruction consumed.
 
+#### Returns
+
+The number of cycles the executed instruction consumed.
+
 **Source:** `src/emulators/CPU/CPU.hh`
 
 ### `reset()=0`
@@ -47,6 +51,17 @@ Address to read from.
 
 The byte value at that address.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this access. |
+| `address` | Address to read from. |
+
+#### Returns
+
+The byte value at that address.
+
 **Source:** `src/emulators/CPU/CPU.hh`
 
 ### `writeMemory(uint32_t &cycles, uint16_t address, uint8_t value)=0`
@@ -75,6 +90,14 @@ value
 
 
 Byte value to write.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this access. |
+| `address` | Address to write to. |
+| `value` | Byte value to write. |
 
 **Source:** `src/emulators/CPU/CPU.hh`
 

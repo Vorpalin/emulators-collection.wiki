@@ -16,7 +16,7 @@ Construct the bus and its owned CPU/cartridge/RIOT/TIA components.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `loadROM(std::string &filename) override`
+### `loadROM(std::string &filename)`
 
 **Return type:** `void`
 
@@ -27,9 +27,15 @@ filename
 
 Path to the ROM file to load.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `filename` | Path to the ROM file to load. |
+
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `reset() override`
+### `reset()`
 
 **Return type:** `void`
 
@@ -37,7 +43,7 @@ Reset the CPU and all attached components to their power-up state.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `readMemory(uint16_t address) override`
+### `readMemory(uint16_t address)`
 
 **Return type:** `uint8_t`
 
@@ -52,9 +58,19 @@ Full 16-bit CPU address.
 
 The byte value read.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Full 16-bit CPU address. |
+
+#### Returns
+
+The byte value read.
+
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `writeMemory(uint16_t address, uint8_t value) override`
+### `writeMemory(uint16_t address, uint8_t value)`
 
 **Return type:** `void`
 
@@ -73,9 +89,16 @@ value
 
 Byte value to write.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Full 16-bit CPU address. |
+| `value` | Byte value to write. |
+
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `tick() override`
+### `tick()`
 
 **Return type:** `void`
 
@@ -91,6 +114,10 @@ Access the TIA's current rendered frame buffer.
 
 Pointer to the pixel data (see TIA1A::frame()).
 
+#### Returns
+
+Pointer to the pixel data (see TIA1A::frame()).
+
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
 ### `frameReady() const`
@@ -98,6 +125,10 @@ Pointer to the pixel data (see TIA1A::frame()).
 **Return type:** `bool`
 
 Whether the TIA has completed a full frame.
+
+True if a new frame is ready to be displayed.
+
+#### Returns
 
 True if a new frame is ready to be displayed.
 
@@ -146,6 +177,15 @@ fire1
 
 Fire-button state for player 1.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `swcha` | Value for Port A (SWCHA), e.g. joystick directions. |
+| `swchb` | Value for Port B (SWCHB), e.g. console switches. |
+| `fire0` | Fire-button state for player 0. |
+| `fire1` | Fire-button state for player 1. |
+
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
 ### `setAudioWriteHook(std::function< void(uint16_t, uint8_t)> hook)`
@@ -158,6 +198,12 @@ hook
 
 
 Callback receiving the written address and value.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `hook` | Callback receiving the written address and value. |
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 

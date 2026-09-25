@@ -29,6 +29,13 @@ cycles
 
 Running cycle counter, incremented by this access.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address of the memory operand. |
+| `cycles` | Running cycle counter, incremented by this access. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `slo(uint16_t addr, uint32_t &cycles)`
@@ -49,6 +56,13 @@ cycles
 
 
 Running cycle counter, incremented by this access.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address of the memory operand. |
+| `cycles` | Running cycle counter, incremented by this access. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -71,6 +85,13 @@ cycles
 
 Running cycle counter, incremented by this access.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address of the memory operand. |
+| `cycles` | Running cycle counter, incremented by this access. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `sre(uint16_t addr, uint32_t &cycles)`
@@ -91,6 +112,13 @@ cycles
 
 
 Running cycle counter, incremented by this access.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address of the memory operand. |
+| `cycles` | Running cycle counter, incremented by this access. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -113,6 +141,13 @@ cycles
 
 Running cycle counter, incremented by this access.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address of the memory operand. |
+| `cycles` | Running cycle counter, incremented by this access. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `ahx(uint16_t addr, uint8_t high)`
@@ -134,6 +169,13 @@ high
 
 High byte of the effective address, used in the AND.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | High-order byte source for the unstable high-address AND. |
+| `high` | High byte of the effective address, used in the AND. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `shy(uint16_t addr)`
@@ -146,6 +188,12 @@ addr
 
 
 Effective address to write to.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address to write to. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -160,6 +208,12 @@ addr
 
 Effective address to write to.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address to write to. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `tas(uint16_t addr)`
@@ -173,6 +227,12 @@ addr
 
 Effective address to write to.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address to write to. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `xaa(uint8_t value)`
@@ -185,6 +245,12 @@ value
 
 
 Immediate operand.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Immediate operand. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -207,6 +273,13 @@ cycles
 
 Running cycle counter, incremented by this access.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address of the memory operand. |
+| `cycles` | Running cycle counter, incremented by this access. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `alr(uint8_t value)`
@@ -219,6 +292,12 @@ value
 
 
 Immediate operand.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Immediate operand. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -233,6 +312,12 @@ value
 
 Immediate operand.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Immediate operand. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `axs(uint8_t value)`
@@ -245,6 +330,12 @@ value
 
 
 Immediate operand.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Immediate operand. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -267,6 +358,13 @@ cycles
 
 Running cycle counter, incremented by this access.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Effective address of the memory operand. |
+| `cycles` | Running cycle counter, incremented by this access. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `anc(uint8_t value)`
@@ -280,6 +378,12 @@ value
 
 Immediate operand.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Immediate operand. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `CPU65(Bus *bus)`
@@ -291,9 +395,15 @@ bus
 
 Bus used for all memory reads/writes. Not owned.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `bus` | Bus used for all memory reads/writes. Not owned. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `reset() override`
+### `reset()`
 
 **Return type:** `void`
 
@@ -309,7 +419,7 @@ Reset registers, flags and the program counter (read from the reset vector) to t
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `execute() override`
+### `execute()`
 
 **Return type:** `uint32_t`
 
@@ -317,9 +427,13 @@ Fetch, decode and execute the next instruction.
 
 Number of CPU cycles consumed by the instruction.
 
+#### Returns
+
+Number of CPU cycles consumed by the instruction.
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `readMemory(uint32_t &cycles, uint16_t address) override`
+### `readMemory(uint32_t &cycles, uint16_t address)`
 
 **Return type:** `uint8_t`
 
@@ -342,9 +456,20 @@ Address to read from.
 
 The byte value at that address.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this access. |
+| `address` | Address to read from. |
+
+#### Returns
+
+The byte value at that address.
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `writeMemory(uint32_t &cycles, uint16_t address, uint8_t value) override`
+### `writeMemory(uint32_t &cycles, uint16_t address, uint8_t value)`
 
 **Return type:** `void`
 
@@ -371,6 +496,14 @@ value
 
 Byte value to write.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this access. |
+| `address` | Address to write to. |
+| `value` | Byte value to write. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `writeMemory(uint16_t address, uint8_t value)`
@@ -391,6 +524,13 @@ value
 
 
 Byte value to write.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Address to write to. |
+| `value` | Byte value to write. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -413,6 +553,13 @@ address
 
 In/out: base zero-page address, updated to the indexed address.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this addressing mode. |
+| `address` | In/out: base zero-page address, updated to the indexed address. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `zeroPageAddY(uint32_t &cycles, uint16_t &address)`
@@ -434,6 +581,13 @@ address
 
 In/out: base zero-page address, updated to the indexed address.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this addressing mode. |
+| `address` | In/out: base zero-page address, updated to the indexed address. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `fetch(uint32_t &cycles)`
@@ -451,6 +605,16 @@ Running cycle counter, incremented by this fetch.
 
 The fetched byte.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this fetch. |
+
+#### Returns
+
+The fetched byte.
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `fetch16(uint32_t &cycles)`
@@ -465,6 +629,16 @@ cycles
 Running cycle counter, incremented by this fetch. 
 
 
+
+The fetched 16-bit value.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this fetch. |
+
+#### Returns
 
 The fetched 16-bit value.
 
@@ -497,6 +671,13 @@ result
 
 Full-width result of the addition, before truncation.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Operand added to the accumulator. |
+| `result` | Full-width result of the addition, before truncation. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `andSetFlags()`
@@ -518,6 +699,12 @@ cycles
 
 Running cycle counter (unused for flag computation, kept for symmetry).
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter (unused for flag computation, kept for symmetry). |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `bitSetFlags(uint8_t value)`
@@ -530,6 +717,12 @@ value
 
 
 Memory operand tested against the accumulator.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Memory operand tested against the accumulator. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -544,6 +737,12 @@ value
 
 Memory operand compared against the accumulator.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Memory operand compared against the accumulator. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `cpxSetFlags(uint8_t value)`
@@ -556,6 +755,12 @@ value
 
 
 Memory operand compared against X.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Memory operand compared against X. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -570,6 +775,12 @@ value
 
 Memory operand compared against Y.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Memory operand compared against Y. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `decSetFlags(uint8_t value)`
@@ -582,6 +793,12 @@ value
 
 
 Decremented memory value.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Decremented memory value. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -619,6 +836,12 @@ value
 
 
 Incremented memory value.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Incremented memory value. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -665,6 +888,12 @@ cycles
 
 Running cycle counter (kept for symmetry with aslSetFlags).
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter (kept for symmetry with aslSetFlags). |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `oraSetFlags()`
@@ -694,6 +923,12 @@ value
 
 Status byte pulled from the stack.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `value` | Status byte pulled from the stack. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `rolSetFlags(uint32_t &cycles)`
@@ -706,6 +941,12 @@ cycles
 
 
 Running cycle counter (kept for symmetry).
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter (kept for symmetry). |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -720,6 +961,12 @@ cycles
 
 Running cycle counter (kept for symmetry).
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter (kept for symmetry). |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `rtiSetFlags(uint32_t &cycles)`
@@ -732,6 +979,12 @@ cycles
 
 
 Running cycle counter, incremented by the stack pulls.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by the stack pulls. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -761,6 +1014,14 @@ result
 
 
 Full-width result of the subtraction, before truncation.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `oldA` | Accumulator value before the subtraction. |
+| `value` | Operand subtracted from the accumulator. |
+| `result` | Full-width result of the subtraction, before truncation. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -823,6 +1084,13 @@ v
 
 Byte value to push.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this access. |
+| `v` | Byte value to push. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `pull(uint32_t &cycles)`
@@ -837,6 +1105,16 @@ cycles
 Running cycle counter, incremented by this access. 
 
 
+
+The pulled byte.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented by this access. |
+
+#### Returns
 
 The pulled byte.
 
@@ -857,6 +1135,16 @@ Value to shift.
 
 Shifted value.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `v` | Value to shift. |
+
+#### Returns
+
+Shifted value.
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `lsr(uint8_t v)`
@@ -871,6 +1159,16 @@ v
 Value to shift. 
 
 
+
+Shifted value.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `v` | Value to shift. |
+
+#### Returns
 
 Shifted value.
 
@@ -891,6 +1189,16 @@ Value to rotate.
 
 Rotated value.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `v` | Value to rotate. |
+
+#### Returns
+
+Rotated value.
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `ror(uint8_t v)`
@@ -908,6 +1216,16 @@ Value to rotate.
 
 Rotated value.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `v` | Value to rotate. |
+
+#### Returns
+
+Rotated value.
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `adc(uint8_t v)`
@@ -921,6 +1239,12 @@ v
 
 Operand to add.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `v` | Operand to add. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `sbc(uint8_t v)`
@@ -933,6 +1257,12 @@ v
 
 
 Operand to subtract.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `v` | Operand to subtract. |
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
@@ -967,6 +1297,18 @@ True if this address is for a write (no penalty-cycle skip).
 
 The resolved effective address.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented as needed. |
+| `idx` | Index register value (X or Y) to add to the base address. |
+| `write` | True if this address is for a write (no penalty-cycle skip). |
+
+#### Returns
+
+The resolved effective address.
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `branch(uint32_t &cycles, bool cond)`
@@ -988,6 +1330,13 @@ cond
 
 Condition controlling whether the branch is taken.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `cycles` | Running cycle counter, incremented as needed. |
+| `cond` | Condition controlling whether the branch is taken. |
+
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
 ### `getStatus(bool breakFlag) const`
@@ -1002,6 +1351,16 @@ breakFlag
 Value to encode in the Break bit (differs for BRK/PHP vs IRQ). 
 
 
+
+The packed status byte.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `breakFlag` | Value to encode in the Break bit (differs for BRK/PHP vs IRQ). |
+
+#### Returns
 
 The packed status byte.
 

@@ -17,6 +17,12 @@ filename
 
 Path to the ROM file to load.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `filename` | Path to the ROM file to load. |
+
 **Source:** `src/emulators/BUS/Bus.hh`
 
 ### `reset()=0`
@@ -50,6 +56,16 @@ Address to read from.
 
 The byte value at that address.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Address to read from. |
+
+#### Returns
+
+The byte value at that address.
+
 **Source:** `src/emulators/BUS/Bus.hh`
 
 ### `writeMemory(uint16_t address, uint8_t value)=0`
@@ -70,6 +86,13 @@ value
 
 
 Byte value to write.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Address to write to. |
+| `value` | Byte value to write. |
 
 **Source:** `src/emulators/BUS/Bus.hh`
 

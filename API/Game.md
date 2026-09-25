@@ -26,6 +26,13 @@ dir
 
 Directory containing the ROM file.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `file` | Name of the ROM file (including extension), without the directory path. |
+| `dir` | Directory containing the ROM file. |
+
 **Source:** `src/game/game.hh`
 
 ### `getName()`
@@ -33,6 +40,10 @@ Directory containing the ROM file.
 **Return type:** `std::string`
 
 Get the display name of the game (file name without extension).
+
+The game's name.
+
+#### Returns
 
 The game's name.
 
@@ -50,6 +61,16 @@ renderer
 SDL renderer the emulator should draw to. 
 
 
+
+The emulator's run() result, or 0 if no emulator was created for this game's file type.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `renderer` | SDL renderer the emulator should draw to. |
+
+#### Returns
 
 The emulator's run() result, or 0 if no emulator was created for this game's file type.
 

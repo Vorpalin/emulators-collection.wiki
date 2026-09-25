@@ -63,6 +63,14 @@ y
 
 Y coordinate, in pixels.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `text` | Text to draw. |
+| `x` | X coordinate, in pixels. |
+| `y` | Y coordinate, in pixels. |
+
 **Source:** `src/UI/UI.hh`
 
 ### `updateFont(int winH)`
@@ -75,6 +83,12 @@ winH
 
 
 Current window height, in pixels.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `winH` | Current window height, in pixels. |
 
 **Source:** `src/UI/UI.hh`
 

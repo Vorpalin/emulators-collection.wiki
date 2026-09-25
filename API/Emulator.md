@@ -17,6 +17,12 @@ filename
 
 Path to the ROM/program file to load.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `filename` | Path to the ROM/program file to load. |
+
 **Source:** `src/emulator_schema/emulator.hh`
 
 ### `run()=0`
@@ -24,6 +30,10 @@ Path to the ROM/program file to load.
 **Return type:** `int`
 
 Run the emulator's main execution loop.
+
+Implementation-defined exit code. By convention, returning 1 signals that the whole application should quit.
+
+#### Returns
 
 Implementation-defined exit code. By convention, returning 1 signals that the whole application should quit.
 
@@ -39,6 +49,12 @@ renderer
 
 
 SDL renderer to use for video output.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `renderer` | SDL renderer to use for video output. |
 
 **Source:** `src/emulator_schema/emulator.hh`
 

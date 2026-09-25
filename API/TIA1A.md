@@ -47,6 +47,13 @@ value
 
 Byte value written.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Register address (TIA address space). |
+| `value` | Byte value written. |
+
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
 ### `read(uint16_t addr) const`
@@ -64,6 +71,16 @@ Register address (TIA address space).
 
 The byte value read.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `addr` | Register address (TIA address space). |
+
+#### Returns
+
+The byte value read.
+
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
 ### `cpuHalted() const`
@@ -74,6 +91,10 @@ Whether the CPU should currently be halted, e.g. due to WSYNC.
 
 True if the CPU is halted.
 
+#### Returns
+
+True if the CPU is halted.
+
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
 ### `frameReady() const`
@@ -81,6 +102,10 @@ True if the CPU is halted.
 **Return type:** `bool`
 
 Whether a full frame has finished rendering and is ready to be displayed.
+
+True if a new frame is available in frame().
+
+#### Returns
 
 True if a new frame is available in frame().
 
@@ -99,6 +124,10 @@ Clear the frame-ready flag after the caller has consumed the frame buffer.
 **Return type:** `const uint8_t *`
 
 Access the rendered frame buffer.
+
+Pointer to kWidth * kHeight color-index pixels.
+
+#### Returns
 
 Pointer to kWidth * kHeight color-index pixels.
 
@@ -123,6 +152,13 @@ pressed
 
 True if the fire button is currently pressed.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `player` | Player index (0 or 1). |
+| `pressed` | True if the fire button is currently pressed. |
+
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
 ### `renderPixel(int x)`
@@ -140,6 +176,16 @@ Horizontal beam position (0..kWidth-1).
 
 Color index for the pixel.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `x` | Horizontal beam position (0..kWidth-1). |
+
+#### Returns
+
+Color index for the pixel.
+
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
 ### `playfieldBit(int x) const`
@@ -154,6 +200,16 @@ x
 Horizontal beam position. 
 
 
+
+True if the playfield bit is set at x.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `x` | Horizontal beam position. |
+
+#### Returns
 
 True if the playfield bit is set at x.
 
@@ -179,6 +235,17 @@ x
 Horizontal beam position. 
 
 
+
+True if the player's graphics bitmap is set at x.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `p` | Player state to test. |
+| `x` | Horizontal beam position. |
+
+#### Returns
 
 True if the player's graphics bitmap is set at x.
 
@@ -215,6 +282,18 @@ Horizontal beam position.
 
 True if the missile is visible at x.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `m` | Missile state to test. |
+| `p` | Associated player, used when the missile is locked to it. |
+| `x` | Horizontal beam position. |
+
+#### Returns
+
+True if the missile is visible at x.
+
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
 ### `ballPixel(int x) const`
@@ -229,6 +308,16 @@ x
 Horizontal beam position. 
 
 
+
+True if the ball is visible at x.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `x` | Horizontal beam position. |
+
+#### Returns
 
 True if the ball is visible at x.
 

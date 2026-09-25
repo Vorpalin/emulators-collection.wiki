@@ -23,6 +23,12 @@ filename
 
 Path to the ROM file to load.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `filename` | Path to the ROM file to load. |
+
 **Source:** `src/emulators/Cartbridge/Cartbridge.hh`
 
 ### `reset()`
@@ -48,6 +54,16 @@ Address within the cartridge address space.
 
 The byte value at that address.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Address within the cartridge address space. |
+
+#### Returns
+
+The byte value at that address.
+
 **Source:** `src/emulators/Cartbridge/Cartbridge.hh`
 
 ### `write(uint16_t address, uint8_t value)`
@@ -68,6 +84,13 @@ value
 
 
 Byte value written (may be ignored, depending on the bank-switching scheme).
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Address within the cartridge address space. |
+| `value` | Byte value written (may be ignored, depending on the bank-switching scheme). |
 
 **Source:** `src/emulators/Cartbridge/Cartbridge.hh`
 

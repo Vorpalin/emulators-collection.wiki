@@ -18,6 +18,12 @@ gamesDirectory
 
 Path to the directory containing game/ROM files.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `gamesDirectory` | Path to the directory containing game/ROM files. |
+
 **Source:** `src/game_selector/game_selector.hh`
 
 ### `nextGame()`
@@ -51,6 +57,16 @@ SDL renderer the game's emulator should draw to.
 
 The result of Game::loadGame(), or 0 if there are no games.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `renderer` | SDL renderer the game's emulator should draw to. |
+
+#### Returns
+
+The result of Game::loadGame(), or 0 if there are no games.
+
 **Source:** `src/game_selector/game_selector.hh`
 
 ### `getGames()`
@@ -61,6 +77,10 @@ Get the display names of all available games, in load order.
 
 Vector of game names.
 
+#### Returns
+
+Vector of game names.
+
 **Source:** `src/game_selector/game_selector.hh`
 
 ### `getSelectedGameIndex()`
@@ -68,6 +88,10 @@ Vector of game names.
 **Return type:** `int`
 
 Get the index of the currently selected game.
+
+Index into the games list.
+
+#### Returns
 
 Index into the games list.
 

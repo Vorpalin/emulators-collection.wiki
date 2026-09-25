@@ -22,7 +22,7 @@ Destroy the emulator, releasing SDL resources (texture, audio).
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `run() override`
+### `run()`
 
 **Return type:** `int`
 
@@ -30,9 +30,13 @@ Run the emulator's main loop: step the bus, present completed frames, and update
 
 Implementation-defined exit code; by convention 1 signals the whole application should quit.
 
+#### Returns
+
+Implementation-defined exit code; by convention 1 signals the whole application should quit.
+
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `loadProgram(const std::string &filename) override`
+### `loadProgram(const std::string &filename)`
 
 **Return type:** `void`
 
@@ -43,9 +47,15 @@ filename
 
 Path to the ROM file to load.
 
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `filename` | Path to the ROM file to load. |
+
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `setRenderer(SDL_Renderer *renderer) override`
+### `setRenderer(SDL_Renderer *renderer)`
 
 **Return type:** `void`
 
@@ -55,6 +65,12 @@ renderer
 
 
 SDL renderer to draw to.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `renderer` | SDL renderer to draw to. |
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
