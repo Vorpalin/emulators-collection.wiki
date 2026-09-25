@@ -6,7 +6,7 @@ Abstract base class defining the interface a concrete emulator must implement so
 
 ## Functions
 
-### `unknown(const std::string & filename)`
+### `loadProgram(const std::string &filename)=0`
 
 **Return type:** `void`
 
@@ -19,7 +19,7 @@ Path to the ROM/program file to load.
 
 **Source:** `src/emulator_schema/emulator.hh`
 
-### `unknown()`
+### `run()=0`
 
 **Return type:** `int`
 
@@ -29,7 +29,7 @@ Implementation-defined exit code. By convention, returning 1 signals that the wh
 
 **Source:** `src/emulator_schema/emulator.hh`
 
-### `unknown(SDL_Renderer * renderer)`
+### `setRenderer(SDL_Renderer *renderer)=0`
 
 **Return type:** `void`
 

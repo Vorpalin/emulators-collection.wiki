@@ -6,19 +6,19 @@ Ball sprite state.
 
 ## Variables
 
-### `bool unknown`
+### `bool enabled`
 
-### `bool unknown`
+### `bool enabledOld`
 
-### `bool unknown`
+### `bool vdel`
 
 Enable flag, delayed copy, vertical-delay flag.
 
-### `int unknown`
+### `int pos`
 
 Horizontal position counter.
 
-### `int8_t unknown`
+### `int8_t hm`
 
 Horizontal motion value.
 

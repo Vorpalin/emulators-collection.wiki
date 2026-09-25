@@ -6,7 +6,7 @@ Abstract interface for an emulated processor: fetch/decode/execute cycle, reset,
 
 ## Functions
 
-### `unknown()`
+### `execute()=0`
 
 **Return type:** `uint32_t`
 
@@ -16,7 +16,7 @@ The number of cycles the executed instruction consumed.
 
 **Source:** `src/emulators/CPU/CPU.hh`
 
-### `unknown()`
+### `reset()=0`
 
 **Return type:** `void`
 
@@ -24,7 +24,7 @@ Reset the CPU to its initial power-up state.
 
 **Source:** `src/emulators/CPU/CPU.hh`
 
-### `unknown(uint32_t & cycles, uint16_t address)`
+### `readMemory(uint32_t &cycles, uint16_t address)=0`
 
 **Return type:** `uint8_t`
 
@@ -49,7 +49,7 @@ The byte value at that address.
 
 **Source:** `src/emulators/CPU/CPU.hh`
 
-### `unknown(uint32_t & cycles, uint16_t address, uint8_t value)`
+### `writeMemory(uint32_t &cycles, uint16_t address, uint8_t value)=0`
 
 **Return type:** `void`
 

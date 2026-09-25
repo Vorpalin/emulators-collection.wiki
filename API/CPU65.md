@@ -10,7 +10,7 @@ Emulates a MOS 6502-compatible CPU: registers, status flags, addressing modes, a
 
 ## Functions
 
-### `unknown(uint16_t addr, uint32_t & cycles)`
+### `isb(uint16_t addr, uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -31,7 +31,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr, uint32_t & cycles)`
+### `slo(uint16_t addr, uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -52,7 +52,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr, uint32_t & cycles)`
+### `rla(uint16_t addr, uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -73,7 +73,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr, uint32_t & cycles)`
+### `sre(uint16_t addr, uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -94,7 +94,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr, uint32_t & cycles)`
+### `rra(uint16_t addr, uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -115,7 +115,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr, uint8_t high)`
+### `ahx(uint16_t addr, uint8_t high)`
 
 **Return type:** `void`
 
@@ -136,7 +136,7 @@ High byte of the effective address, used in the AND.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr)`
+### `shy(uint16_t addr)`
 
 **Return type:** `void`
 
@@ -149,7 +149,7 @@ Effective address to write to.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr)`
+### `shx(uint16_t addr)`
 
 **Return type:** `void`
 
@@ -162,7 +162,7 @@ Effective address to write to.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr)`
+### `tas(uint16_t addr)`
 
 **Return type:** `void`
 
@@ -175,7 +175,7 @@ Effective address to write to.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `xaa(uint8_t value)`
 
 **Return type:** `void`
 
@@ -188,7 +188,7 @@ Immediate operand.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr, uint32_t & cycles)`
+### `dcp(uint16_t addr, uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -209,7 +209,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `alr(uint8_t value)`
 
 **Return type:** `void`
 
@@ -222,7 +222,7 @@ Immediate operand.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `arr(uint8_t value)`
 
 **Return type:** `void`
 
@@ -235,7 +235,7 @@ Immediate operand.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `axs(uint8_t value)`
 
 **Return type:** `void`
 
@@ -248,7 +248,7 @@ Immediate operand.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t addr, uint32_t & cycles)`
+### `las(uint16_t addr, uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -269,7 +269,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `anc(uint8_t value)`
 
 **Return type:** `void`
 
@@ -282,7 +282,7 @@ Immediate operand.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(Bus * bus)`
+### `CPU65(Bus *bus)`
 
 Construct the CPU bound to a system bus.
 
@@ -293,7 +293,7 @@ Bus used for all memory reads/writes. Not owned.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `reset() override`
 
 **Return type:** `void`
 
@@ -301,7 +301,7 @@ Reset the CPU per the CPU interface (delegates to resetCPU()).
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `resetCPU()`
 
 **Return type:** `void`
 
@@ -309,7 +309,7 @@ Reset registers, flags and the program counter (read from the reset vector) to t
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `execute() override`
 
 **Return type:** `uint32_t`
 
@@ -319,7 +319,7 @@ Number of CPU cycles consumed by the instruction.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles, uint16_t address)`
+### `readMemory(uint32_t &cycles, uint16_t address) override`
 
 **Return type:** `uint8_t`
 
@@ -344,7 +344,7 @@ The byte value at that address.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles, uint16_t address, uint8_t value)`
+### `writeMemory(uint32_t &cycles, uint16_t address, uint8_t value) override`
 
 **Return type:** `void`
 
@@ -373,7 +373,7 @@ Byte value to write.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint16_t address, uint8_t value)`
+### `writeMemory(uint16_t address, uint8_t value)`
 
 **Return type:** `void`
 
@@ -394,7 +394,7 @@ Byte value to write.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles, uint16_t & address)`
+### `zeroPageAddX(uint32_t &cycles, uint16_t &address)`
 
 **Return type:** `void`
 
@@ -415,7 +415,7 @@ In/out: base zero-page address, updated to the indexed address.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles, uint16_t & address)`
+### `zeroPageAddY(uint32_t &cycles, uint16_t &address)`
 
 **Return type:** `void`
 
@@ -436,7 +436,7 @@ In/out: base zero-page address, updated to the indexed address.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `fetch(uint32_t &cycles)`
 
 **Return type:** `uint8_t`
 
@@ -453,7 +453,7 @@ The fetched byte.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `fetch16(uint32_t &cycles)`
 
 **Return type:** `uint16_t`
 
@@ -470,7 +470,7 @@ The fetched 16-bit value.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `ldaSetFlags()`
 
 **Return type:** `void`
 
@@ -478,7 +478,7 @@ Update Z/N flags after an LDA.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value, uint16_t result)`
+### `adcSetFlags(uint8_t value, uint16_t result)`
 
 **Return type:** `void`
 
@@ -499,7 +499,7 @@ Full-width result of the addition, before truncation.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `andSetFlags()`
 
 **Return type:** `void`
 
@@ -507,7 +507,7 @@ Update Z/N flags after an AND.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `aslSetFlags(uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -520,7 +520,7 @@ Running cycle counter (unused for flag computation, kept for symmetry).
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `bitSetFlags(uint8_t value)`
 
 **Return type:** `void`
 
@@ -533,7 +533,7 @@ Memory operand tested against the accumulator.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `cmpSetFlags(uint8_t value)`
 
 **Return type:** `void`
 
@@ -546,7 +546,7 @@ Memory operand compared against the accumulator.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `cpxSetFlags(uint8_t value)`
 
 **Return type:** `void`
 
@@ -559,7 +559,7 @@ Memory operand compared against X.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `cpySetFlags(uint8_t value)`
 
 **Return type:** `void`
 
@@ -572,7 +572,7 @@ Memory operand compared against Y.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `decSetFlags(uint8_t value)`
 
 **Return type:** `void`
 
@@ -585,7 +585,7 @@ Decremented memory value.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `dexSetFlags()`
 
 **Return type:** `void`
 
@@ -593,7 +593,7 @@ Update Z/N flags after a DEX.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `deySetFlags()`
 
 **Return type:** `void`
 
@@ -601,7 +601,7 @@ Update Z/N flags after a DEY.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `eorSetFlags()`
 
 **Return type:** `void`
 
@@ -609,7 +609,7 @@ Update Z/N flags after an EOR.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `incSetFlags(uint8_t value)`
 
 **Return type:** `void`
 
@@ -622,7 +622,7 @@ Incremented memory value.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `inxSetFlags()`
 
 **Return type:** `void`
 
@@ -630,7 +630,7 @@ Update Z/N flags after an INX.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `inySetFlags()`
 
 **Return type:** `void`
 
@@ -638,7 +638,7 @@ Update Z/N flags after an INY.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `ldxSetFlags()`
 
 **Return type:** `void`
 
@@ -646,7 +646,7 @@ Update Z/N flags after an LDX.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `ldySetFlags()`
 
 **Return type:** `void`
 
@@ -654,7 +654,7 @@ Update Z/N flags after an LDY.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `lsrSetFlags(uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -667,7 +667,7 @@ Running cycle counter (kept for symmetry with aslSetFlags).
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `oraSetFlags()`
 
 **Return type:** `void`
 
@@ -675,7 +675,7 @@ Update Z/N flags after an ORA.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `plaSetFlags()`
 
 **Return type:** `void`
 
@@ -683,7 +683,7 @@ Update Z/N flags after a PLA.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t value)`
+### `plpSetFlags(uint8_t value)`
 
 **Return type:** `void`
 
@@ -696,7 +696,7 @@ Status byte pulled from the stack.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `rolSetFlags(uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -709,7 +709,7 @@ Running cycle counter (kept for symmetry).
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `rorSetFlags(uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -722,7 +722,7 @@ Running cycle counter (kept for symmetry).
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `rtiSetFlags(uint32_t &cycles)`
 
 **Return type:** `void`
 
@@ -735,7 +735,7 @@ Running cycle counter, incremented by the stack pulls.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t oldA, uint8_t value, uint16_t result)`
+### `sbcSetFlags(uint8_t oldA, uint8_t value, uint16_t result)`
 
 **Return type:** `void`
 
@@ -764,7 +764,7 @@ Full-width result of the subtraction, before truncation.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `taxSetFlags()`
 
 **Return type:** `void`
 
@@ -772,7 +772,7 @@ Update Z/N flags after a TAX.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `taySetFlags()`
 
 **Return type:** `void`
 
@@ -780,7 +780,7 @@ Update Z/N flags after a TAY.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `tsxSetFlags()`
 
 **Return type:** `void`
 
@@ -788,7 +788,7 @@ Update Z/N flags after a TSX.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `txaSetFlags()`
 
 **Return type:** `void`
 
@@ -796,7 +796,7 @@ Update Z/N flags after a TXA.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown()`
+### `tyaSetFlags()`
 
 **Return type:** `void`
 
@@ -804,7 +804,7 @@ Update Z/N flags after a TYA.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles, uint8_t v)`
+### `push(uint32_t &cycles, uint8_t v)`
 
 **Return type:** `void`
 
@@ -825,7 +825,7 @@ Byte value to push.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles)`
+### `pull(uint32_t &cycles)`
 
 **Return type:** `uint8_t`
 
@@ -842,7 +842,7 @@ The pulled byte.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t v)`
+### `asl(uint8_t v)`
 
 **Return type:** `uint8_t`
 
@@ -859,7 +859,7 @@ Shifted value.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t v)`
+### `lsr(uint8_t v)`
 
 **Return type:** `uint8_t`
 
@@ -876,7 +876,7 @@ Shifted value.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t v)`
+### `rol(uint8_t v)`
 
 **Return type:** `uint8_t`
 
@@ -893,7 +893,7 @@ Rotated value.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t v)`
+### `ror(uint8_t v)`
 
 **Return type:** `uint8_t`
 
@@ -910,7 +910,7 @@ Rotated value.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t v)`
+### `adc(uint8_t v)`
 
 **Return type:** `void`
 
@@ -923,7 +923,7 @@ Operand to add.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint8_t v)`
+### `sbc(uint8_t v)`
 
 **Return type:** `void`
 
@@ -936,7 +936,7 @@ Operand to subtract.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles, uint8_t idx, bool write)`
+### `absIndexed(uint32_t &cycles, uint8_t idx, bool write)`
 
 **Return type:** `uint16_t`
 
@@ -969,7 +969,7 @@ The resolved effective address.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(uint32_t & cycles, bool cond)`
+### `branch(uint32_t &cycles, bool cond)`
 
 **Return type:** `void`
 
@@ -990,7 +990,7 @@ Condition controlling whether the branch is taken.
 
 **Source:** `src/emulators/CPU/CPU65/CPU65.hh`
 
-### `unknown(bool breakFlag)`
+### `getStatus(bool breakFlag) const`
 
 **Return type:** `uint8_t`
 
@@ -1009,59 +1009,59 @@ The packed status byte.
 
 ## Variables
 
-### `Bus * unknown`
+### `Bus * bus`
 
 Pointer to the bus for memory access (not owned).
 
-### `uint8_t unknown`
+### `uint8_t A`
 
 Accumulator.
 
-### `uint8_t unknown`
+### `uint8_t X`
 
 Index Register X.
 
-### `uint8_t unknown`
+### `uint8_t Y`
 
 Index Register Y.
 
-### `uint16_t unknown`
+### `uint16_t SP`
 
 Stack Pointer.
 
-### `uint16_t unknown`
+### `uint16_t PC`
 
 Program Counter.
 
-### `uint8_t unknown`
+### `uint8_t C`
 
 Carry Flag.
 
-### `uint8_t unknown`
+### `uint8_t Z`
 
 Zero Flag.
 
-### `uint8_t unknown`
+### `uint8_t I`
 
 Interrupt Disable Flag.
 
-### `uint8_t unknown`
+### `uint8_t D`
 
 Decimal Mode Flag.
 
-### `uint8_t unknown`
+### `uint8_t B`
 
 Break Command Flag.
 
-### `uint8_t unknown`
+### `uint8_t V`
 
 Overflow Flag.
 
-### `uint8_t unknown`
+### `uint8_t N`
 
 Negative Flag.
 
-### `bool unknown`
+### `bool halted`
 
 True if the CPU has hit a KIL/JAM instruction.
 

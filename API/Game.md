@@ -6,7 +6,7 @@ Wraps a ROM file on disk together with the Emulator implementation appropriate f
 
 ## Functions
 
-### `unknown(const std::string & file, const std::string & dir)`
+### `Game(const std::string &file, const std::string &dir)`
 
 Construct a Game from a file name and its containing directory.
 
@@ -28,7 +28,7 @@ Directory containing the ROM file.
 
 **Source:** `src/game/game.hh`
 
-### `unknown()`
+### `getName()`
 
 **Return type:** `std::string`
 
@@ -38,7 +38,7 @@ The game's name.
 
 **Source:** `src/game/game.hh`
 
-### `unknown(SDL_Renderer * renderer)`
+### `loadGame(SDL_Renderer *renderer)`
 
 **Return type:** `int`
 
@@ -57,15 +57,15 @@ The emulator's run() result, or 0 if no emulator was created for this game's fil
 
 ## Variables
 
-### `std::string unknown`
+### `std::string name`
 
 Display name (file name without extension).
 
-### `std::string unknown`
+### `std::string path`
 
 Full path to the ROM file on disk.
 
-### `std::unique_ptr< Emulator > unknown`
+### `std::unique_ptr< Emulator > emulator`
 
 Emulator instance used to run the game.
 

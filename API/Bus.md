@@ -6,7 +6,7 @@ Abstract interface for an emulated system bus: handles ROM loading, reset, timin
 
 ## Functions
 
-### `unknown(std::string & filename)`
+### `loadROM(std::string &filename)=0`
 
 **Return type:** `void`
 
@@ -19,7 +19,7 @@ Path to the ROM file to load.
 
 **Source:** `src/emulators/BUS/Bus.hh`
 
-### `unknown()`
+### `reset()=0`
 
 **Return type:** `void`
 
@@ -27,7 +27,7 @@ Reset the bus and any connected devices to their initial state.
 
 **Source:** `src/emulators/BUS/Bus.hh`
 
-### `unknown()`
+### `tick()=0`
 
 **Return type:** `void`
 
@@ -35,7 +35,7 @@ Advance the bus and connected devices by one timing step.
 
 **Source:** `src/emulators/BUS/Bus.hh`
 
-### `unknown(uint16_t address)`
+### `readMemory(uint16_t address)=0`
 
 **Return type:** `uint8_t`
 
@@ -52,7 +52,7 @@ The byte value at that address.
 
 **Source:** `src/emulators/BUS/Bus.hh`
 
-### `unknown(uint16_t address, uint8_t value)`
+### `writeMemory(uint16_t address, uint8_t value)=0`
 
 **Return type:** `void`
 

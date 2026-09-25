@@ -6,25 +6,25 @@ Per-player sprite state (player graphics register).
 
 ## Variables
 
-### `uint8_t unknown`
+### `uint8_t grp`
 
-### `uint8_t unknown`
+### `uint8_t grpOld`
 
-### `uint8_t unknown`
+### `uint8_t nusiz`
 
 Graphics bitmap, delayed copy, size/copies config.
 
-### `bool unknown`
+### `bool reflect`
 
-### `bool unknown`
+### `bool vdel`
 
 Horizontal mirror flag, vertical-delay flag.
 
-### `int unknown`
+### `int pos`
 
 Horizontal position counter.
 
-### `int8_t unknown`
+### `int8_t hm`
 
 Horizontal motion value.
 

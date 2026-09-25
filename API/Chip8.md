@@ -10,13 +10,13 @@ Emulates a CHIP-8 system: 4K memory, 16 general registers, a 64x32 (or 128x64 in
 
 ## Functions
 
-### `unknown()`
+### `Chip8()`
 
 Construct a Chip8 instance with memory, registers and the font set initialized, ready to load a program.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `run() override`
 
 **Return type:** `int`
 
@@ -26,7 +26,7 @@ Implementation-defined exit code; by convention 1 signals the whole application 
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown(const std::string & filename)`
+### `loadProgram(const std::string &filename) override`
 
 **Return type:** `void`
 
@@ -39,7 +39,7 @@ Path to the ROM file to load.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown(SDL_Renderer * renderer)`
+### `setRenderer(SDL_Renderer *renderer) override`
 
 **Return type:** `void`
 
@@ -52,13 +52,13 @@ SDL renderer to draw to.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `~Chip8()`
 
 Destroy the emulator, shutting down audio if it was initialized.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `handleInput()`
 
 **Return type:** `void`
 
@@ -66,7 +66,7 @@ Poll SDL events and update key states / quit flags.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `clearKeyStates()`
 
 **Return type:** `void`
 
@@ -74,7 +74,7 @@ Clear all key-press states in the keypad array.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `updateTimers()`
 
 **Return type:** `void`
 
@@ -82,7 +82,7 @@ Decrement the delay and sound timers, run at 60 Hz independently of the CPU cycl
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `drawGraphics()`
 
 **Return type:** `void`
 
@@ -90,7 +90,7 @@ Render the current display buffer (gfx) to the screen.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown(uint16_t opcode)`
+### `executeOpcode(uint16_t opcode)`
 
 **Return type:** `void`
 
@@ -103,7 +103,7 @@ The 16-bit CHIP-8 opcode to execute.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `cycle()`
 
 **Return type:** `void`
 
@@ -111,7 +111,7 @@ Fetch, decode, and execute one instruction, advancing the program counter as nee
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `initAudio()`
 
 **Return type:** `void`
 
@@ -119,7 +119,7 @@ Initialize SDL audio and open the device used for the beep tone.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown()`
+### `shutdownAudio()`
 
 **Return type:** `void`
 
@@ -127,7 +127,7 @@ Close the audio device and shut down SDL audio if this instance initialized it.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown(bool on)`
+### `setBeep(bool on)`
 
 **Return type:** `void`
 
@@ -140,7 +140,7 @@ True to start beeping, false to stop.
 
 **Source:** `src/emulators/console/chip_8/chip8.hh`
 
-### `unknown(void * userdata, Uint8 * stream, int len)`
+### `audioCallback(void *userdata, Uint8 *stream, int len)`
 
 **Return type:** `void`
 
@@ -171,31 +171,31 @@ Length of stream, in bytes.
 
 ## Variables
 
-### `SDL_AudioDeviceID unknown`
+### `SDL_AudioDeviceID audioDevice`
 
 SDL audio device handle for the beep tone (0 if not open).
 
-### `double unknown`
+### `double gain`
 
 Current output gain for the beep waveform.
 
-### `double unknown`
+### `double phase`
 
 Running phase of the beep square wave.
 
-### `std::atomic< bool > unknown`
+### `std::atomic< bool > beepOn`
 
 Whether the beep is currently sounding.
 
-### `double unknown`
+### `double sampleRate`
 
 Audio sample rate, in Hz.
 
-### `std::chrono::steady_clock::time_point unknown`
+### `std::chrono::steady_clock::time_point beepUntil`
 
 Time point at which the beep should stop.
 
-### `uint8_t unknown`
+### `uint8_t memory`
 
 The CHIP-8 has 4K memory (4096 bytes).
 Memory map:
@@ -203,67 +203,67 @@ Memory map:
 0x050-0x0A0: Built-in 4x5 pixel font set (0-F).
 0x200-0xFFF: Program ROM and work RAM.
 
-### `uint8_t unknown`
+### `uint8_t V`
 
 16 general-purpose 8-bit registers (V0 to VF).
 
-### `uint16_t unknown`
+### `uint16_t I`
 
 Index register, used for memory addressing.
 
-### `uint16_t unknown`
+### `uint16_t pc`
 
 Program counter.
 
-### `uint8_t unknown`
+### `uint8_t gfx`
 
 Display buffer (128x64 to support high-resolution mode).
 
-### `uint8_t unknown`
+### `uint8_t draw_flag`
 
 Set when the display needs to be redrawn.
 
-### `uint8_t unknown`
+### `uint8_t delay_timer`
 
 General-purpose delay timer, counts down at 60 Hz.
 
-### `uint8_t unknown`
+### `uint8_t sound_timer`
 
 Sound timer; beeps while non-zero, counts down at 60 Hz.
 
-### `uint16_t unknown`
+### `uint16_t stack`
 
 Call stack used to store return addresses for subroutine calls.
 
-### `uint16_t unknown`
+### `uint16_t sp`
 
 Stack pointer, indexes into stack[].
 
-### `uint8_t unknown`
+### `uint8_t key`
 
 State of the 16-key hexadecimal keypad (0x0-0xF).
 
-### `uint8_t unknown`
+### `uint8_t rpl`
 
 RPL user flags (SCHIP persistent storage registers).
 
-### `SDL_Renderer * unknown`
+### `SDL_Renderer * renderer`
 
 SDL renderer used for drawGraphics().
 
-### `bool unknown`
+### `bool running`
 
 Whether the emulator's main loop should keep running.
 
-### `bool unknown`
+### `bool quit`
 
 Set when the whole application should quit (e.g. window closed).
 
-### `int unknown`
+### `int returnValue`
 
 Value returned by run() when the loop exits.
 
-### `bool unknown`
+### `bool highResolutionMode`
 
 True when SCHIP high-resolution (128x64) mode is active.
 

@@ -6,7 +6,7 @@ Scans a directory for game/ROM files, builds a Game for each one, and exposes na
 
 ## Functions
 
-### `unknown(std::string gamesDirectory)`
+### `GameSelector(std::string gamesDirectory)`
 
 Construct a GameSelector by scanning a directory for game files.
 
@@ -20,7 +20,7 @@ Path to the directory containing game/ROM files.
 
 **Source:** `src/game_selector/game_selector.hh`
 
-### `unknown()`
+### `nextGame()`
 
 **Return type:** `void`
 
@@ -28,7 +28,7 @@ Move the selection to the next game, wrapping around at the end of the list.
 
 **Source:** `src/game_selector/game_selector.hh`
 
-### `unknown()`
+### `previousGame()`
 
 **Return type:** `void`
 
@@ -36,7 +36,7 @@ Move the selection to the previous game, wrapping around at the start of the lis
 
 **Source:** `src/game_selector/game_selector.hh`
 
-### `unknown(SDL_Renderer * renderer)`
+### `selectGame(SDL_Renderer *renderer)`
 
 **Return type:** `int`
 
@@ -53,7 +53,7 @@ The result of Game::loadGame(), or 0 if there are no games.
 
 **Source:** `src/game_selector/game_selector.hh`
 
-### `unknown()`
+### `getGames()`
 
 **Return type:** `std::vector< std::string >`
 
@@ -63,7 +63,7 @@ Vector of game names.
 
 **Source:** `src/game_selector/game_selector.hh`
 
-### `unknown()`
+### `getSelectedGameIndex()`
 
 **Return type:** `int`
 
@@ -75,11 +75,11 @@ Index into the games list.
 
 ## Variables
 
-### `std::vector< std::unique_ptr< Game > > unknown`
+### `std::vector< std::unique_ptr< Game > > games`
 
 All games found in the games directory.
 
-### `int unknown`
+### `int selectedGameIndex`
 
 Index of the currently selected game.
 

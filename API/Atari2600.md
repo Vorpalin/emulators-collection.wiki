@@ -10,19 +10,19 @@ Emulates an Atari 2600 console: owns the system bus (CPU, RIOT, TIA, cartridge),
 
 ## Functions
 
-### `unknown()`
+### `Atari2600()`
 
 Construct the emulator and wire up the audio write hook between the bus and the TIAAudio engine.
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `unknown()`
+### `~Atari2600()`
 
 Destroy the emulator, releasing SDL resources (texture, audio).
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `unknown()`
+### `run() override`
 
 **Return type:** `int`
 
@@ -32,7 +32,7 @@ Implementation-defined exit code; by convention 1 signals the whole application 
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `unknown(const std::string & filename)`
+### `loadProgram(const std::string &filename) override`
 
 **Return type:** `void`
 
@@ -45,7 +45,7 @@ Path to the ROM file to load.
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `unknown(SDL_Renderer * renderer)`
+### `setRenderer(SDL_Renderer *renderer) override`
 
 **Return type:** `void`
 
@@ -58,7 +58,7 @@ SDL renderer to draw to.
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `unknown()`
+### `reset()`
 
 **Return type:** `void`
 
@@ -66,7 +66,7 @@ Reset the bus (CPU, RIOT, TIA, cartridge) to its power-up state.
 
 **Source:** `src/emulators/console/Atari2600/Atari2600.hh`
 
-### `unknown()`
+### `renderFrame()`
 
 **Return type:** `void`
 
@@ -76,23 +76,23 @@ Upload the TIA's current frame buffer into frameTexture and present it via the r
 
 ## Variables
 
-### `Atari2600Bus unknown`
+### `Atari2600Bus bus`
 
 System bus: CPU, cartridge, RIOT and TIA.
 
-### `SDL_Renderer * unknown`
+### `SDL_Renderer * renderer`
 
 SDL renderer used to present frames.
 
-### `SDL_Texture * unknown`
+### `SDL_Texture * frameTexture`
 
 Texture the TIA frame buffer is uploaded into each frame.
 
-### `TIAAudio unknown`
+### `TIAAudio audio`
 
 TIA audio engine, fed via the bus's audio write hook.
 
-### `bool unknown`
+### `bool isRunning`
 
 Whether the main loop should keep running.
 

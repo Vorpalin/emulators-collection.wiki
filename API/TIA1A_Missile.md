@@ -6,17 +6,17 @@ Per-missile sprite state.
 
 ## Variables
 
-### `bool unknown`
+### `bool enabled`
 
-### `bool unknown`
+### `bool resetToPlayer`
 
 Enable flag, "lock to player position" flag.
 
-### `int unknown`
+### `int pos`
 
 Horizontal position counter.
 
-### `int8_t unknown`
+### `int8_t hm`
 
 Horizontal motion value.
 

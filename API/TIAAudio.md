@@ -6,29 +6,29 @@ Generates the Atari 2600's two TIA audio channels in real time via an SDL2 audio
 
 ## Functions
 
-### `unknown()`
+### `TIAAudio()`
 
 Construct the audio engine (does not open the audio device; call open() for that) and zero all registers.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown()`
+### `~TIAAudio()`
 
 Destroy the audio engine, closing the audio device if open.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(const TIAAudio &)`
+### `TIAAudio(const TIAAudio &)=delete`
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(const TIAAudio &)`
+### `operator=(const TIAAudio &)=delete`
 
 **Return type:** `TIAAudio &`
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(int freq, int bufferSamples)`
+### `open(int freq=44100, int bufferSamples=512)`
 
 **Return type:** `bool`
 
@@ -56,7 +56,7 @@ True on success, false if SDL audio init or device open failed.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown()`
+### `close()`
 
 **Return type:** `void`
 
@@ -66,7 +66,7 @@ Safe to call several times, and safe after SDL_Quit(). Call it while SDL is stil
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(uint16_t addr, uint8_t value)`
+### `write(uint16_t addr, uint8_t value)`
 
 **Return type:** `void`
 
@@ -90,7 +90,7 @@ Byte value written; masked to the register's valid bits.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown()`
+### `update()`
 
 **Return type:** `void`
 
@@ -98,7 +98,7 @@ Per-frame housekeeping: corks the audio stream after ~0.5 s of silence (both cha
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(int hz)`
+### `setSampleRate(int hz)`
 
 **Return type:** `void`
 
@@ -111,7 +111,7 @@ New sample rate, in Hz.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(int16_t * out, int count)`
+### `generate(int16_t *out, int count)`
 
 **Return type:** `void`
 
@@ -135,7 +135,7 @@ Number of samples to generate.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(uint8_t & r)`
+### `lfsr4(uint8_t &r)`
 
 **Return type:** `bool`
 
@@ -152,7 +152,7 @@ New output bit.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(uint8_t & r)`
+### `lfsr5(uint8_t &r)`
 
 **Return type:** `bool`
 
@@ -169,7 +169,7 @@ New output bit.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(uint16_t & r)`
+### `lfsr9(uint16_t &r)`
 
 **Return type:** `bool`
 
@@ -186,7 +186,7 @@ New output bit.
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(int pos)`
+### `pattern31(int pos)`
 
 **Return type:** `bool`
 
@@ -203,7 +203,7 @@ True while the pattern is "high".
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(Channel & ch, uint8_t audc, uint8_t audf)`
+### `tick(Channel &ch, uint8_t audc, uint8_t audf)`
 
 **Return type:** `void`
 
@@ -232,7 +232,7 @@ AUDFx register value (frequency divider).
 
 **Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
 
-### `unknown(void * userdata, Uint8 * stream, int len)`
+### `callback(void *userdata, Uint8 *stream, int len)`
 
 **Return type:** `void`
 
@@ -263,49 +263,49 @@ Length of stream, in bytes.
 
 ## Variables
 
-### `constexpr double unknown`
+### `constexpr double kTiaAudioHz`
 
 NTSC: 3.579545 MHz colour clock / 114 = ~31.4 kHz audio clock.
 
-### `constexpr float unknown`
+### `constexpr float kAmplitude`
 
 Peak amplitude, out of 32767 (kept quiet).
 
-### `SDL_AudioDeviceID unknown`
+### `SDL_AudioDeviceID dev_`
 
 SDL audio device handle (0 if not open).
 
-### `bool unknown`
+### `bool audioInit_`
 
 True if this instance called SDL_InitSubSystem(SDL_INIT_AUDIO).
 
-### `bool unknown`
+### `bool paused_`
 
 True while the device is corked/paused.
 
-### `int unknown`
+### `int idleFrames_`
 
 Consecutive silent update() calls, for auto-pause.
 
-### `double unknown`
+### `double sampleRate_`
 
 Active sample rate, in Hz.
 
-### `std::atomic< uint8_t > unknown`
+### `std::atomic< uint8_t > regs_`
 
 Register values: 0 AUDC0, 1 AUDC1, 2 AUDF0, 3 AUDF1, 4 AUDV0, 5 AUDV1.
 
-### `Channel unknown`
+### `Channel ch_`
 
 Waveform generator state per channel.
 
-### `double unknown`
+### `double clockAcc_`
 
 Fractional TIA-clock accumulator.
 
-### `float unknown`
+### `float xPrev_`
 
-### `float unknown`
+### `float yPrev_`
 
 High-pass filter state.
 

@@ -10,13 +10,13 @@ Concrete Bus implementation for the Atari 2600: decodes CPU addresses to the car
 
 ## Functions
 
-### `unknown()`
+### `Atari2600Bus()`
 
 Construct the bus and its owned CPU/cartridge/RIOT/TIA components.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown(std::string & filename)`
+### `loadROM(std::string &filename) override`
 
 **Return type:** `void`
 
@@ -29,7 +29,7 @@ Path to the ROM file to load.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown()`
+### `reset() override`
 
 **Return type:** `void`
 
@@ -37,7 +37,7 @@ Reset the CPU and all attached components to their power-up state.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown(uint16_t address)`
+### `readMemory(uint16_t address) override`
 
 **Return type:** `uint8_t`
 
@@ -54,7 +54,7 @@ The byte value read.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown(uint16_t address, uint8_t value)`
+### `writeMemory(uint16_t address, uint8_t value) override`
 
 **Return type:** `void`
 
@@ -75,7 +75,7 @@ Byte value to write.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown()`
+### `tick() override`
 
 **Return type:** `void`
 
@@ -83,7 +83,7 @@ Advance the bus (and the TIA) by one clock cycle.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown()`
+### `frame() const`
 
 **Return type:** `const uint8_t *`
 
@@ -93,7 +93,7 @@ Pointer to the pixel data (see TIA1A::frame()).
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown()`
+### `frameReady() const`
 
 **Return type:** `bool`
 
@@ -103,7 +103,7 @@ True if a new frame is ready to be displayed.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown()`
+### `clearFrameReady()`
 
 **Return type:** `void`
 
@@ -111,7 +111,7 @@ Clear the TIA's frame-ready flag after the frame is consumed.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown(uint8_t swcha, uint8_t swchb, bool fire0, bool fire1)`
+### `setInput(uint8_t swcha, uint8_t swchb, bool fire0, bool fire1)`
 
 **Return type:** `void`
 
@@ -148,7 +148,7 @@ Fire-button state for player 1.
 
 **Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
 
-### `unknown(std::function< void(uint16_t, uint8_t)> hook)`
+### `setAudioWriteHook(std::function< void(uint16_t, uint8_t)> hook)`
 
 **Return type:** `void`
 
@@ -163,23 +163,23 @@ Callback receiving the written address and value.
 
 ## Variables
 
-### `CPU65 unknown`
+### `CPU65 cpu`
 
 CPU core driving the Atari 2600.
 
-### `Cartbridge unknown`
+### `Cartbridge cartbridge`
 
 Loaded ROM and bank-switching state.
 
-### `MOS6532 unknown`
+### `MOS6532 mos6532`
 
 RAM, I/O ports and timer.
 
-### `TIA1A unknown`
+### `TIA1A tia1a`
 
 Video generation and CPU-halt (WSYNC) signaling.
 
-### `std::function< void(uint16_t, uint8_t)> unknown`
+### `std::function< void(uint16_t, uint8_t)> onAudioWrite`
 
 Optional hook fired on TIA audio-register writes.
 

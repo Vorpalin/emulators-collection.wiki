@@ -6,13 +6,13 @@ Owns the SDL2 window/renderer/font, the GameSelector, and drives the main input/
 
 ## Functions
 
-### `unknown()`
+### `UI()`
 
 Initialize SDL2, SDL_ttf, the window, renderer and font, and load the list of available games from the "games" directory.
 
 **Source:** `src/UI/UI.hh`
 
-### `unknown()`
+### `run()`
 
 **Return type:** `void`
 
@@ -20,7 +20,7 @@ Run the main application loop (input handling + rendering) until the user quits 
 
 **Source:** `src/UI/UI.hh`
 
-### `unknown()`
+### `handleInput()`
 
 **Return type:** `void`
 
@@ -28,7 +28,7 @@ Poll and dispatch pending SDL events (navigation, launch, quit).
 
 **Source:** `src/UI/UI.hh`
 
-### `unknown()`
+### `render()`
 
 **Return type:** `void`
 
@@ -36,7 +36,7 @@ Render one frame: title, game list with selection, and hints.
 
 **Source:** `src/UI/UI.hh`
 
-### `unknown(const std::string & text, int x, int y)`
+### `drawText(const std::string &text, int x, int y)`
 
 **Return type:** `void`
 
@@ -65,7 +65,7 @@ Y coordinate, in pixels.
 
 **Source:** `src/UI/UI.hh`
 
-### `unknown(int winH)`
+### `updateFont(int winH)`
 
 **Return type:** `void`
 
@@ -80,35 +80,35 @@ Current window height, in pixels.
 
 ## Variables
 
-### `GameSelector unknown`
+### `GameSelector gameSelector`
 
 Manages the list of games and the current selection.
 
-### `std::vector< std::string > unknown`
+### `std::vector< std::string > games`
 
 Cached display names of all available games.
 
-### `SDL_Window * unknown`
+### `SDL_Window * window`
 
 Main application window.
 
-### `SDL_Renderer * unknown`
+### `SDL_Renderer * renderer`
 
 Renderer used for all drawing.
 
-### `bool unknown`
+### `bool running`
 
 Whether the main loop should keep running.
 
-### `std::string unknown`
+### `std::string fontPath`
 
 Path to the TTF font asset.
 
-### `int unknown`
+### `int currentFontSize`
 
 Currently loaded font point size.
 
-### `TTF_Font * unknown`
+### `TTF_Font * font`
 
 Currently loaded font, used by drawText().
 

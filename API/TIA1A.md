@@ -6,13 +6,13 @@ Emulates the Atari 2600's TIA video chip. Advances one color clock at a time via
 
 ## Functions
 
-### `unknown()`
+### `TIA1A()`
 
 Construct the TIA and reset it to its power-up state.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown()`
+### `reset()`
 
 **Return type:** `void`
 
@@ -20,7 +20,7 @@ Reset all TIA registers and internal state.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown()`
+### `tick()`
 
 **Return type:** `void`
 
@@ -28,7 +28,7 @@ Advance the TIA by one color clock, updating beam position, rendering the curren
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(uint16_t addr, uint8_t value)`
+### `write(uint16_t addr, uint8_t value)`
 
 **Return type:** `void`
 
@@ -49,7 +49,7 @@ Byte value written.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(uint16_t addr)`
+### `read(uint16_t addr) const`
 
 **Return type:** `uint8_t`
 
@@ -66,7 +66,7 @@ The byte value read.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown()`
+### `cpuHalted() const`
 
 **Return type:** `bool`
 
@@ -76,7 +76,7 @@ True if the CPU is halted.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown()`
+### `frameReady() const`
 
 **Return type:** `bool`
 
@@ -86,7 +86,7 @@ True if a new frame is available in frame().
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown()`
+### `clearFrameReady()`
 
 **Return type:** `void`
 
@@ -94,7 +94,7 @@ Clear the frame-ready flag after the caller has consumed the frame buffer.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown()`
+### `frame() const`
 
 **Return type:** `const uint8_t *`
 
@@ -104,7 +104,7 @@ Pointer to kWidth * kHeight color-index pixels.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(int player, bool pressed)`
+### `setFire(int player, bool pressed)`
 
 **Return type:** `void`
 
@@ -125,7 +125,7 @@ True if the fire button is currently pressed.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(int x)`
+### `renderPixel(int x)`
 
 **Return type:** `uint8_t`
 
@@ -142,7 +142,7 @@ Color index for the pixel.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(int x)`
+### `playfieldBit(int x) const`
 
 **Return type:** `bool`
 
@@ -159,7 +159,7 @@ True if the playfield bit is set at x.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(const Player & p, int x)`
+### `playerPixel(const Player &p, int x) const`
 
 **Return type:** `bool`
 
@@ -184,7 +184,7 @@ True if the player's graphics bitmap is set at x.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(const Missile & m, const Player & p, int x)`
+### `missilePixel(const Missile &m, const Player &p, int x) const`
 
 **Return type:** `bool`
 
@@ -217,7 +217,7 @@ True if the missile is visible at x.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown(int x)`
+### `ballPixel(int x) const`
 
 **Return type:** `bool`
 
@@ -234,7 +234,7 @@ True if the ball is visible at x.
 
 **Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
 
-### `unknown()`
+### `applyHmove()`
 
 **Return type:** `void`
 
@@ -244,81 +244,81 @@ Apply the extra-clock horizontal motion (HMOVE) adjustment to all sprite positio
 
 ## Variables
 
-### `constexpr int unknown`
+### `constexpr int kWidth`
 
 Visible pixels per scanline.
 
-### `constexpr int unknown`
+### `constexpr int kHeight`
 
 Total scanlines per frame (NTSC).
 
-### `constexpr int unknown`
+### `constexpr int kLineClocks`
 
 Color clocks per scanline.
 
-### `constexpr int unknown`
+### `constexpr int kHBlank`
 
 Horizontal blank clocks at the start of each line.
 
-### `Player unknown`
+### `Player p_`
 
 Player 0 and Player 1 sprite state.
 
-### `Missile unknown`
+### `Missile m_`
 
 Missile 0 and Missile 1 sprite state.
 
-### `Ball unknown`
+### `Ball bl_`
 
 Ball sprite state.
 
-### `uint8_t unknown`
+### `uint8_t pf0_`
 
-### `uint8_t unknown`
+### `uint8_t pf1_`
 
-### `uint8_t unknown`
+### `uint8_t pf2_`
 
-### `uint8_t unknown`
+### `uint8_t ctrlpf_`
 
 Playfield graphics registers and control.
 
-### `uint8_t unknown`
+### `uint8_t colup_`
 
-### `uint8_t unknown`
+### `uint8_t colupf_`
 
-### `uint8_t unknown`
+### `uint8_t colubk_`
 
 Player, playfield and background colors.
 
-### `uint16_t unknown`
+### `uint16_t cx_`
 
 Collision latch bits, indexed by Cx.
 
-### `bool unknown`
+### `bool vsync_`
 
-### `bool unknown`
+### `bool vblank_`
 
-### `bool unknown`
+### `bool wsync_`
 
 Sync/blank/CPU-halt latches.
 
-### `bool unknown`
+### `bool hmoveBlank_`
 
-### `bool unknown`
+### `bool frameReady_`
 
 HMOVE blanking flag, frame-complete flag.
 
-### `bool unknown`
+### `bool fire_`
 
 Fire-button state per player.
 
-### `int unknown`
+### `int hpos_`
 
-### `int unknown`
+### `int vpos_`
 
 Current horizontal/vertical beam position.
 
-### `std::array< uint8_t, kWidth *kHeight > unknown`
+### `std::array< uint8_t, kWidth *kHeight > frame_`
 
 Rendered frame buffer.
 

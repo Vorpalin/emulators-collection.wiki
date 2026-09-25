@@ -6,13 +6,13 @@ Holds a loaded ROM image and services CPU reads/writes into the cartridge addres
 
 ## Functions
 
-### `unknown()`
+### `Cartbridge()`
 
 Construct an empty cartridge (no ROM loaded).
 
 **Source:** `src/emulators/Cartbridge/Cartbridge.hh`
 
-### `unknown(std::string & filename)`
+### `loadROM(std::string &filename)`
 
 **Return type:** `void`
 
@@ -25,7 +25,7 @@ Path to the ROM file to load.
 
 **Source:** `src/emulators/Cartbridge/Cartbridge.hh`
 
-### `unknown()`
+### `reset()`
 
 **Return type:** `void`
 
@@ -33,7 +33,7 @@ Reset cartridge state (e.g. current bank) to its default.
 
 **Source:** `src/emulators/Cartbridge/Cartbridge.hh`
 
-### `unknown(uint16_t address)`
+### `read(uint16_t address)`
 
 **Return type:** `uint8_t`
 
@@ -50,7 +50,7 @@ The byte value at that address.
 
 **Source:** `src/emulators/Cartbridge/Cartbridge.hh`
 
-### `unknown(uint16_t address, uint8_t value)`
+### `write(uint16_t address, uint8_t value)`
 
 **Return type:** `void`
 
@@ -73,11 +73,11 @@ Byte value written (may be ignored, depending on the bank-switching scheme).
 
 ## Variables
 
-### `std::vector< uint8_t > unknown`
+### `std::vector< uint8_t > romData`
 
 Raw ROM image data.
 
-### `uint8_t unknown`
+### `uint8_t bank`
 
 Currently selected bank, for bank-switched cartridges.
 
