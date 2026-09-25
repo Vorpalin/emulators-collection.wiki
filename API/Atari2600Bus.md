@@ -1,0 +1,188 @@
+# `Atari2600Bus`
+
+**Type:** class
+
+Concrete Bus implementation for the Atari 2600: decodes CPU addresses to the cartridge, RIOT (MOS6532) or TIA (TIA1A), owns the CPU65 core, and drives per-cycle ticking of the TIA.
+
+## Inheritance
+
+- `Bus`
+
+## Functions
+
+### `unknown()`
+
+Construct the bus and its owned CPU/cartridge/RIOT/TIA components.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown(std::string & filename)`
+
+**Return type:** `void`
+
+Load a cartridge ROM image.
+
+filename
+
+
+Path to the ROM file to load.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown()`
+
+**Return type:** `void`
+
+Reset the CPU and all attached components to their power-up state.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown(uint16_t address)`
+
+**Return type:** `uint8_t`
+
+Read a byte from the address decoded to cartridge, RIOT or TIA.
+
+address
+
+
+Full 16-bit CPU address. 
+
+
+
+The byte value read.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown(uint16_t address, uint8_t value)`
+
+**Return type:** `void`
+
+Write a byte to the address decoded to cartridge, RIOT or TIA. TIA audio-register writes also invoke the registered audio hook.
+
+address
+
+
+Full 16-bit CPU address. 
+
+
+
+
+value
+
+
+Byte value to write.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown()`
+
+**Return type:** `void`
+
+Advance the bus (and the TIA) by one clock cycle.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown()`
+
+**Return type:** `const uint8_t *`
+
+Access the TIA's current rendered frame buffer.
+
+Pointer to the pixel data (see TIA1A::frame()).
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown()`
+
+**Return type:** `bool`
+
+Whether the TIA has completed a full frame.
+
+True if a new frame is ready to be displayed.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown()`
+
+**Return type:** `void`
+
+Clear the TIA's frame-ready flag after the frame is consumed.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown(uint8_t swcha, uint8_t swchb, bool fire0, bool fire1)`
+
+**Return type:** `void`
+
+Update the RIOT's switch inputs and the TIA's fire-button state.
+
+swcha
+
+
+Value for Port A (SWCHA), e.g. joystick directions. 
+
+
+
+
+swchb
+
+
+Value for Port B (SWCHB), e.g. console switches. 
+
+
+
+
+fire0
+
+
+Fire-button state for player 0. 
+
+
+
+
+fire1
+
+
+Fire-button state for player 1.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+### `unknown(std::function< void(uint16_t, uint8_t)> hook)`
+
+**Return type:** `void`
+
+Register a callback invoked after every write to a TIA audio register (0x15..0x1A), e.g. to feed a TIAAudio instance.
+
+hook
+
+
+Callback receiving the written address and value.
+
+**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+
+## Variables
+
+### `CPU65 unknown`
+
+CPU core driving the Atari 2600.
+
+### `Cartbridge unknown`
+
+Loaded ROM and bank-switching state.
+
+### `MOS6532 unknown`
+
+RAM, I/O ports and timer.
+
+### `TIA1A unknown`
+
+Video generation and CPU-halt (WSYNC) signaling.
+
+### `std::function< void(uint16_t, uint8_t)> unknown`
+
+Optional hook fired on TIA audio-register writes.
+
+---
+
+*Automatically generated from Doxygen XML.*

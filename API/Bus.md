@@ -1,0 +1,78 @@
+# `Bus`
+
+**Type:** class
+
+Abstract interface for an emulated system bus: handles ROM loading, reset, timing ticks and memory-mapped reads/writes.
+
+## Functions
+
+### `unknown(std::string & filename)`
+
+**Return type:** `void`
+
+Load a ROM file into the system's memory.
+
+filename
+
+
+Path to the ROM file to load.
+
+**Source:** `src/emulators/BUS/Bus.hh`
+
+### `unknown()`
+
+**Return type:** `void`
+
+Reset the bus and any connected devices to their initial state.
+
+**Source:** `src/emulators/BUS/Bus.hh`
+
+### `unknown()`
+
+**Return type:** `void`
+
+Advance the bus and connected devices by one timing step.
+
+**Source:** `src/emulators/BUS/Bus.hh`
+
+### `unknown(uint16_t address)`
+
+**Return type:** `uint8_t`
+
+Read a byte from the given memory-mapped address.
+
+address
+
+
+Address to read from. 
+
+
+
+The byte value at that address.
+
+**Source:** `src/emulators/BUS/Bus.hh`
+
+### `unknown(uint16_t address, uint8_t value)`
+
+**Return type:** `void`
+
+Write a byte to the given memory-mapped address.
+
+address
+
+
+Address to write to. 
+
+
+
+
+value
+
+
+Byte value to write.
+
+**Source:** `src/emulators/BUS/Bus.hh`
+
+---
+
+*Automatically generated from Doxygen XML.*
