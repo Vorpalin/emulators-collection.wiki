@@ -16,7 +16,7 @@ A CHIP-8 emulator with support for Super-CHIP extensions.
 - Keyboard
 - ROM loading
 
-See the [CHIP-8 documentation](CHIP-8).
+See the [CHIP-8 documentation](Chip8).
 
 ### Atari 2600
 
@@ -30,7 +30,7 @@ The emulator is divided into several hardware components:
 - **Cartridge**
 - **System Bus**
 
-See the [Atari 2600 documentation](Atari-2600).
+See the [Atari 2600 documentation](Atari2600).
 
 ## Documentation
 
