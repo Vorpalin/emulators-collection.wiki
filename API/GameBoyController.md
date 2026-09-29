@@ -118,10 +118,18 @@ Bits 4-5 of 0xFF00 (active-low select lines).
 
 ## Enumerations
 
-### `anonymous`
+### `Button`
 
 Logical buttons. The value is the bit index in the internal buttons state (bits 0-3: D-pad, bits 4-7: action buttons).
 
+- `Right`: D-pad right.
+- `Left`: D-pad left.
+- `Up`: D-pad up.
+- `Down`: D-pad down.
+- `A`: A button.
+- `B`: B button.
+- `Select`: Select button.
+- `Start`: Start button.
 
 ---
 

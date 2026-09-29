@@ -54,8 +54,13 @@
 
 ## Enumerations
 
-### `anonymous`
+### `Flag`
 
+- `VBlank`
+- `LCDStat`
+- `Timer`
+- `Serial`
+- `Joypad`
 
 ---
 

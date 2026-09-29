@@ -205,10 +205,15 @@ External RAM enable flag (0x0000-0x1FFF writes).
 
 ## Enumerations
 
-### `anonymous`
+### `MBCType`
 
 Supported memory bank controller types.
 
+- `None`
+- `MBC1`
+- `MBC2`
+- `MBC3`
+- `MBC5`
 
 ---
 

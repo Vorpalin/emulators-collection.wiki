@@ -413,10 +413,25 @@ Rendered frame buffer.
 
 ## Enumerations
 
-### `anonymous`
+### `Cx`
 
 Bit indices into the collision latch register (cx_).
 
+- `M0P1`
+- `M0P0`
+- `M1P0`
+- `M1P1`
+- `P0PF`
+- `P0BL`
+- `P1PF`
+- `P1BL`
+- `M0PF`
+- `M0BL`
+- `M1PF`
+- `M1BL`
+- `BLPF`
+- `P0P1`
+- `M0M1`
 
 ---
 
