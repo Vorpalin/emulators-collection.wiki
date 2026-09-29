@@ -2,9 +2,15 @@
 
 **Type:** class
 
+Cartridge with memory bank controller (MBC) emulation.
+
+Holds the ROM image and external RAM, and translates CPU accesses in 0x0000-0x7FFF (ROM) and 0xA000-0xBFFF (external RAM) into accesses to the currently selected banks. Writes to the ROM area are interpreted as MBC register writes (RAM enable, bank select, mode select, RTC latch...).
+
 ## Functions
 
 ### `GameBoyCartbridge()`
+
+Constructs an empty cartridge (no ROM loaded).
 
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
@@ -12,11 +18,26 @@
 
 **Return type:** `void`
 
+Loads a ROM file and configures the MBC from its header.
+
+filename
+
+
+Path to the ROM file.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `filename` | Path to the ROM file. |
+
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
 ### `reset()`
 
 **Return type:** `void`
+
+Resets all MBC registers and banks to their power-on values.
 
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
@@ -24,11 +45,57 @@
 
 **Return type:** `uint8_t`
 
+Reads a byte from the cartridge.
+
+address
+
+
+Raw CPU/bus address (0x0000-0x7FFF for ROM, 0xA000-0xBFFF for external RAM); this class does its own offsetting. 
+
+
+
+The byte read (0xFF for disabled/absent RAM).
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Raw CPU/bus address (0x0000-0x7FFF for ROM, 0xA000-0xBFFF for external RAM); this class does its own offsetting. |
+
+#### Returns
+
+The byte read (0xFF for disabled/absent RAM).
+
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
 ### `write(uint16_t address, uint8_t value)`
 
 **Return type:** `void`
+
+Writes a byte to the cartridge.
+
+Addresses in 0x0000-0x7FFF drive the MBC registers; addresses in 0xA000-0xBFFF write external RAM (or RTC registers on MBC3).
+
+
+address
+
+
+Raw CPU/bus address. 
+
+
+
+
+value
+
+
+Value written.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `address` | Raw CPU/bus address. |
+| `value` | Value written. |
 
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
@@ -36,11 +103,17 @@
 
 **Return type:** `int`
 
+Returns the ROM bank currently mapped at 0x4000-0x7FFF.
+
+Intended for debugging.
+
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
 ### `detectMBC()`
 
 **Return type:** `void`
+
+Detects MBC type, ROM size and RAM size from the header.
 
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
@@ -48,53 +121,93 @@
 
 **Return type:** `int`
 
+Computes the ROM bank mapped at 0x4000-0x7FFF for the active MBC.
+
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
 ### `currentRamBank() const`
 
 **Return type:** `int`
 
+Computes the external RAM bank currently mapped at 0xA000-0xBFFF.
+
 **Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
 
 ## Variables
 
-### `std::vector< uint8_t > romData`
-
-### `std::vector< uint8_t > ramData`
-
-### `MBCType mbcType`
-
-### `int romBankCount`
-
-### `int ramBankCount`
-
-### `bool ramEnabled`
-
 ### `uint8_t mbc1RomBankLow`
+
+5-bit register, bits 0-4 of the ROM bank.
 
 ### `uint8_t mbc1BankHigh`
 
+2-bit register: ROM bank bits 5-6, or RAM bank.
+
 ### `bool mbc1Mode1`
+
+false = ROM banking mode, true = RAM banking mode.
 
 ### `uint8_t mbc2RomBank`
 
+4-bit ROM bank register.
+
 ### `uint8_t mbc3RomBank`
+
+7-bit register, full ROM bank number.
 
 ### `uint8_t mbc3RamBank`
 
+0x00-0x03 RAM bank, or 0x08-0x0C RTC register.
+
 ### `uint8_t rtcRegs`
+
+RTC: seconds, minutes, hours, day-low, day-high.
 
 ### `uint8_t rtcLatchedRegs`
 
+Latched copy of rtcRegs, read by the CPU.
+
 ### `uint8_t rtcLatchState`
+
+Tracks the 0x00 -> 0x01 latch write sequence.
 
 ### `uint16_t mbc5RomBank`
 
+9-bit ROM bank register (0-511).
+
 ### `uint8_t mbc5RamBank`
+
+4-bit RAM bank register.
+
+### `std::vector< uint8_t > romData`
+
+Whole ROM image.
+
+### `std::vector< uint8_t > ramData`
+
+External (battery) RAM.
+
+### `MBCType mbcType`
+
+Detected MBC type.
+
+### `int romBankCount`
+
+Number of 0x4000 ROM banks, min 2 (bank 0 + 1).
+
+### `int ramBankCount`
+
+Number of 0x2000 external RAM banks.
+
+### `bool ramEnabled`
+
+External RAM enable flag (0x0000-0x1FFF writes).
 
 ## Enumerations
 
 ### `anonymous`
+
+Supported memory bank controller types.
 
 
 ---

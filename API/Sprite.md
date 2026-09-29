@@ -2,11 +2,15 @@
 
 **Type:** struct
 
+One 4-byte OAM entry.
+
 ## Functions
 
 ### `priorityBehindBG() const`
 
 **Return type:** `bool`
+
+Bit 7: drawn behind BG colors 1-3.
 
 **Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
 
@@ -14,11 +18,15 @@
 
 **Return type:** `bool`
 
+Bit 6: vertical flip.
+
 **Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
 
 ### `flipX() const`
 
 **Return type:** `bool`
+
+Bit 5: horizontal flip.
 
 **Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
 
@@ -26,17 +34,27 @@
 
 **Return type:** `bool`
 
+Bit 4: uses OBP1 instead of OBP0.
+
 **Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
 
 ## Variables
 
 ### `uint8_t y`
 
+Y position + 16 (on-screen Y = y - 16).
+
 ### `uint8_t x`
+
+X position + 8 (on-screen X = x - 8).
 
 ### `uint8_t tileIndex`
 
+Tile index in VRAM.
+
 ### `uint8_t attributes`
+
+Flags (priority, flip, palette).
 
 ---
 

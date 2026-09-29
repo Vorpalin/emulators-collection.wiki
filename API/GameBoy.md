@@ -2,6 +2,10 @@
 
 **Type:** class
 
+Top-level Game Boy system.
+
+Owns the GameBoyBus (which in turn owns the CPU, PPU, cartridge, timer, joypad...) and implements the Emulator interface: ROM loading, main loop, input handling and rendering through SDL.
+
 ## Inheritance
 
 - `Emulator`
@@ -10,9 +14,13 @@
 
 ### `GameBoy()`
 
+Constructs the emulator and its bus.
+
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
 ### `~GameBoy()`
+
+Destroys the emulator and releases SDL resources.
 
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
@@ -20,18 +28,18 @@
 
 **Return type:** `void`
 
-Load a program/ROM file into the emulator, ready to be run.
+Loads a ROM file into the cartridge.
 
 filename
 
 
-Path to the ROM/program file to load.
+Path to the .gb ROM file.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `filename` | Path to the ROM/program file to load. |
+| `filename` | Path to the .gb ROM file. |
 
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
@@ -39,19 +47,21 @@ Path to the ROM/program file to load.
 
 **Return type:** `void`
 
+Resets the whole system (bus, CPU, PPU, ...) to power-on state.
+
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
 ### `run()`
 
 **Return type:** `int`
 
-Run the emulator's main execution loop.
+Runs the main emulation loop until the user quits.
 
-Implementation-defined exit code. By convention, returning 1 signals that the whole application should quit.
+Process-style exit code (0 on success).
 
 #### Returns
 
-Implementation-defined exit code. By convention, returning 1 signals that the whole application should quit.
+Process-style exit code (0 on success).
 
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
@@ -59,18 +69,18 @@ Implementation-defined exit code. By convention, returning 1 signals that the wh
 
 **Return type:** `void`
 
-Provide the SDL renderer the emulator should draw to.
+Sets the SDL renderer used to display frames.
 
 renderer
 
 
-SDL renderer to use for video output.
+SDL renderer (not owned).
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `renderer` | SDL renderer to use for video output. |
+| `renderer` | SDL renderer (not owned). |
 
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
@@ -78,11 +88,15 @@ SDL renderer to use for video output.
 
 **Return type:** `GameBoyBus &`
 
+Gives access to the system bus (useful for debugging/tests).
+
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
 ### `handleInput()`
 
 **Return type:** `void`
+
+Polls SDL events and forwards key states to the joypad.
 
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
@@ -90,17 +104,27 @@ SDL renderer to use for video output.
 
 **Return type:** `void`
 
+Uploads the PPU framebuffer to the texture and presents it.
+
 **Source:** `src/emulators/console/GameBoy/GameBoy.hh`
 
 ## Variables
 
 ### `GameBoyBus bus`
 
+System bus, owner of all hardware components.
+
 ### `bool isRunning`
+
+Main loop flag; set to false to quit.
 
 ### `SDL_Renderer * renderer`
 
+SDL renderer (not owned).
+
 ### `SDL_Texture * texture`
+
+Streaming texture holding the frame.
 
 ---
 

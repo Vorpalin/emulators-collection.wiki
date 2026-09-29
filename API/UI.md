@@ -14,6 +14,8 @@ Initialize SDL2, SDL_ttf, the window, renderer and font, and load the list of av
 
 ### `~UI()`
 
+Destroy the UI, including the SDL2 window, renderer, and font.
+
 **Source:** `src/UI/UI.hh`
 
 ### `run()`

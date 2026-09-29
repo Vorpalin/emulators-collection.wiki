@@ -2,6 +2,49 @@
 
 **Type:** class
 
+Connects the CPU to memory and I/O and drives component timing.
+
+The bus owns the CPU, cartridge, PPU, timer, joypad, interrupt controller, work RAM and high RAM, and routes every CPU access to the right component according to the Game Boy memory map:
+
+Range   
+Content    
+
+
+0x0000-0x7FFF   
+Cartridge ROM (banked)    
+
+
+0x8000-0x9FFF   
+Video RAM (PPU)    
+
+
+0xA000-0xBFFF   
+Cartridge external RAM    
+
+
+0xC000-0xDFFF   
+Work RAM    
+
+
+0xE000-0xFDFF   
+Echo of work RAM    
+
+
+0xFE00-0xFE9F   
+OAM (PPU)    
+
+
+0xFF00-0xFF7F   
+I/O registers    
+
+
+0xFF80-0xFFFE   
+High RAM    
+
+
+0xFFFF   
+Interrupt Enable register
+
 ## Inheritance
 
 - `Bus`
@@ -9,6 +52,8 @@
 ## Functions
 
 ### `GameBoyBus()`
+
+Constructs the bus and all attached components.
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -20,18 +65,18 @@
 
 **Return type:** `void`
 
-Load a ROM file into the system's memory.
+Loads a ROM into the cartridge.
 
 filename
 
 
-Path to the ROM file to load.
+Path to the ROM file.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `filename` | Path to the ROM file to load. |
+| `filename` | Path to the ROM file. |
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -39,7 +84,7 @@ Path to the ROM file to load.
 
 **Return type:** `void`
 
-Reset the bus and any connected devices to their initial state.
+Resets all components to their power-on state.
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -47,26 +92,26 @@ Reset the bus and any connected devices to their initial state.
 
 **Return type:** `uint8_t`
 
-Read a byte from the given memory-mapped address.
+Reads a byte from the memory map.
 
 address
 
 
-Address to read from. 
+16-bit bus address. 
 
 
 
-The byte value at that address.
+Byte at that address.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `address` | Address to read from. |
+| `address` | 16-bit bus address. |
 
 #### Returns
 
-The byte value at that address.
+Byte at that address.
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -74,12 +119,12 @@ The byte value at that address.
 
 **Return type:** `void`
 
-Write a byte to the given memory-mapped address.
+Writes a byte to the memory map.
 
 address
 
 
-Address to write to. 
+16-bit bus address. 
 
 
 
@@ -87,14 +132,14 @@ Address to write to.
 value
 
 
-Byte value to write.
+Byte to write.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `address` | Address to write to. |
-| `value` | Byte value to write. |
+| `address` | 16-bit bus address. |
+| `value` | Byte to write. |
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -102,7 +147,9 @@ Byte value to write.
 
 **Return type:** `void`
 
-Advance the bus and connected devices by one timing step.
+Advances the whole system (timer, PPU, DMA, ...) by one step.
+
+Typically called once per elapsed machine cycle by the CPU.
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -110,11 +157,17 @@ Advance the bus and connected devices by one timing step.
 
 **Return type:** `GameBoyPPU`
 
+Returns a copy of the PPU.
+
+This returns by value, so a full copy (VRAM, OAM, framebuffer) is made on each call. Prefer exposing a const reference.
+
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
 ### `getJoypad()`
 
 **Return type:** `GameBoyController &`
+
+Gives access to the joypad, to feed it host input.
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -122,11 +175,21 @@ Advance the bus and connected devices by one timing step.
 
 **Return type:** `const std::array< uint8_t, 160 *144 > &`
 
+Returns the current 160x144 PPU framebuffer (shade per pixel).
+
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
 ### `consumeFrameReady()`
 
 **Return type:** `bool`
+
+Tells whether a new frame has been completed since the last call, and clears the flag.
+
+true if a frame is ready to be displayed.
+
+#### Returns
+
+true if a frame is ready to be displayed.
 
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
@@ -134,33 +197,70 @@ Advance the bus and connected devices by one timing step.
 
 **Return type:** `void`
 
+Starts an OAM DMA transfer (write to 0xFF46).
+
+sourceHigh
+
+
+High byte of the source address; 160 bytes are copied from sourceHigh << 8 into OAM.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `sourceHigh` | High byte of the source address; 160 bytes are copied from sourceHigh << 8 into OAM. |
+
 **Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
 
 ## Variables
 
 ### `InterruptController interrupts`
 
+Interrupt controller (IF at 0xFF0F, IE at 0xFFFF). Public so that the CPU and peripherals can request/query interrupts.
+
 ### `LR35902 cpu`
+
+Sharp LR35902 CPU.
 
 ### `GameBoyCartbridge cartbridge`
 
+Cartridge (ROM + external RAM).
+
 ### `GameBoyPPU ppu`
+
+Picture processing unit.
 
 ### `std::array< uint8_t, 0x2000 > wram`
 
+Work RAM (0xC000-0xDFFF).
+
 ### `std::array< uint8_t, 0x7F > hram`
+
+High RAM (0xFF80-0xFFFE).
 
 ### `GameBoyTimer timer`
 
+DIV/TIMA/TMA/TAC timer.
+
 ### `GameBoyController joypad`
+
+Joypad register (0xFF00).
 
 ### `uint8_t serialData`
 
+Serial transfer data (SB, 0xFF01).
+
 ### `uint8_t serialControl`
+
+Serial transfer control (SC, 0xFF02).
 
 ### `bool dmaActive`
 
+True while an OAM DMA transfer is running.
+
 ### `bool frameReady`
+
+Set by the PPU when a frame is complete.
 
 ---
 
