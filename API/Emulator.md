@@ -25,6 +25,10 @@ Path to the ROM/program file to load.
 
 **Source:** `src/emulator_schema/emulator.hh`
 
+### `~Emulator()=default`
+
+**Source:** `src/emulator_schema/emulator.hh`
+
 ### `run()=0`
 
 **Return type:** `int`

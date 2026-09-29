@@ -10,23 +10,23 @@ Generates the Atari 2600's two TIA audio channels in real time via an SDL2 audio
 
 Construct the audio engine (does not open the audio device; call open() for that) and zero all registers.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `~TIAAudio()`
 
 Destroy the audio engine, closing the audio device if open.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `TIAAudio(const TIAAudio &)=delete`
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `operator=(const TIAAudio &)=delete`
 
 **Return type:** `TIAAudio &`
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `open(int freq=44100, int bufferSamples=512)`
 
@@ -65,7 +65,7 @@ True on success, false if SDL audio init or device open failed.
 
 True on success, false if SDL audio init or device open failed.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `close()`
 
@@ -75,7 +75,7 @@ Close the audio device and shut down the SDL audio subsystem if this instance in
 
 Safe to call several times, and safe after SDL_Quit(). Call it while SDL is still alive (e.g. at the end of run()) rather than relying on the destructor, which may run after the program has already shut SDL down.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `write(uint16_t addr, uint8_t value)`
 
@@ -106,7 +106,7 @@ Byte value written; masked to the register's valid bits.
 | `addr` | Register address; only the low 6 bits are used, and only 0x15..0x1A are audio registers. |
 | `value` | Byte value written; masked to the register's valid bits. |
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `update()`
 
@@ -114,7 +114,7 @@ Byte value written; masked to the register's valid bits.
 
 Per-frame housekeeping: corks the audio stream after ~0.5 s of silence (both channel volumes at zero), which also flushes any latency the audio server has accumulated. Call once per emulated frame.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `setSampleRate(int hz)`
 
@@ -133,7 +133,7 @@ New sample rate, in Hz.
 |---|---|
 | `hz` | New sample rate, in Hz. |
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `generate(int16_t *out, int count)`
 
@@ -164,7 +164,7 @@ Number of samples to generate.
 | `out` | Destination buffer for count mono 16-bit samples. |
 | `count` | Number of samples to generate. |
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `lfsr4(uint8_t &r)`
 
@@ -191,7 +191,7 @@ New output bit.
 
 New output bit.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `lfsr5(uint8_t &r)`
 
@@ -218,7 +218,7 @@ New output bit.
 
 New output bit.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `lfsr9(uint16_t &r)`
 
@@ -245,7 +245,7 @@ New output bit.
 
 New output bit.
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `pattern31(int pos)`
 
@@ -272,7 +272,7 @@ True while the pattern is "high".
 
 True while the pattern is "high".
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `tick(Channel &ch, uint8_t audc, uint8_t audf)`
 
@@ -309,7 +309,7 @@ AUDFx register value (frequency divider).
 | `audc` | AUDCx register value (waveform/noise type). |
 | `audf` | AUDFx register value (frequency divider). |
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ### `callback(void *userdata, Uint8 *stream, int len)`
 
@@ -346,7 +346,7 @@ Length of stream, in bytes.
 | `stream` | Destination buffer, as raw bytes. |
 | `len` | Length of stream, in bytes. |
 
-**Source:** `src/emulators/chip/TIA1A/TIAAudio.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIAAudio.hh`
 
 ## Variables
 

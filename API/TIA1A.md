@@ -10,7 +10,7 @@ Emulates the Atari 2600's TIA video chip. Advances one color clock at a time via
 
 Construct the TIA and reset it to its power-up state.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `reset()`
 
@@ -18,7 +18,7 @@ Construct the TIA and reset it to its power-up state.
 
 Reset all TIA registers and internal state.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `tick()`
 
@@ -26,7 +26,7 @@ Reset all TIA registers and internal state.
 
 Advance the TIA by one color clock, updating beam position, rendering the current pixel when appropriate, and tracking frame completion.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `write(uint16_t addr, uint8_t value)`
 
@@ -54,7 +54,7 @@ Byte value written.
 | `addr` | Register address (TIA address space). |
 | `value` | Byte value written. |
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `read(uint16_t addr) const`
 
@@ -81,7 +81,7 @@ The byte value read.
 
 The byte value read.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `cpuHalted() const`
 
@@ -95,7 +95,7 @@ True if the CPU is halted.
 
 True if the CPU is halted.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `frameReady() const`
 
@@ -109,7 +109,7 @@ True if a new frame is available in frame().
 
 True if a new frame is available in frame().
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `clearFrameReady()`
 
@@ -117,7 +117,7 @@ True if a new frame is available in frame().
 
 Clear the frame-ready flag after the caller has consumed the frame buffer.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `frame() const`
 
@@ -131,7 +131,7 @@ Pointer to kWidth * kHeight color-index pixels.
 
 Pointer to kWidth * kHeight color-index pixels.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `setFire(int player, bool pressed)`
 
@@ -159,7 +159,7 @@ True if the fire button is currently pressed.
 | `player` | Player index (0 or 1). |
 | `pressed` | True if the fire button is currently pressed. |
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `renderPixel(int x)`
 
@@ -186,7 +186,7 @@ Color index for the pixel.
 
 Color index for the pixel.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `playfieldBit(int x) const`
 
@@ -213,7 +213,7 @@ True if the playfield bit is set at x.
 
 True if the playfield bit is set at x.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `playerPixel(const Player &p, int x) const`
 
@@ -249,7 +249,7 @@ True if the player's graphics bitmap is set at x.
 
 True if the player's graphics bitmap is set at x.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `missilePixel(const Missile &m, const Player &p, int x) const`
 
@@ -294,7 +294,7 @@ True if the missile is visible at x.
 
 True if the missile is visible at x.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `ballPixel(int x) const`
 
@@ -321,7 +321,7 @@ True if the ball is visible at x.
 
 True if the ball is visible at x.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ### `applyHmove()`
 
@@ -329,7 +329,7 @@ True if the ball is visible at x.
 
 Apply the extra-clock horizontal motion (HMOVE) adjustment to all sprite position counters.
 
-**Source:** `src/emulators/chip/TIA1A/TIA1A.hh`
+**Source:** `src/emulators/PPU/TIA1A/TIA1A.hh`
 
 ## Variables
 

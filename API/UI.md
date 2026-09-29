@@ -12,6 +12,10 @@ Initialize SDL2, SDL_ttf, the window, renderer and font, and load the list of av
 
 **Source:** `src/UI/UI.hh`
 
+### `~UI()`
+
+**Source:** `src/UI/UI.hh`
+
 ### `run()`
 
 **Return type:** `void`
