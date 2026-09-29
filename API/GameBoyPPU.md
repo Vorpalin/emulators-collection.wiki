@@ -14,7 +14,7 @@ Each scanline lasts 456 dots and goes through OAM scan, drawing and HBlank; line
 
 Registers the callback raised for the VBlank interrupt.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `onStatInterrupt(std::function< void()> cb)`
 
@@ -22,13 +22,13 @@ Registers the callback raised for the VBlank interrupt.
 
 Registers the callback raised for the STAT interrupt.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `GameBoyPPU()`
 
 Constructs the PPU in its post-boot state.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `reset()`
 
@@ -36,7 +36,7 @@ Constructs the PPU in its post-boot state.
 
 Resets registers, memories, framebuffer and timing.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `tick(uint8_t cycles)`
 
@@ -55,9 +55,9 @@ Number of dots (PPU clock cycles) elapsed.
 |---|---|
 | `cycles` | Number of dots (PPU clock cycles) elapsed. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
-### `readMemory(uint16_t address)`
+### `read(uint16_t address)`
 
 **Return type:** `uint8_t`
 
@@ -82,9 +82,9 @@ Byte read.
 
 Byte read.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
-### `writeMemory(uint16_t address, uint8_t value)`
+### `write(uint16_t address, uint8_t value)`
 
 **Return type:** `void`
 
@@ -110,7 +110,7 @@ Byte to write.
 | `address` | Bus address. |
 | `value` | Byte to write. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `readVRAM(uint16_t addr) const`
 
@@ -129,7 +129,7 @@ Bus address in 0x8000-0x9FFF.
 |---|---|
 | `addr` | Bus address in 0x8000-0x9FFF. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `writeVRAM(uint16_t addr, uint8_t value)`
 
@@ -157,7 +157,7 @@ Byte to write.
 | `addr` | Bus address in 0x8000-0x9FFF. |
 | `value` | Byte to write. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `readOAM(uint16_t addr) const`
 
@@ -176,7 +176,7 @@ Bus address in 0xFE00-0xFE9F.
 |---|---|
 | `addr` | Bus address in 0xFE00-0xFE9F. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `writeOAM(uint16_t addr, uint8_t value)`
 
@@ -204,7 +204,7 @@ Byte to write.
 | `addr` | Bus address in 0xFE00-0xFE9F. |
 | `value` | Byte to write. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `readRegister(uint16_t addr) const`
 
@@ -223,7 +223,7 @@ Bus address in 0xFF40-0xFF4B.
 |---|---|
 | `addr` | Bus address in 0xFF40-0xFF4B. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `writeRegister(uint16_t addr, uint8_t value)`
 
@@ -251,7 +251,7 @@ Byte to write.
 | `addr` | Bus address in 0xFF40-0xFF4B. |
 | `value` | Byte to write. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `framebuffer() const`
 
@@ -265,7 +265,7 @@ Returns the current framebuffer.
 
 160x144 array, one byte per pixel (palette-resolved shade).
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `onFrameReady(std::function< void()> callback)`
 
@@ -284,7 +284,7 @@ Function to call at the start of VBlank.
 |---|---|
 | `callback` | Function to call at the start of VBlank. |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `registers() const`
 
@@ -292,7 +292,7 @@ Function to call at the start of VBlank.
 
 Read-only access to the PPU registers.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `changeMode(Mode newMode)`
 
@@ -300,7 +300,7 @@ Read-only access to the PPU registers.
 
 Switches PPU mode, updates STAT and fires STAT interrupts if enabled.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `renderScanline()`
 
@@ -308,7 +308,7 @@ Switches PPU mode, updates STAT and fires STAT interrupts if enabled.
 
 Renders the current scanline (BG, window, then sprites).
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `renderBackgroundLine(int line)`
 
@@ -327,7 +327,7 @@ Scanline (0-143).
 |---|---|
 | `line` | Scanline (0-143). |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `renderWindowLine(int line)`
 
@@ -346,7 +346,7 @@ Scanline (0-143).
 |---|---|
 | `line` | Scanline (0-143). |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `renderSpritesLine(int line)`
 
@@ -365,7 +365,7 @@ Scanline (0-143).
 |---|---|
 | `line` | Scanline (0-143). |
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `checkLYC()`
 
@@ -373,7 +373,7 @@ Scanline (0-143).
 
 Compares LY with LYC, updates the coincidence flag and STAT interrupt.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `getColorFromPalette(uint8_t paletteReg, uint8_t colorIndex) const`
 
@@ -409,7 +409,7 @@ Resulting shade (0-3).
 
 Resulting shade (0-3).
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `readTilePixel(uint16_t tileDataAddr, int tileX, int tileY) const`
 
@@ -454,7 +454,7 @@ Pixel row within the tile (0-7).
 
 2-bit color index (0-3).
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ## Variables
 

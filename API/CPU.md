@@ -18,7 +18,7 @@ The number of cycles the executed instruction consumed.
 
 The number of cycles the executed instruction consumed.
 
-**Source:** `src/emulators/CPU/CPU.hh`
+**Source:** `src/emulators/cpu/CPU.hh`
 
 ### `reset()=0`
 
@@ -26,9 +26,9 @@ The number of cycles the executed instruction consumed.
 
 Reset the CPU to its initial power-up state.
 
-**Source:** `src/emulators/CPU/CPU.hh`
+**Source:** `src/emulators/cpu/CPU.hh`
 
-### `readMemory(uint32_t &cycles, uint16_t address)=0`
+### `read(uint32_t &cycles, uint16_t address)=0`
 
 **Return type:** `uint8_t`
 
@@ -62,9 +62,9 @@ The byte value at that address.
 
 The byte value at that address.
 
-**Source:** `src/emulators/CPU/CPU.hh`
+**Source:** `src/emulators/cpu/CPU.hh`
 
-### `writeMemory(uint32_t &cycles, uint16_t address, uint8_t value)=0`
+### `write(uint32_t &cycles, uint16_t address, uint8_t value)=0`
 
 **Return type:** `void`
 
@@ -99,7 +99,7 @@ Byte value to write.
 | `address` | Address to write to. |
 | `value` | Byte value to write. |
 
-**Source:** `src/emulators/CPU/CPU.hh`
+**Source:** `src/emulators/cpu/CPU.hh`
 
 ---
 

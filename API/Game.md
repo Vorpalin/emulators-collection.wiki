@@ -33,7 +33,7 @@ Directory containing the ROM file.
 | `file` | Name of the ROM file (including extension), without the directory path. |
 | `dir` | Directory containing the ROM file. |
 
-**Source:** `src/game/game.hh`
+**Source:** `src/game/Game.hh`
 
 ### `getName()`
 
@@ -47,7 +47,7 @@ The game's name.
 
 The game's name.
 
-**Source:** `src/game/game.hh`
+**Source:** `src/game/Game.hh`
 
 ### `loadGame(SDL_Renderer *renderer)`
 
@@ -74,7 +74,7 @@ The emulator's run() result, or 0 if no emulator was created for this game's fil
 
 The emulator's run() result, or 0 if no emulator was created for this game's file type.
 
-**Source:** `src/game/game.hh`
+**Source:** `src/game/Game.hh`
 
 ## Variables
 
@@ -86,7 +86,7 @@ Display name (file name without extension).
 
 Full path to the ROM file on disk.
 
-### `std::unique_ptr< Emulator > emulator`
+### `std::unique_ptr< Console > emulator`
 
 Emulator instance used to run the game.
 

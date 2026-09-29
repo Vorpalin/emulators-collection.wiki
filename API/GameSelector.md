@@ -24,7 +24,7 @@ Path to the directory containing game/ROM files.
 |---|---|
 | `gamesDirectory` | Path to the directory containing game/ROM files. |
 
-**Source:** `src/game_selector/game_selector.hh`
+**Source:** `src/game_selector/GameSelector.hh`
 
 ### `nextGame()`
 
@@ -32,7 +32,7 @@ Path to the directory containing game/ROM files.
 
 Move the selection to the next game, wrapping around at the end of the list.
 
-**Source:** `src/game_selector/game_selector.hh`
+**Source:** `src/game_selector/GameSelector.hh`
 
 ### `previousGame()`
 
@@ -40,7 +40,7 @@ Move the selection to the next game, wrapping around at the end of the list.
 
 Move the selection to the previous game, wrapping around at the start of the list.
 
-**Source:** `src/game_selector/game_selector.hh`
+**Source:** `src/game_selector/GameSelector.hh`
 
 ### `selectGame(SDL_Renderer *renderer)`
 
@@ -67,7 +67,7 @@ The result of Game::loadGame(), or 0 if there are no games.
 
 The result of Game::loadGame(), or 0 if there are no games.
 
-**Source:** `src/game_selector/game_selector.hh`
+**Source:** `src/game_selector/GameSelector.hh`
 
 ### `getGames()`
 
@@ -81,7 +81,7 @@ Vector of game names.
 
 Vector of game names.
 
-**Source:** `src/game_selector/game_selector.hh`
+**Source:** `src/game_selector/GameSelector.hh`
 
 ### `getSelectedGameIndex()`
 
@@ -95,7 +95,7 @@ Index into the games list.
 
 Index into the games list.
 
-**Source:** `src/game_selector/game_selector.hh`
+**Source:** `src/game_selector/GameSelector.hh`
 
 ## Variables
 

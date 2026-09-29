@@ -4,11 +4,11 @@
 
 Top-level Game Boy system.
 
-Owns the GameBoyBus (which in turn owns the CPU, PPU, cartridge, timer, joypad...) and implements the Emulator interface: ROM loading, main loop, input handling and rendering through SDL.
+Owns the GameBoyBus (which in turn owns the CPU, PPU, cartridge, timer, joypad...) and implements the Console interface: ROM loading, main loop, input handling and rendering through SDL.
 
 ## Inheritance
 
-- `Emulator`
+- `Console`
 
 ## Functions
 
@@ -16,13 +16,13 @@ Owns the GameBoyBus (which in turn owns the CPU, PPU, cartridge, timer, joypad..
 
 Constructs the emulator and its bus.
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `~GameBoy()`
 
 Destroys the emulator and releases SDL resources.
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `loadProgram(const std::string &filename)`
 
@@ -41,7 +41,7 @@ Path to the .gb ROM file.
 |---|---|
 | `filename` | Path to the .gb ROM file. |
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `reset()`
 
@@ -49,7 +49,7 @@ Path to the .gb ROM file.
 
 Resets the whole system (bus, CPU, PPU, ...) to power-on state.
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `run()`
 
@@ -63,7 +63,7 @@ Process-style exit code (0 on success).
 
 Process-style exit code (0 on success).
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `setRenderer(SDL_Renderer *renderer)`
 
@@ -82,7 +82,7 @@ SDL renderer (not owned).
 |---|---|
 | `renderer` | SDL renderer (not owned). |
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `getBus()`
 
@@ -90,7 +90,7 @@ SDL renderer (not owned).
 
 Gives access to the system bus (useful for debugging/tests).
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `handleInput()`
 
@@ -98,7 +98,7 @@ Gives access to the system bus (useful for debugging/tests).
 
 Polls SDL events and forwards key states to the joypad.
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ### `renderFrame()`
 
@@ -106,7 +106,7 @@ Polls SDL events and forwards key states to the joypad.
 
 Uploads the PPU framebuffer to the texture and presents it.
 
-**Source:** `src/emulators/console/GameBoy/GameBoy.hh`
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ## Variables
 

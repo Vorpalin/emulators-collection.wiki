@@ -12,7 +12,7 @@ One 4-byte OAM entry.
 
 Bit 7: drawn behind BG colors 1-3.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `flipY() const`
 
@@ -20,7 +20,7 @@ Bit 7: drawn behind BG colors 1-3.
 
 Bit 6: vertical flip.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `flipX() const`
 
@@ -28,7 +28,7 @@ Bit 6: vertical flip.
 
 Bit 5: horizontal flip.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `paletteOBP1() const`
 
@@ -36,7 +36,7 @@ Bit 5: horizontal flip.
 
 Bit 4: uses OBP1 instead of OBP0.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ## Variables
 

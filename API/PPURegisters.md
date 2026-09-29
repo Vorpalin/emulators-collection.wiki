@@ -14,7 +14,7 @@ Default values correspond to the state after the boot ROM has run.
 
 Bit 7: LCD on.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `windowTileMapHigh() const`
 
@@ -22,7 +22,7 @@ Bit 7: LCD on.
 
 Bit 6: window map at 0x9C00.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `windowEnabled() const`
 
@@ -30,7 +30,7 @@ Bit 6: window map at 0x9C00.
 
 Bit 5: window on.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `bgWindowDataLow() const`
 
@@ -38,7 +38,7 @@ Bit 5: window on.
 
 Bit 4: BG/window tile data at 0x8000 (unsigned indices).
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `bgTileMapHigh() const`
 
@@ -46,7 +46,7 @@ Bit 4: BG/window tile data at 0x8000 (unsigned indices).
 
 Bit 3: BG map at 0x9C00.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `spriteSize8x16() const`
 
@@ -54,7 +54,7 @@ Bit 3: BG map at 0x9C00.
 
 Bit 2: 8x16 sprites.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `spritesEnabled() const`
 
@@ -62,7 +62,7 @@ Bit 2: 8x16 sprites.
 
 Bit 1: sprites on.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `bgWindowEnabled() const`
 
@@ -70,7 +70,7 @@ Bit 1: sprites on.
 
 Bit 0: BG/window on.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `mode() const`
 
@@ -78,7 +78,7 @@ Bit 0: BG/window on.
 
 Current PPU mode (STAT bits 0-1).
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `setMode(Mode m)`
 
@@ -86,7 +86,7 @@ Current PPU mode (STAT bits 0-1).
 
 Sets the PPU mode bits (STAT bits 0-1), leaving other bits intact.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `lycInterruptEnabled() const`
 
@@ -94,7 +94,7 @@ Sets the PPU mode bits (STAT bits 0-1), leaving other bits intact.
 
 Bit 6: LYC=LY STAT interrupt.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `oamInterruptEnabled() const`
 
@@ -102,7 +102,7 @@ Bit 6: LYC=LY STAT interrupt.
 
 Bit 5: mode 2 (OAM) STAT interrupt.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `vblankInterruptEnabled() const`
 
@@ -110,7 +110,7 @@ Bit 5: mode 2 (OAM) STAT interrupt.
 
 Bit 4: mode 1 (VBlank) STAT interrupt.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `hblankInterruptEnabled() const`
 
@@ -118,7 +118,7 @@ Bit 4: mode 1 (VBlank) STAT interrupt.
 
 Bit 3: mode 0 (HBlank) STAT interrupt.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `coincidenceFlag() const`
 
@@ -126,7 +126,7 @@ Bit 3: mode 0 (HBlank) STAT interrupt.
 
 Bit 2: LY == LYC.
 
-**Source:** `src/emulators/PPU/GameBoyPPU/GameBoyPPU.hh`
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ## Variables
 

@@ -1,4 +1,4 @@
-# `Cartbridge`
+# `Atari2600Cartridge`
 
 **Type:** class
 
@@ -6,11 +6,11 @@ Holds a loaded ROM image and services CPU reads/writes into the cartridge addres
 
 ## Functions
 
-### `Cartbridge()`
+### `Atari2600Cartridge()`
 
 Construct an empty cartridge (no ROM loaded).
 
-**Source:** `src/emulators/Cartbridge/Cartbridge.hh`
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
 ### `loadROM(std::string &filename)`
 
@@ -29,7 +29,7 @@ Path to the ROM file to load.
 |---|---|
 | `filename` | Path to the ROM file to load. |
 
-**Source:** `src/emulators/Cartbridge/Cartbridge.hh`
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
 ### `reset()`
 
@@ -37,7 +37,7 @@ Path to the ROM file to load.
 
 Reset cartridge state (e.g. current bank) to its default.
 
-**Source:** `src/emulators/Cartbridge/Cartbridge.hh`
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
 ### `read(uint16_t address)`
 
@@ -64,7 +64,7 @@ The byte value at that address.
 
 The byte value at that address.
 
-**Source:** `src/emulators/Cartbridge/Cartbridge.hh`
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
 ### `write(uint16_t address, uint8_t value)`
 
@@ -92,7 +92,7 @@ Byte value written (may be ignored, depending on the bank-switching scheme).
 | `address` | Address within the cartridge address space. |
 | `value` | Byte value written (may be ignored, depending on the bank-switching scheme). |
 
-**Source:** `src/emulators/Cartbridge/Cartbridge.hh`
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
 ## Variables
 

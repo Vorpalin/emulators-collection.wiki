@@ -55,11 +55,11 @@ Interrupt Enable register
 
 Constructs the bus and all attached components.
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `~GameBoyBus()`
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `loadROM(std::string &filename)`
 
@@ -78,7 +78,7 @@ Path to the ROM file.
 |---|---|
 | `filename` | Path to the ROM file. |
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `reset()`
 
@@ -86,9 +86,9 @@ Path to the ROM file.
 
 Resets all components to their power-on state.
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
-### `readMemory(uint16_t address)`
+### `read(uint16_t address)`
 
 **Return type:** `uint8_t`
 
@@ -113,9 +113,9 @@ Byte at that address.
 
 Byte at that address.
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
-### `writeMemory(uint16_t address, uint8_t value)`
+### `write(uint16_t address, uint8_t value)`
 
 **Return type:** `void`
 
@@ -141,7 +141,7 @@ Byte to write.
 | `address` | 16-bit bus address. |
 | `value` | Byte to write. |
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `tick()`
 
@@ -151,17 +151,7 @@ Advances the whole system (timer, PPU, DMA, ...) by one step.
 
 Typically called once per elapsed machine cycle by the CPU.
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
-
-### `getPPU() const`
-
-**Return type:** `GameBoyPPU`
-
-Returns a copy of the PPU.
-
-This returns by value, so a full copy (VRAM, OAM, framebuffer) is made on each call. Prefer exposing a const reference.
-
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `getJoypad()`
 
@@ -169,7 +159,7 @@ This returns by value, so a full copy (VRAM, OAM, framebuffer) is made on each c
 
 Gives access to the joypad, to feed it host input.
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `getFramebuffer() const`
 
@@ -177,7 +167,7 @@ Gives access to the joypad, to feed it host input.
 
 Returns the current 160x144 PPU framebuffer (shade per pixel).
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `consumeFrameReady()`
 
@@ -191,7 +181,7 @@ true if a frame is ready to be displayed.
 
 true if a frame is ready to be displayed.
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `startOamDma(uint8_t sourceHigh)`
 
@@ -210,11 +200,11 @@ High byte of the source address; 160 bytes are copied from sourceHigh << 8 into 
 |---|---|
 | `sourceHigh` | High byte of the source address; 160 bytes are copied from sourceHigh << 8 into OAM. |
 
-**Source:** `src/emulators/BUS/GameBoyBus/GameBoyBus.hh`
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ## Variables
 
-### `InterruptController interrupts`
+### `GameBoyInterruptController interrupts`
 
 Interrupt controller (IF at 0xFF0F, IE at 0xFFFF). Public so that the CPU and peripherals can request/query interrupts.
 
@@ -222,7 +212,7 @@ Interrupt controller (IF at 0xFF0F, IE at 0xFFFF). Public so that the CPU and pe
 
 Sharp LR35902 CPU.
 
-### `GameBoyCartbridge cartbridge`
+### `GameBoyCartridge cartridge`
 
 Cartridge (ROM + external RAM).
 

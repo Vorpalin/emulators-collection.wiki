@@ -9,7 +9,7 @@ A Joypad interrupt is requested on the falling edge of a button (i.e. when it go
 
 ## Functions
 
-### `GameBoyController(InterruptController *interrupts)`
+### `GameBoyController(GameBoyInterruptController *interrupts)`
 
 Constructs the controller.
 
@@ -24,7 +24,7 @@ Interrupt controller used to raise the Joypad interrupt. Not owned; must outlive
 |---|---|
 | `interrupts` | Interrupt controller used to raise the Joypad interrupt. Not owned; must outlive this object. |
 
-**Source:** `src/emulators/Controller/GameBoyController/GameBoyController.hh`
+**Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 
 ### `reset()`
 
@@ -32,7 +32,7 @@ Interrupt controller used to raise the Joypad interrupt. Not owned; must outlive
 
 Releases all buttons and deselects both button groups.
 
-**Source:** `src/emulators/Controller/GameBoyController/GameBoyController.hh`
+**Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 
 ### `setButton(Button button, bool pressed)`
 
@@ -63,7 +63,7 @@ true if pressed, false if released.
 | `button` | The button to update. |
 | `pressed` | true if pressed, false if released. |
 
-**Source:** `src/emulators/Controller/GameBoyController/GameBoyController.hh`
+**Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 
 ### `read() const`
 
@@ -78,7 +78,7 @@ Value of the register.
 
 Value of the register.
 
-**Source:** `src/emulators/Controller/GameBoyController/GameBoyController.hh`
+**Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 
 ### `write(uint8_t value)`
 
@@ -100,11 +100,11 @@ Value written by the CPU.
 |---|---|
 | `value` | Value written by the CPU. |
 
-**Source:** `src/emulators/Controller/GameBoyController/GameBoyController.hh`
+**Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 
 ## Variables
 
-### `InterruptController * interrupts`
+### `GameBoyInterruptController * interrupts`
 
 Interrupt controller (not owned).
 

@@ -1,4 +1,4 @@
-# `Emulator`
+# `Console`
 
 **Type:** class
 
@@ -23,11 +23,13 @@ Path to the ROM/program file to load.
 |---|---|
 | `filename` | Path to the ROM/program file to load. |
 
-**Source:** `src/emulator_schema/emulator.hh`
+**Source:** `src/emulators/console/Console.hh`
 
-### `~Emulator()=default`
+### `~Console()=default`
 
-**Source:** `src/emulator_schema/emulator.hh`
+Destructor for the Console class.
+
+**Source:** `src/emulators/console/Console.hh`
 
 ### `run()=0`
 
@@ -41,7 +43,7 @@ Implementation-defined exit code. By convention, returning 1 signals that the wh
 
 Implementation-defined exit code. By convention, returning 1 signals that the whole application should quit.
 
-**Source:** `src/emulator_schema/emulator.hh`
+**Source:** `src/emulators/console/Console.hh`
 
 ### `setRenderer(SDL_Renderer *renderer)=0`
 
@@ -60,7 +62,7 @@ SDL renderer to use for video output.
 |---|---|
 | `renderer` | SDL renderer to use for video output. |
 
-**Source:** `src/emulator_schema/emulator.hh`
+**Source:** `src/emulators/console/Console.hh`
 
 ---
 

@@ -23,7 +23,7 @@ Path to the ROM file to load.
 |---|---|
 | `filename` | Path to the ROM file to load. |
 
-**Source:** `src/emulators/BUS/Bus.hh`
+**Source:** `src/emulators/bus/Bus.hh`
 
 ### `reset()=0`
 
@@ -31,7 +31,7 @@ Path to the ROM file to load.
 
 Reset the bus and any connected devices to their initial state.
 
-**Source:** `src/emulators/BUS/Bus.hh`
+**Source:** `src/emulators/bus/Bus.hh`
 
 ### `tick()=0`
 
@@ -39,9 +39,9 @@ Reset the bus and any connected devices to their initial state.
 
 Advance the bus and connected devices by one timing step.
 
-**Source:** `src/emulators/BUS/Bus.hh`
+**Source:** `src/emulators/bus/Bus.hh`
 
-### `readMemory(uint16_t address)=0`
+### `read(uint16_t address)=0`
 
 **Return type:** `uint8_t`
 
@@ -66,9 +66,9 @@ The byte value at that address.
 
 The byte value at that address.
 
-**Source:** `src/emulators/BUS/Bus.hh`
+**Source:** `src/emulators/bus/Bus.hh`
 
-### `writeMemory(uint16_t address, uint8_t value)=0`
+### `write(uint16_t address, uint8_t value)=0`
 
 **Return type:** `void`
 
@@ -94,7 +94,7 @@ Byte value to write.
 | `address` | Address to write to. |
 | `value` | Byte value to write. |
 
-**Source:** `src/emulators/BUS/Bus.hh`
+**Source:** `src/emulators/bus/Bus.hh`
 
 ---
 

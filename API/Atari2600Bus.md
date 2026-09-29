@@ -14,7 +14,7 @@ Concrete Bus implementation for the Atari 2600: decodes CPU addresses to the car
 
 Construct the bus and its owned CPU/cartridge/RIOT/TIA components.
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `loadROM(std::string &filename)`
 
@@ -33,7 +33,7 @@ Path to the ROM file to load.
 |---|---|
 | `filename` | Path to the ROM file to load. |
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `reset()`
 
@@ -41,9 +41,9 @@ Path to the ROM file to load.
 
 Reset the CPU and all attached components to their power-up state.
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
-### `readMemory(uint16_t address)`
+### `read(uint16_t address)`
 
 **Return type:** `uint8_t`
 
@@ -68,9 +68,9 @@ The byte value read.
 
 The byte value read.
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
-### `writeMemory(uint16_t address, uint8_t value)`
+### `write(uint16_t address, uint8_t value)`
 
 **Return type:** `void`
 
@@ -96,7 +96,7 @@ Byte value to write.
 | `address` | Full 16-bit CPU address. |
 | `value` | Byte value to write. |
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `tick()`
 
@@ -104,7 +104,7 @@ Byte value to write.
 
 Advance the bus (and the TIA) by one clock cycle.
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `frame() const`
 
@@ -118,7 +118,7 @@ Pointer to the pixel data (see TIA1A::frame()).
 
 Pointer to the pixel data (see TIA1A::frame()).
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `frameReady() const`
 
@@ -132,7 +132,7 @@ True if a new frame is ready to be displayed.
 
 True if a new frame is ready to be displayed.
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `clearFrameReady()`
 
@@ -140,7 +140,7 @@ True if a new frame is ready to be displayed.
 
 Clear the TIA's frame-ready flag after the frame is consumed.
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `setInput(uint8_t swcha, uint8_t swchb, bool fire0, bool fire1)`
 
@@ -186,7 +186,7 @@ Fire-button state for player 1.
 | `fire0` | Fire-button state for player 0. |
 | `fire1` | Fire-button state for player 1. |
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `setAudioWriteHook(std::function< void(uint16_t, uint8_t)> hook)`
 
@@ -205,7 +205,7 @@ Callback receiving the written address and value.
 |---|---|
 | `hook` | Callback receiving the written address and value. |
 
-**Source:** `src/emulators/BUS/Atari2600Bus/Atari2600Bus.hh`
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ## Variables
 
@@ -213,7 +213,7 @@ Callback receiving the written address and value.
 
 CPU core driving the Atari 2600.
 
-### `Cartbridge cartbridge`
+### `Atari2600Cartridge cartridge`
 
 Loaded ROM and bank-switching state.
 

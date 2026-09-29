@@ -10,13 +10,13 @@ Owns the SDL2 window/renderer/font, the GameSelector, and drives the main input/
 
 Initialize SDL2, SDL_ttf, the window, renderer and font, and load the list of available games from the "games" directory.
 
-**Source:** `src/UI/UI.hh`
+**Source:** `src/ui/UI.hh`
 
 ### `~UI()`
 
 Destroy the UI, including the SDL2 window, renderer, and font.
 
-**Source:** `src/UI/UI.hh`
+**Source:** `src/ui/UI.hh`
 
 ### `run()`
 
@@ -24,7 +24,7 @@ Destroy the UI, including the SDL2 window, renderer, and font.
 
 Run the main application loop (input handling + rendering) until the user quits or a launched game signals exit.
 
-**Source:** `src/UI/UI.hh`
+**Source:** `src/ui/UI.hh`
 
 ### `handleInput()`
 
@@ -32,7 +32,7 @@ Run the main application loop (input handling + rendering) until the user quits 
 
 Poll and dispatch pending SDL events (navigation, launch, quit).
 
-**Source:** `src/UI/UI.hh`
+**Source:** `src/ui/UI.hh`
 
 ### `render()`
 
@@ -40,7 +40,7 @@ Poll and dispatch pending SDL events (navigation, launch, quit).
 
 Render one frame: title, game list with selection, and hints.
 
-**Source:** `src/UI/UI.hh`
+**Source:** `src/ui/UI.hh`
 
 ### `drawText(const std::string &text, int x, int y)`
 
@@ -77,7 +77,7 @@ Y coordinate, in pixels.
 | `x` | X coordinate, in pixels. |
 | `y` | Y coordinate, in pixels. |
 
-**Source:** `src/UI/UI.hh`
+**Source:** `src/ui/UI.hh`
 
 ### `updateFont(int winH)`
 
@@ -96,7 +96,7 @@ Current window height, in pixels.
 |---|---|
 | `winH` | Current window height, in pixels. |
 
-**Source:** `src/UI/UI.hh`
+**Source:** `src/ui/UI.hh`
 
 ## Variables
 

@@ -1,4 +1,4 @@
-# `GameBoyCartbridge`
+# `GameBoyCartridge`
 
 **Type:** class
 
@@ -8,11 +8,11 @@ Holds the ROM image and external RAM, and translates CPU accesses in 0x0000-0x7F
 
 ## Functions
 
-### `GameBoyCartbridge()`
+### `GameBoyCartridge()`
 
 Constructs an empty cartridge (no ROM loaded).
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `loadROM(std::string &filename)`
 
@@ -31,7 +31,7 @@ Path to the ROM file.
 |---|---|
 | `filename` | Path to the ROM file. |
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `reset()`
 
@@ -39,7 +39,7 @@ Path to the ROM file.
 
 Resets all MBC registers and banks to their power-on values.
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `read(uint16_t address)`
 
@@ -66,7 +66,7 @@ The byte read (0xFF for disabled/absent RAM).
 
 The byte read (0xFF for disabled/absent RAM).
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `write(uint16_t address, uint8_t value)`
 
@@ -97,7 +97,7 @@ Value written.
 | `address` | Raw CPU/bus address. |
 | `value` | Value written. |
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `getCurrentRomBank() const`
 
@@ -107,7 +107,7 @@ Returns the ROM bank currently mapped at 0x4000-0x7FFF.
 
 Intended for debugging.
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `detectMBC()`
 
@@ -115,7 +115,7 @@ Intended for debugging.
 
 Detects MBC type, ROM size and RAM size from the header.
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `currentRomBank() const`
 
@@ -123,7 +123,7 @@ Detects MBC type, ROM size and RAM size from the header.
 
 Computes the ROM bank mapped at 0x4000-0x7FFF for the active MBC.
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `currentRamBank() const`
 
@@ -131,7 +131,7 @@ Computes the ROM bank mapped at 0x4000-0x7FFF for the active MBC.
 
 Computes the external RAM bank currently mapped at 0xA000-0xBFFF.
 
-**Source:** `src/emulators/Cartbridge/GameBoyCartbridge/GameBoyCartbridge.hh`
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ## Variables
 

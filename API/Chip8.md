@@ -6,7 +6,7 @@ Emulates a CHIP-8 system: 4K memory, 16 general registers, a 64x32 (or 128x64 in
 
 ## Inheritance
 
-- `Emulator`
+- `Console`
 
 ## Functions
 
@@ -14,7 +14,7 @@ Emulates a CHIP-8 system: 4K memory, 16 general registers, a 64x32 (or 128x64 in
 
 Construct a Chip8 instance with memory, registers and the font set initialized, ready to load a program.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `run()`
 
@@ -28,7 +28,7 @@ Implementation-defined exit code; by convention 1 signals the whole application 
 
 Implementation-defined exit code; by convention 1 signals the whole application should quit.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `loadProgram(const std::string &filename)`
 
@@ -47,7 +47,7 @@ Path to the ROM file to load.
 |---|---|
 | `filename` | Path to the ROM file to load. |
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `setRenderer(SDL_Renderer *renderer)`
 
@@ -66,13 +66,13 @@ SDL renderer to draw to.
 |---|---|
 | `renderer` | SDL renderer to draw to. |
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `~Chip8()`
 
 Destroy the emulator, shutting down audio if it was initialized.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `handleInput()`
 
@@ -80,7 +80,7 @@ Destroy the emulator, shutting down audio if it was initialized.
 
 Poll SDL events and update key states / quit flags.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `clearKeyStates()`
 
@@ -88,7 +88,7 @@ Poll SDL events and update key states / quit flags.
 
 Clear all key-press states in the keypad array.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `updateTimers()`
 
@@ -96,7 +96,7 @@ Clear all key-press states in the keypad array.
 
 Decrement the delay and sound timers, run at 60 Hz independently of the CPU cycle rate.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `drawGraphics()`
 
@@ -104,7 +104,7 @@ Decrement the delay and sound timers, run at 60 Hz independently of the CPU cycl
 
 Render the current display buffer (gfx) to the screen.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `executeOpcode(uint16_t opcode)`
 
@@ -123,7 +123,7 @@ The 16-bit CHIP-8 opcode to execute.
 |---|---|
 | `opcode` | The 16-bit CHIP-8 opcode to execute. |
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `cycle()`
 
@@ -131,7 +131,7 @@ The 16-bit CHIP-8 opcode to execute.
 
 Fetch, decode, and execute one instruction, advancing the program counter as needed.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `initAudio()`
 
@@ -139,7 +139,7 @@ Fetch, decode, and execute one instruction, advancing the program counter as nee
 
 Initialize SDL audio and open the device used for the beep tone.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `shutdownAudio()`
 
@@ -147,7 +147,7 @@ Initialize SDL audio and open the device used for the beep tone.
 
 Close the audio device and shut down SDL audio if this instance initialized it.
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `setBeep(bool on)`
 
@@ -166,7 +166,7 @@ True to start beeping, false to stop.
 |---|---|
 | `on` | True to start beeping, false to stop. |
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `audioCallback(void *userdata, Uint8 *stream, int len)`
 
@@ -203,7 +203,7 @@ Length of stream, in bytes.
 | `stream` | Destination buffer, as raw bytes. |
 | `len` | Length of stream, in bytes. |
 
-**Source:** `src/emulators/console/chip_8/chip8.hh`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ## Variables
 

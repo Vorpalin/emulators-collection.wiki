@@ -6,7 +6,7 @@ Emulates an Atari 2600 console: owns the system bus (CPU, RIOT, TIA, cartridge),
 
 ## Inheritance
 
-- `Emulator`
+- `Console`
 
 ## Functions
 
@@ -14,13 +14,13 @@ Emulates an Atari 2600 console: owns the system bus (CPU, RIOT, TIA, cartridge),
 
 Construct the emulator and wire up the audio write hook between the bus and the TIAAudio engine.
 
-**Source:** `src/emulators/console/Atari2600/Atari2600.hh`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ### `~Atari2600()`
 
 Destroy the emulator, releasing SDL resources (texture, audio).
 
-**Source:** `src/emulators/console/Atari2600/Atari2600.hh`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ### `run()`
 
@@ -34,7 +34,7 @@ Implementation-defined exit code; by convention 1 signals the whole application 
 
 Implementation-defined exit code; by convention 1 signals the whole application should quit.
 
-**Source:** `src/emulators/console/Atari2600/Atari2600.hh`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ### `loadProgram(const std::string &filename)`
 
@@ -53,7 +53,7 @@ Path to the ROM file to load.
 |---|---|
 | `filename` | Path to the ROM file to load. |
 
-**Source:** `src/emulators/console/Atari2600/Atari2600.hh`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ### `setRenderer(SDL_Renderer *renderer)`
 
@@ -72,7 +72,7 @@ SDL renderer to draw to.
 |---|---|
 | `renderer` | SDL renderer to draw to. |
 
-**Source:** `src/emulators/console/Atari2600/Atari2600.hh`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ### `reset()`
 
@@ -80,7 +80,7 @@ SDL renderer to draw to.
 
 Reset the bus (CPU, RIOT, TIA, cartridge) to its power-up state.
 
-**Source:** `src/emulators/console/Atari2600/Atari2600.hh`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ### `renderFrame()`
 
@@ -88,7 +88,7 @@ Reset the bus (CPU, RIOT, TIA, cartridge) to its power-up state.
 
 Upload the TIA's current frame buffer into frameTexture and present it via the renderer.
 
-**Source:** `src/emulators/console/Atari2600/Atari2600.hh`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ## Variables
 
