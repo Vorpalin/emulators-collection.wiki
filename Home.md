@@ -8,46 +8,46 @@ This project is a collection of classic video game console and computer emulator
 
 ### CHIP-8 & Super-CHIP 48
 
-Interpretive emulation for CHIP-8 programs, including Super-CHIP 48 extensions[cite: 1, 2].
+Interpretive emulation for CHIP-8 programs, including Super-CHIP 48 extensions.
 
-* **Status:** Available[cite: 2]
+* **Status:** Available
 * **Features:**
-  * 128×64 extended display mode support[cite: 2]
-  * Extended instruction set[cite: 2]
-  * Keypad input and timers[cite: 1, 2]
+  * 128×64 extended display mode support
+  * Extended instruction set
+  * Keypad input and timers
 
 ### Atari 2600
 
-Full system emulation of the Atari 2600 architecture[cite: 1, 2].
+Full system emulation of the Atari 2600 architecture.
 
-* **Status:** Available[cite: 2]
+* **Status:** Available
 * **Hardware Components:**
-  * **MOS 6507** CPU (`CPU65`)[cite: 1, 2]
-  * **TIA** — Television Interface Adapter (`TIA1A`)[cite: 1, 2]
-  * **RIOT** — MOS 6532 RAM, I/O, and Timer[cite: 1, 2]
-  * **Cartridge** memory mapping[cite: 1, 2]
-  * **System Bus** (`Atari2600Bus`)[cite: 1, 2]
+  * **MOS 6507** CPU (`CPU65`)
+  * **TIA** — Television Interface Adapter (`TIA1A`)
+  * **RIOT** — MOS 6532 RAM, I/O, and Timer
+  * **Cartridge** memory mapping
+  * **System Bus** (`Atari2600Bus`)
 
 ### Game Boy
 
-A Game Boy system implementation focused on cycle-accurate modular components[cite: 2].
+A Game Boy system implementation focused on cycle-accurate modular components.
 
-* **Status:** In development[cite: 2]
+* **Status:** In development
 * **Hardware Components:**
-  * **Sharp LR35902** CPU[cite: 2]
-  * **GameBoyPPU** pixel processing unit[cite: 2]
-  * **GameBoyTimer** hardware timing[cite: 2]
-  * Joypad, cartridge controllers, and system bus (`GameBoyBus`)[cite: 2]
+  * **Sharp LR35902** CPU
+  * **GameBoyPPU** pixel processing unit
+  * **GameBoyTimer** hardware timing
+  * Joypad, cartridge controllers, and system bus (`GameBoyBus`)
 
-See the [API Reference](API-Reference) for detailed C++ component documentation[cite: 1].
+See the [API Reference](API-Reference) for detailed C++ component documentation.
 
 ## Documentation
 
-* [API Reference](API-Reference) — Automatically generated C++ Doxygen API documentation[cite: 1, 2]
+* [API Reference](API-Reference) — Automatically generated C++ Doxygen API documentation
 
 ## Architecture Overview
 
-The system decoupling allows generic control of distinct hardware configurations through a uniform host application pipeline[cite: 2]:
+The system decoupling allows generic control of distinct hardware configurations through a uniform host application pipeline:
 
 ```text
                          ┌─────────────────┐
@@ -80,6 +80,7 @@ The system decoupling allows generic control of distinct hardware configurations
                 │ CHIP-8 │   │ Atari   │   │  Game   │
                 │        │   │  2600   │   │   Boy   │
                 └────────┘   └─────────┘   └─────────┘
+```
 
 ## Project Structure
 
