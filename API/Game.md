@@ -86,9 +86,9 @@ Display name (file name without extension).
 
 Full path to the ROM file on disk.
 
-### `std::unique_ptr< Console > emulator`
+### `std::function< std::unique_ptr< Console >()> emulatorFactory`
 
-Emulator instance used to run the game.
+Factory function to create the appropriate emulator.
 
 ---
 

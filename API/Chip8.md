@@ -303,6 +303,14 @@ Value returned by run() when the loop exits.
 
 True when SCHIP high-resolution (128x64) mode is active.
 
+### `bool audioPaused`
+
+True when the audio device is paused to save CPU.
+
+### `int silentTicks`
+
+Number of consecutive timer ticks with no sound.
+
 ---
 
 *Automatically generated from Doxygen XML.*
