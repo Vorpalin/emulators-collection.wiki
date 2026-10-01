@@ -4,12 +4,17 @@ Automatically generated from the C++ source code using Doxygen.
 
 ## Classes and structures
 
+- [`APU`](APU.md)
 - [`Atari2600`](Atari2600.md)
 - [`Atari2600Bus`](Atari2600Bus.md)
 - [`Atari2600Cartridge`](Atari2600Cartridge.md)
 - [`Bus`](Bus.md)
 - [`CPU`](CPU.md)
 - [`CPU65`](CPU65.md)
+- [`Channel1`](Channel1.md)
+- [`Channel2`](Channel2.md)
+- [`Channel3`](Channel3.md)
+- [`Channel4`](Channel4.md)
 - [`Chip8`](Chip8.md)
 - [`Console`](Console.md)
 - [`Game`](Game.md)

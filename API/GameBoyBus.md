@@ -34,8 +34,24 @@ Echo of work RAM
 OAM (PPU)    
 
 
-0xFF00-0xFF7F   
+0xFEA0-0xFEFF   
+Unusable    
+
+
+0xFF00-0xFF0F   
 I/O registers    
+
+
+0xFF10-0xFF3F   
+Audio registers    
+
+
+0xFF40-0xFF4B   
+PPU registers    
+
+
+0xFF4C-0xFF7F   
+Unused    
 
 
 0xFF80-0xFFFE   
@@ -153,6 +169,20 @@ Typically called once per elapsed machine cycle by the CPU.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
+### `step()`
+
+**Return type:** `uint32_t`
+
+Executes one CPU instruction and advances PPU, timer and APU.
+
+Number of T-cycles (4.194304 MHz clock) the instruction took.
+
+#### Returns
+
+Number of T-cycles (4.194304 MHz clock) the instruction took.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
 ### `getJoypad()`
 
 **Return type:** `GameBoyController &`
@@ -180,6 +210,28 @@ true if a frame is ready to be displayed.
 #### Returns
 
 true if a frame is ready to be displayed.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `getSample()`
+
+**Return type:** `float`
+
+Gets the current audio sample.
+
+The current audio sample.
+
+#### Returns
+
+The current audio sample.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `getStereoSample(float &left, float &right)`
+
+**Return type:** `void`
+
+Gets the current stereo audio sample (left/right, each in [-1, 1]).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -227,6 +279,10 @@ Work RAM (0xC000-0xDFFF).
 ### `std::array< uint8_t, 0x7F > hram`
 
 High RAM (0xFF80-0xFFFE).
+
+### `APU apu`
+
+Audio processing unit.
 
 ### `GameBoyTimer timer`
 

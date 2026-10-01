@@ -92,6 +92,22 @@ Gives access to the system bus (useful for debugging/tests).
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
+### `openAudio()`
+
+**Return type:** `void`
+
+Opens the audio device (once) and stores the granted rate.
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `closeAudio()`
+
+**Return type:** `void`
+
+Closes the audio device and releases the SDL audio reference.
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
 ### `handleInput()`
 
 **Return type:** `void`
@@ -125,6 +141,18 @@ SDL renderer (not owned).
 ### `SDL_Texture * texture`
 
 Streaming texture holding the frame.
+
+### `SDL_AudioDeviceID audioDevice`
+
+Output device (0 = no audio).
+
+### `bool audioSubsystem`
+
+True if we hold an SDL audio ref.
+
+### `int sampleRate`
+
+Rate actually granted by the device.
 
 ---
 
