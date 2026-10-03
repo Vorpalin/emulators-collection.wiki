@@ -2,7 +2,9 @@
 
 **Type:** class
 
-Emulates a CHIP-8 system: 4K memory, 16 general registers, a 64x32 (or 128x64 in high-resolution mode) monochrome display, a simple call stack, timers and a hex keypad, plus a square-wave beep via SDL audio.
+Emulates a CHIP-8 system: 4K memory, 16 general registers, a 64x32 (or 128x64 in high-resolution mode) monochrome display, a simple call stack, timers and a hex keypad.
+
+This class does not depend on SDL: video is exposed as an RGBA framebuffer, audio as float PCM samples, and input is received through setKey().
 
 ## Inheritance
 
@@ -12,81 +14,166 @@ Emulates a CHIP-8 system: 4K memory, 16 general registers, a 64x32 (or 128x64 in
 
 ### `Chip8()`
 
-Construct a Chip8 instance with memory, registers and the font set initialized, ready to load a program.
+Construct a Chip8 instance with an empty memory and the font loaded.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
-### `run()`
+### `~Chip8()=default`
 
-**Return type:** `int`
+**Source:** `src/emulators/console/chip8/Chip8.hh`
 
-Run the emulator's main loop (input, timers, cycles, rendering) until the program halts or the user quits.
+### `loadProgram(const uint8_t *data, std::size_t size)`
 
-Implementation-defined exit code; by convention 1 signals the whole application should quit.
+**Return type:** `bool`
+
+Load a program/ROM from memory and reset the machine.
+
+data
+
+
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes. 
+
+
+
+false if the ROM is invalid or too large.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes. |
 
 #### Returns
 
-Implementation-defined exit code; by convention 1 signals the whole application should quit.
+false if the ROM is invalid or too large.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
-### `loadProgram(const std::string &filename)`
+### `reset()`
 
 **Return type:** `void`
 
-Load a CHIP-8 program/ROM into memory starting at 0x200.
+Reset the machine to its initial state (the ROM stays loaded).
 
-filename
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `stepFrame()`
+
+**Return type:** `void`
+
+Run the emulation for exactly one video frame, then return. Never blocks. Also produces the audio for that frame.
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `isHalted() const`
+
+**Return type:** `bool`
+
+True when the program ended (exit opcode, fatal error...).
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `setKey(int keyIndex, bool pressed)`
+
+**Return type:** `void`
+
+Update the state of a key/button.
+
+key
 
 
-Path to the ROM file to load.
+Emulator-specific key index. 
+
+
+
+
+pressed
+
+
+True when pressed, false when released.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `filename` | Path to the ROM file to load. |
+| `key` | Emulator-specific key index. |
+| `pressed` | True when pressed, false when released. |
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
-### `setRenderer(SDL_Renderer *renderer)`
+### `width() const`
+
+**Return type:** `int`
+
+Current display width in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `height() const`
+
+**Return type:** `int`
+
+Current display height in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `framebuffer() const`
+
+**Return type:** `const uint8_t *`
+
+RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to stepFrame() / reset() / loadProgram().
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `setAudioSampleRate(int hz)`
 
 **Return type:** `void`
 
-Provide the SDL renderer used to draw the display.
+Set the output sample rate. Call before the first stepFrame().
 
-renderer
+hz
 
 
-SDL renderer to draw to.
+Sample rate in Hz (e.g. 44100 or 48000).
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `renderer` | SDL renderer to draw to. |
+| `hz` | Sample rate in Hz (e.g. 44100 or 48000). |
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
-### `~Chip8()`
+### `audioFrameCount() const`
 
-Destroy the emulator, shutting down audio if it was initialized.
+**Return type:** `std::size_t`
+
+Number of stereo frames produced by the last stepFrame().
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
-### `handleInput()`
+### `audioSamples() const`
+
+**Return type:** `const float *`
+
+Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 floats. Valid until the next stepFrame().
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `resetState()`
 
 **Return type:** `void`
 
-Poll SDL events and update key states / quit flags.
-
-**Source:** `src/emulators/console/chip8/Chip8.hh`
-
-### `clearKeyStates()`
-
-**Return type:** `void`
-
-Clear all key-press states in the keypad array.
+Reset registers, memory (font only), display and timers.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -94,15 +181,23 @@ Clear all key-press states in the keypad array.
 
 **Return type:** `void`
 
-Decrement the delay and sound timers, run at 60 Hz independently of the CPU cycle rate.
+Decrement the delay and sound timers (called once per frame, 60 Hz).
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
-### `drawGraphics()`
+### `renderFramebuffer()`
 
 **Return type:** `void`
 
-Render the current display buffer (gfx) to the screen.
+Convert the gfx buffer to the RGBA framebuffer.
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `generateAudio()`
+
+**Return type:** `void`
+
+Synthesize this frame's audio samples into audio_.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -112,140 +207,48 @@ Render the current display buffer (gfx) to the screen.
 
 Decode and execute a single fetched opcode.
 
-opcode
-
-
-The 16-bit CHIP-8 opcode to execute.
-
-#### Parameters
-
-| Name | Description |
-|---|---|
-| `opcode` | The 16-bit CHIP-8 opcode to execute. |
-
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ### `cycle()`
 
 **Return type:** `void`
 
-Fetch, decode, and execute one instruction, advancing the program counter as needed.
-
-**Source:** `src/emulators/console/chip8/Chip8.hh`
-
-### `initAudio()`
-
-**Return type:** `void`
-
-Initialize SDL audio and open the device used for the beep tone.
-
-**Source:** `src/emulators/console/chip8/Chip8.hh`
-
-### `shutdownAudio()`
-
-**Return type:** `void`
-
-Close the audio device and shut down SDL audio if this instance initialized it.
-
-**Source:** `src/emulators/console/chip8/Chip8.hh`
-
-### `setBeep(bool on)`
-
-**Return type:** `void`
-
-Turn the beep tone on or off.
-
-on
-
-
-True to start beeping, false to stop.
-
-#### Parameters
-
-| Name | Description |
-|---|---|
-| `on` | True to start beeping, false to stop. |
-
-**Source:** `src/emulators/console/chip8/Chip8.hh`
-
-### `audioCallback(void *userdata, Uint8 *stream, int len)`
-
-**Return type:** `void`
-
-SDL audio callback: synthesizes the beep square wave.
-
-userdata
-
-
-Pointer to the owning Chip8 instance. 
-
-
-
-
-stream
-
-
-Destination buffer, as raw bytes. 
-
-
-
-
-len
-
-
-Length of stream, in bytes.
-
-#### Parameters
-
-| Name | Description |
-|---|---|
-| `userdata` | Pointer to the owning Chip8 instance. |
-| `stream` | Destination buffer, as raw bytes. |
-| `len` | Length of stream, in bytes. |
+Fetch, decode, and execute one instruction.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
 ## Variables
 
-### `SDL_AudioDeviceID audioDevice`
+### `constexpr int kCyclesPerFrame`
 
-SDL audio device handle for the beep tone (0 if not open).
+CPU instructions executed per 60 Hz frame (~720 instructions/second).
 
-### `double gain`
+### `constexpr int kBeepHoldFrames`
 
-Current output gain for the beep waveform.
+Minimum beep length, in frames (6 frames = 100 ms).
 
-### `double phase`
+### `constexpr double kToneHz`
 
-Running phase of the beep square wave.
+### `constexpr float kVolume`
 
-### `std::atomic< bool > beepOn`
+### `constexpr double kRampSeconds`
 
-Whether the beep is currently sounding.
-
-### `double sampleRate`
-
-Audio sample rate, in Hz.
-
-### `std::chrono::steady_clock::time_point beepUntil`
-
-Time point at which the beep should stop.
+anti-click fade
 
 ### `uint8_t memory`
 
-The CHIP-8 has 4K memory (4096 bytes).
-Memory map:
-0x000-0x1FF: CHIP-8 interpreter (contains the font set in this emulator).
-0x050-0x0A0: Built-in 4x5 pixel font set (0-F).
-0x200-0xFFF: Program ROM and work RAM.
+CHIP-8 memory map:
+0x000-0x1FF: interpreter area (font set stored here).
+0x050-0x0A0: built-in font set.
+0x200-0xFFF: program ROM and work RAM.
 
 ### `uint8_t V`
 
-16 general-purpose 8-bit registers (V0 to VF).
+General-purpose registers (V0 to VF).
 
 ### `uint16_t I`
 
-Index register, used for memory addressing.
+Index register.
 
 ### `uint16_t pc`
 
@@ -253,63 +256,79 @@ Program counter.
 
 ### `uint8_t gfx`
 
-Display buffer (128x64 to support high-resolution mode).
+Display buffer (128x64 for high-res mode).
 
 ### `uint8_t draw_flag`
 
-Set when the display needs to be redrawn.
+Set when the framebuffer must be regenerated.
 
 ### `uint8_t delay_timer`
 
-General-purpose delay timer, counts down at 60 Hz.
+Delay timer, counts down at 60 Hz.
 
 ### `uint8_t sound_timer`
 
-Sound timer; beeps while non-zero, counts down at 60 Hz.
+Sound timer; beeps while non-zero.
 
 ### `uint16_t stack`
 
-Call stack used to store return addresses for subroutine calls.
+Call stack.
 
 ### `uint16_t sp`
 
-Stack pointer, indexes into stack[].
+Stack pointer.
 
 ### `uint8_t key`
 
-State of the 16-key hexadecimal keypad (0x0-0xF).
+Current state of the hex keypad (1 = pressed).
 
 ### `uint8_t rpl`
 
-RPL user flags (SCHIP persistent storage registers).
+RPL user flags (SCHIP persistent registers).
 
-### `SDL_Renderer * renderer`
+### `int lastPressedKey`
 
-SDL renderer used for drawGraphics().
+Last key pressed since the previous frame (-1 if none); used by FX0A.
 
-### `bool running`
+### `bool halted`
 
-Whether the emulator's main loop should keep running.
-
-### `bool quit`
-
-Set when the whole application should quit (e.g. window closed).
-
-### `int returnValue`
-
-Value returned by run() when the loop exits.
+True when the program ended or crashed.
 
 ### `bool highResolutionMode`
 
-True when SCHIP high-resolution (128x64) mode is active.
+True when SCHIP 128x64 mode is active.
 
-### `bool audioPaused`
+### `std::vector< uint8_t > rom_`
 
-True when the audio device is paused to save CPU.
+Copy of the loaded ROM, used by reset().
 
-### `int silentTicks`
+### `std::array< uint8_t, 128 *64 *4 > framebuffer_`
 
-Number of consecutive timer ticks with no sound.
+RGBA output, sized for the largest resolution.
+
+### `double sampleRate_`
+
+### `double sampleAcc_`
+
+Fractional samples carried between frames.
+
+### `double phase_`
+
+Phase of the square wave, in [0, 1).
+
+### `float gain_`
+
+Current fade gain, in [0, 1].
+
+### `int beepHoldFrames_`
+
+Remaining frames of the minimum beep length.
+
+### `bool beepOn_`
+
+### `std::vector< float > audio_`
+
+Interleaved stereo samples of last frame.
 
 ---
 

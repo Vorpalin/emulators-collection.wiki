@@ -2,65 +2,158 @@
 
 **Type:** class
 
-Abstract base class defining the interface a concrete emulator must implement so it can be loaded and driven by Game/GameSelector.
+Abstract base class defining the interface a concrete emulator must implement so it can be driven by any frontend.
 
 ## Functions
 
-### `loadProgram(const std::string &filename)=0`
+### `~Console()=default`
 
-**Return type:** `void`
+**Source:** `src/emulators/console/Console.hh`
 
-Load a program/ROM file into the emulator, ready to be run.
+### `loadProgram(const uint8_t *data, std::size_t size)=0`
 
-filename
+**Return type:** `bool`
+
+Load a program/ROM from memory and reset the machine.
+
+data
 
 
-Path to the ROM/program file to load.
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes. 
+
+
+
+false if the ROM is invalid or too large.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `filename` | Path to the ROM/program file to load. |
-
-**Source:** `src/emulators/console/Console.hh`
-
-### `~Console()=default`
-
-Destructor for the Console class.
-
-**Source:** `src/emulators/console/Console.hh`
-
-### `run()=0`
-
-**Return type:** `int`
-
-Run the emulator's main execution loop.
-
-Implementation-defined exit code. By convention, returning 1 signals that the whole application should quit.
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes. |
 
 #### Returns
 
-Implementation-defined exit code. By convention, returning 1 signals that the whole application should quit.
+false if the ROM is invalid or too large.
 
 **Source:** `src/emulators/console/Console.hh`
 
-### `setRenderer(SDL_Renderer *renderer)=0`
+### `reset()=0`
 
 **Return type:** `void`
 
-Provide the SDL renderer the emulator should draw to.
+Reset the machine to its initial state (the ROM stays loaded).
 
-renderer
+**Source:** `src/emulators/console/Console.hh`
+
+### `stepFrame()=0`
+
+**Return type:** `void`
+
+Run the emulation for exactly one video frame, then return. Never blocks. Also produces the audio for that frame.
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `isHalted() const =0`
+
+**Return type:** `bool`
+
+True when the program ended (exit opcode, fatal error...).
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `setKey(int key, bool pressed)=0`
+
+**Return type:** `void`
+
+Update the state of a key/button.
+
+key
 
 
-SDL renderer to use for video output.
+Emulator-specific key index. 
+
+
+
+
+pressed
+
+
+True when pressed, false when released.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `renderer` | SDL renderer to use for video output. |
+| `key` | Emulator-specific key index. |
+| `pressed` | True when pressed, false when released. |
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `width() const =0`
+
+**Return type:** `int`
+
+Current display width in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `height() const =0`
+
+**Return type:** `int`
+
+Current display height in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `framebuffer() const =0`
+
+**Return type:** `const uint8_t *`
+
+RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to stepFrame() / reset() / loadProgram().
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `setAudioSampleRate(int hz)=0`
+
+**Return type:** `void`
+
+Set the output sample rate. Call before the first stepFrame().
+
+hz
+
+
+Sample rate in Hz (e.g. 44100 or 48000).
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `hz` | Sample rate in Hz (e.g. 44100 or 48000). |
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `audioFrameCount() const =0`
+
+**Return type:** `std::size_t`
+
+Number of stereo frames produced by the last stepFrame().
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `audioSamples() const =0`
+
+**Return type:** `const float *`
+
+Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 floats. Valid until the next stepFrame().
 
 **Source:** `src/emulators/console/Console.hh`
 

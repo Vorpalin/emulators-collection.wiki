@@ -33,6 +33,42 @@ Path to the ROM file.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
+### `loadROM(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+Load a ROM image from memory (no file system needed).
+
+data
+
+
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes (must at least cover the 0x150-byte header). 
+
+
+
+false if the image is too small to be a Game Boy ROM.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes (must at least cover the 0x150-byte header). |
+
+#### Returns
+
+false if the image is too small to be a Game Boy ROM.
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
 ### `reset()`
 
 **Return type:** `void`

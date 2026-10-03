@@ -35,6 +35,42 @@ Path to the ROM file to load.
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
+### `loadROM(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+Load a cartridge ROM image from memory.
+
+data
+
+
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes. 
+
+
+
+false if the ROM is rejected by the cartridge.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes. |
+
+#### Returns
+
+false if the ROM is rejected by the cartridge.
+
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
+
 ### `reset()`
 
 **Return type:** `void`

@@ -2,7 +2,7 @@
 
 **Type:** class
 
-Emulates an Atari 2600 console: owns the system bus (CPU, RIOT, TIA, cartridge), an SDL texture used to display the TIA's frame buffer, and the TIA audio engine.
+Emulates an Atari 2600 console: owns the system bus (CPU, RIOT, TIA, cartridge) and the TIA audio engine.
 
 ## Inheritance
 
@@ -16,61 +16,53 @@ Construct the emulator and wire up the audio write hook between the bus and the 
 
 **Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
-### `~Atari2600()`
-
-Destroy the emulator, releasing SDL resources (texture, audio).
+### `~Atari2600()=default`
 
 **Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
-### `run()`
+### `Atari2600(const Atari2600 &)=delete`
 
-**Return type:** `int`
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
-Run the emulator's main loop: step the bus, present completed frames, and update audio, until the program halts or the user quits.
+### `operator=(const Atari2600 &)=delete`
 
-Implementation-defined exit code; by convention 1 signals the whole application should quit.
+**Return type:** `Atari2600 &`
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `loadProgram(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+Load a program/ROM from memory and reset the machine.
+
+data
+
+
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes. 
+
+
+
+false if the ROM is invalid or too large.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes. |
 
 #### Returns
 
-Implementation-defined exit code; by convention 1 signals the whole application should quit.
-
-**Source:** `src/emulators/console/atari2600/Atari2600.hh`
-
-### `loadProgram(const std::string &filename)`
-
-**Return type:** `void`
-
-Load a cartridge ROM into the bus, ready to be run.
-
-filename
-
-
-Path to the ROM file to load.
-
-#### Parameters
-
-| Name | Description |
-|---|---|
-| `filename` | Path to the ROM file to load. |
-
-**Source:** `src/emulators/console/atari2600/Atari2600.hh`
-
-### `setRenderer(SDL_Renderer *renderer)`
-
-**Return type:** `void`
-
-Provide the SDL renderer used to display the emulated video output, and (re)create the frame texture for it.
-
-renderer
-
-
-SDL renderer to draw to.
-
-#### Parameters
-
-| Name | Description |
-|---|---|
-| `renderer` | SDL renderer to draw to. |
+false if the ROM is invalid or too large.
 
 **Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
@@ -78,39 +70,190 @@ SDL renderer to draw to.
 
 **Return type:** `void`
 
-Reset the bus (CPU, RIOT, TIA, cartridge) to its power-up state.
+Reset the machine to its initial state (the ROM stays loaded).
 
 **Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
-### `renderFrame()`
+### `stepFrame()`
 
 **Return type:** `void`
 
-Upload the TIA's current frame buffer into frameTexture and present it via the renderer.
+Run the emulation for exactly one video frame, then return. Never blocks. Also produces the audio for that frame.
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `isHalted() const`
+
+**Return type:** `bool`
+
+True when the program ended (exit opcode, fatal error...).
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `setKey(int key, bool pressed)`
+
+**Return type:** `void`
+
+Update the state of a key/button.
+
+key
+
+
+Emulator-specific key index. 
+
+
+
+
+pressed
+
+
+True when pressed, false when released.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `key` | Emulator-specific key index. |
+| `pressed` | True when pressed, false when released. |
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `width() const`
+
+**Return type:** `int`
+
+Current display width in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `height() const`
+
+**Return type:** `int`
+
+Current display height in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `framebuffer() const`
+
+**Return type:** `const uint8_t *`
+
+RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to stepFrame() / reset() / loadProgram().
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `setAudioSampleRate(int hz)`
+
+**Return type:** `void`
+
+Set the output sample rate. Call before the first stepFrame().
+
+hz
+
+
+Sample rate in Hz (e.g. 44100 or 48000).
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `hz` | Sample rate in Hz (e.g. 44100 or 48000). |
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `audioFrameCount() const`
+
+**Return type:** `std::size_t`
+
+Number of stereo frames produced by the last stepFrame().
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `audioSamples() const`
+
+**Return type:** `const float *`
+
+Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 floats. Valid until the next stepFrame().
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `updateInput()`
+
+**Return type:** `void`
+
+Push the current joystick/switch state to the bus.
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `convertFrame()`
+
+**Return type:** `void`
+
+Convert the TIA color-index frame to the RGBA framebuffer.
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `generateAudio()`
+
+**Return type:** `void`
+
+Synthesize this frame's audio into audio_ (interleaved stereo).
 
 **Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
 ## Variables
 
+### `constexpr int kMaxTicksPerFrame`
+
+Safety cap on bus ticks per frame (a normal frame needs ~7000).
+
+### `constexpr double kFrameRate`
+
+NTSC frame rate used to size each frame's audio, as in the SDL version.
+
 ### `Atari2600Bus bus`
 
 System bus: CPU, cartridge, RIOT and TIA.
 
-### `SDL_Renderer * renderer`
-
-SDL renderer used to present frames.
-
-### `SDL_Texture * frameTexture`
-
-Texture the TIA frame buffer is uploaded into each frame.
-
 ### `TIAAudio audio`
 
-TIA audio engine, fed via the bus's audio write hook.
+TIA audio engine, fed via the bus's audio hook.
 
-### `bool isRunning`
+### `bool keys_`
 
-Whether the main loop should keep running.
+Pressed state, indexed by Key.
+
+### `std::vector< uint8_t > framebuffer_`
+
+RGBA, width() * height() * 4 bytes.
+
+### `double sampleRate_`
+
+### `double sampleAcc_`
+
+Fractional samples carried between frames.
+
+### `std::vector< float > mono_`
+
+Scratch buffer for TIAAudio::generate().
+
+### `std::vector< float > audio_`
+
+Interleaved stereo samples of last frame.
+
+## Enumerations
+
+### `Key`
+
+Key indices accepted by setKey().
+
+- `kRight`: Joystick right.
+- `kLeft`: Joystick left.
+- `kDown`: Joystick down.
+- `kUp`: Joystick up.
+- `kFire`: Joystick fire button (player 0).
+- `kReset`: Console RESET switch.
+- `kSelect`: Console SELECT switch.
 
 ---
 

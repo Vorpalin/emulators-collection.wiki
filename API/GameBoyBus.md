@@ -96,6 +96,42 @@ Path to the ROM file.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
+### `loadROM(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+Load a ROM image from memory.
+
+data
+
+
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes. 
+
+
+
+false if the cartridge rejects the image.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes. |
+
+#### Returns
+
+false if the cartridge rejects the image.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
 ### `reset()`
 
 **Return type:** `void`

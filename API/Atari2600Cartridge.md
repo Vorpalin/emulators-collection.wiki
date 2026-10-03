@@ -31,6 +31,42 @@ Path to the ROM file to load.
 
 **Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
+### `loadROM(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+Load a ROM image from memory (no file system needed).
+
+data
+
+
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes (2K, 4K or 8K images are supported). 
+
+
+
+false if the image is empty or larger than 8K (unsupported bank-switching scheme); the previous ROM is then kept.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes (2K, 4K or 8K images are supported). |
+
+#### Returns
+
+false if the image is empty or larger than 8K (unsupported bank-switching scheme); the previous ROM is then kept.
+
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
+
 ### `reset()`
 
 **Return type:** `void`

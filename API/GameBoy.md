@@ -4,7 +4,7 @@
 
 Top-level Game Boy system.
 
-Owns the GameBoyBus (which in turn owns the CPU, PPU, cartridge, timer, joypad...) and implements the Console interface: ROM loading, main loop, input handling and rendering through SDL.
+Owns the GameBoyBus (which in turn owns the CPU, PPU, cartridge, timer, joypad, APU...) and implements the Console interface. It has no SDL dependency: video is exposed as an RGBA framebuffer, audio as float PCM samples, and input goes through setKey().
 
 ## Inheritance
 
@@ -18,28 +18,43 @@ Constructs the emulator and its bus.
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
-### `~GameBoy()`
-
-Destroys the emulator and releases SDL resources.
+### `~GameBoy()=default`
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
-### `loadProgram(const std::string &filename)`
+### `loadProgram(const uint8_t *data, std::size_t size)`
 
-**Return type:** `void`
+**Return type:** `bool`
 
-Loads a ROM file into the cartridge.
+Load a program/ROM from memory and reset the machine.
 
-filename
+data
 
 
-Path to the .gb ROM file.
+Pointer to the ROM bytes. 
+
+
+
+
+size
+
+
+Number of bytes. 
+
+
+
+false if the ROM is invalid or too large.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `filename` | Path to the .gb ROM file. |
+| `data` | Pointer to the ROM bytes. |
+| `size` | Number of bytes. |
+
+#### Returns
+
+false if the ROM is invalid or too large.
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
@@ -47,40 +62,110 @@ Path to the .gb ROM file.
 
 **Return type:** `void`
 
-Resets the whole system (bus, CPU, PPU, ...) to power-on state.
+Reset the machine to its initial state (the ROM stays loaded).
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
-### `run()`
-
-**Return type:** `int`
-
-Runs the main emulation loop until the user quits.
-
-Process-style exit code (0 on success).
-
-#### Returns
-
-Process-style exit code (0 on success).
-
-**Source:** `src/emulators/console/game_boy/GameBoy.hh`
-
-### `setRenderer(SDL_Renderer *renderer)`
+### `stepFrame()`
 
 **Return type:** `void`
 
-Sets the SDL renderer used to display frames.
+Run the emulation for exactly one video frame, then return. Never blocks. Also produces the audio for that frame.
 
-renderer
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `isHalted() const`
+
+**Return type:** `bool`
+
+True when the program ended (exit opcode, fatal error...).
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `setKey(int key, bool pressed)`
+
+**Return type:** `void`
+
+Update the state of a key/button.
+
+key
 
 
-SDL renderer (not owned).
+Emulator-specific key index. 
+
+
+
+
+pressed
+
+
+True when pressed, false when released.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `renderer` | SDL renderer (not owned). |
+| `key` | Emulator-specific key index. |
+| `pressed` | True when pressed, false when released. |
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `width() const`
+
+**Return type:** `int`
+
+Current display width in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `height() const`
+
+**Return type:** `int`
+
+Current display height in pixels (may change at runtime).
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `framebuffer() const`
+
+**Return type:** `const uint8_t *`
+
+RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to stepFrame() / reset() / loadProgram().
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `setAudioSampleRate(int hz)`
+
+**Return type:** `void`
+
+Set the output sample rate. Call before the first stepFrame().
+
+hz
+
+
+Sample rate in Hz (e.g. 44100 or 48000).
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `hz` | Sample rate in Hz (e.g. 44100 or 48000). |
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `audioFrameCount() const`
+
+**Return type:** `std::size_t`
+
+Number of stereo frames produced by the last stepFrame().
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `audioSamples() const`
+
+**Return type:** `const float *`
+
+Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 floats. Valid until the next stepFrame().
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
@@ -92,67 +177,68 @@ Gives access to the system bus (useful for debugging/tests).
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
-### `openAudio()`
+### `convertFrame()`
 
 **Return type:** `void`
 
-Opens the audio device (once) and stores the granted rate.
-
-**Source:** `src/emulators/console/game_boy/GameBoy.hh`
-
-### `closeAudio()`
-
-**Return type:** `void`
-
-Closes the audio device and releases the SDL audio reference.
-
-**Source:** `src/emulators/console/game_boy/GameBoy.hh`
-
-### `handleInput()`
-
-**Return type:** `void`
-
-Polls SDL events and forwards key states to the joypad.
-
-**Source:** `src/emulators/console/game_boy/GameBoy.hh`
-
-### `renderFrame()`
-
-**Return type:** `void`
-
-Uploads the PPU framebuffer to the texture and presents it.
+Convert the PPU's 2-bit shades to the RGBA framebuffer.
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
 ## Variables
 
+### `constexpr int kWidth`
+
+### `constexpr int kHeight`
+
+### `constexpr double kCpuHz`
+
+T-cycles per second.
+
+### `constexpr uint32_t kMaxCyclesPerStep`
+
+Safety cap: if the LCD is off no frame is ever signalled, so give up after two frames' worth of T-cycles instead of looping forever.
+
 ### `GameBoyBus bus`
 
 System bus, owner of all hardware components.
 
-### `bool isRunning`
+### `std::array< uint8_t, kWidth *kHeight *4 > framebuffer_`
 
-Main loop flag; set to false to quit.
+RGBA output.
 
-### `SDL_Renderer * renderer`
+### `double cyclesPerSample_`
 
-SDL renderer (not owned).
+### `double phase_`
 
-### `SDL_Texture * texture`
+T-cycles since the last output sample.
 
-Streaming texture holding the frame.
+### `double sumL_`
 
-### `SDL_AudioDeviceID audioDevice`
+Cycle-weighted accumulators for the filter.
 
-Output device (0 = no audio).
+### `double sumR_`
 
-### `bool audioSubsystem`
+### `double weight_`
 
-True if we hold an SDL audio ref.
+### `std::vector< float > audio_`
 
-### `int sampleRate`
+Interleaved stereo samples of last frame.
 
-Rate actually granted by the device.
+## Enumerations
+
+### `Key`
+
+Key indices accepted by setKey() (same values as GameBoyController).
+
+- `kRight`
+- `kLeft`
+- `kUp`
+- `kDown`
+- `kA`
+- `kB`
+- `kSelect`
+- `kStart`
 
 ---
 
