@@ -245,10 +245,6 @@ Callback receiving the written address and value.
 
 ## Variables
 
-### `CPU65 cpu`
-
-CPU core driving the Atari 2600.
-
 ### `Atari2600Cartridge cartridge`
 
 Loaded ROM and bank-switching state.
@@ -260,6 +256,10 @@ RAM, I/O ports and timer.
 ### `TIA1A tia1a`
 
 Video generation and CPU-halt (WSYNC) signaling.
+
+### `CPU65 cpu`
+
+CPU core driving the Atari 2600.
 
 ### `std::function< void(uint16_t, uint8_t)> onAudioWrite`
 
