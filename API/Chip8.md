@@ -169,6 +169,47 @@ Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 f
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
+### `loadState(const std::string &json)`
+
+**Return type:** `bool`
+
+Load the state of the emulator from a stream.
+
+json
+
+
+A string containing the serialized state. 
+
+
+
+true if the state was successfully loaded, false otherwise.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `json` | A string containing the serialized state. |
+
+#### Returns
+
+true if the state was successfully loaded, false otherwise.
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `saveState() const`
+
+**Return type:** `std::string`
+
+Save the current state of the emulator to a stream.
+
+A string containing the serialized state.
+
+#### Returns
+
+A string containing the serialized state.
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
 ### `resetState()`
 
 **Return type:** `void`
@@ -214,6 +255,18 @@ Decode and execute a single fetched opcode.
 **Return type:** `void`
 
 Fetch, decode, and execute one instruction.
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `getState() const`
+
+**Return type:** `Chip8State`
+
+**Source:** `src/emulators/console/chip8/Chip8.hh`
+
+### `setState(const Chip8State &state)`
+
+**Return type:** `void`
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 

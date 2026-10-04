@@ -271,6 +271,18 @@ Gets the current stereo audio sample (left/right, each in [-1, 1]).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
+### `setState(const GameBoyBusState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `getState() const`
+
+**Return type:** `GameBoyBusState`
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
 ### `startOamDma(uint8_t sourceHigh)`
 
 **Return type:** `void`

@@ -36,6 +36,18 @@
 
 **Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
 
+### `setState(const GameBoyTimerState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
+
+### `getState() const`
+
+**Return type:** `GameBoyTimerState`
+
+**Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
+
 ### `timerThreshold() const`
 
 **Return type:** `uint32_t`

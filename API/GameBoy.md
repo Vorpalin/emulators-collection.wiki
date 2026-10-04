@@ -177,6 +177,59 @@ Gives access to the system bus (useful for debugging/tests).
 
 **Source:** `src/emulators/console/game_boy/GameBoy.hh`
 
+### `getState() const`
+
+**Return type:** `GameBoyState`
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `setState(const GameBoyState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `saveState() const`
+
+**Return type:** `std::string`
+
+Save the current state of the emulator to a stream.
+
+A string containing the serialized state.
+
+#### Returns
+
+A string containing the serialized state.
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
+### `loadState(const std::string &json)`
+
+**Return type:** `bool`
+
+Load the state of the emulator from a stream.
+
+json
+
+
+A string containing the serialized state. 
+
+
+
+true if the state was successfully loaded, false otherwise.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `json` | A string containing the serialized state. |
+
+#### Returns
+
+true if the state was successfully loaded, false otherwise.
+
+**Source:** `src/emulators/console/game_boy/GameBoy.hh`
+
 ### `convertFrame()`
 
 **Return type:** `void`

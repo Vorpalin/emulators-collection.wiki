@@ -130,6 +130,18 @@ Byte value written (may be ignored, depending on the bank-switching scheme).
 
 **Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
+### `setState(const Atari2600CartridgeState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
+
+### `getState() const`
+
+**Return type:** `Atari2600CartridgeState`
+
+**Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
+
 ## Variables
 
 ### `std::vector< uint8_t > romData`

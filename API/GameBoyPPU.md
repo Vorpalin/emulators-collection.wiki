@@ -294,6 +294,18 @@ Read-only access to the PPU registers.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
+### `setState(const GameBoyPPUState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `getState() const`
+
+**Return type:** `GameBoyPPUState`
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
 ### `changeMode(Mode newMode)`
 
 **Return type:** `void`

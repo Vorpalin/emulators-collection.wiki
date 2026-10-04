@@ -534,6 +534,18 @@ Byte value to write.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
+### `setState(const CPU65State &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/cpu/CPU65/CPU65.hh`
+
+### `getState() const`
+
+**Return type:** `CPU65State`
+
+**Source:** `src/emulators/cpu/CPU65/CPU65.hh`
+
 ### `zeroPageAddX(uint32_t &cycles, uint16_t &address)`
 
 **Return type:** `void`

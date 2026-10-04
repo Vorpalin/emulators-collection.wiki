@@ -243,6 +243,18 @@ Callback receiving the written address and value.
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
+### `getState() const`
+
+**Return type:** `Atari2600BusState`
+
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
+
+### `setState(const Atari2600BusState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
+
 ## Variables
 
 ### `Atari2600Cartridge cartridge`

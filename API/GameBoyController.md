@@ -102,6 +102,18 @@ Value written by the CPU.
 
 **Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 
+### `setState(const GameBoyControllerState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
+
+### `getState() const`
+
+**Return type:** `GameBoyControllerState`
+
+**Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
+
 ## Variables
 
 ### `GameBoyInterruptController * interrupts`

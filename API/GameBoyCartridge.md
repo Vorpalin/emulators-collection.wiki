@@ -145,6 +145,18 @@ Intended for debugging.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
+### `setState(const GameBoyCartridgeState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
+### `getState() const`
+
+**Return type:** `GameBoyCartridgeState`
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
 ### `detectMBC()`
 
 **Return type:** `void`

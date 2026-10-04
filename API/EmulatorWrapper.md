@@ -241,6 +241,18 @@ WebAssembly memory address of the audio buffer, or 0 if no emulator is loaded.
 
 **Source:** `src/wasm/bindings.cc`
 
+### `loadState(std::string const &json)`
+
+**Return type:** `bool`
+
+**Source:** `src/wasm/bindings.cc`
+
+### `saveState() const`
+
+**Return type:** `std::string`
+
+**Source:** `src/wasm/bindings.cc`
+
 ## Variables
 
 ### `std::unique_ptr< Console > console_`

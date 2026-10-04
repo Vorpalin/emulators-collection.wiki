@@ -161,6 +161,18 @@ True if the fire button is currently pressed.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
+### `setState(const TIA1AState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
+
+### `getState() const`
+
+**Return type:** `TIA1AState`
+
+**Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
+
 ### `renderPixel(int x)`
 
 **Return type:** `uint8_t`

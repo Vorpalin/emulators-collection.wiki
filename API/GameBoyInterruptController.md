@@ -46,6 +46,18 @@
 
 **Source:** `src/emulators/interrupt_controller/game_boy_interrupt_controller/GameBoyInterruptController.hh`
 
+### `setState(const GameBoyInterruptControllerState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/interrupt_controller/game_boy_interrupt_controller/GameBoyInterruptController.hh`
+
+### `getState() const`
+
+**Return type:** `GameBoyInterruptControllerState`
+
+**Source:** `src/emulators/interrupt_controller/game_boy_interrupt_controller/GameBoyInterruptController.hh`
+
 ## Variables
 
 ### `uint8_t ifReg`

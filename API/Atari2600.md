@@ -177,6 +177,59 @@ Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 f
 
 **Source:** `src/emulators/console/atari2600/Atari2600.hh`
 
+### `saveState() const`
+
+**Return type:** `std::string`
+
+Save the current state of the emulator to a stream.
+
+A string containing the serialized state.
+
+#### Returns
+
+A string containing the serialized state.
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `loadState(const std::string &filename)`
+
+**Return type:** `bool`
+
+Load the state of the emulator from a stream.
+
+json
+
+
+A string containing the serialized state. 
+
+
+
+true if the state was successfully loaded, false otherwise.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `json` | A string containing the serialized state. |
+
+#### Returns
+
+true if the state was successfully loaded, false otherwise.
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `getState() const`
+
+**Return type:** `Atari2600State`
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
+### `setState(const Atari2600State &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/console/atari2600/Atari2600.hh`
+
 ### `updateInput()`
 
 **Return type:** `void`

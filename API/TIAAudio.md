@@ -98,6 +98,18 @@ Number of samples to generate.
 
 **Source:** `src/emulators/audio/TIA1A/TIAAudio.hh`
 
+### `setState(const TIAAudioState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/audio/TIA1A/TIAAudio.hh`
+
+### `getState() const`
+
+**Return type:** `TIAAudioState`
+
+**Source:** `src/emulators/audio/TIA1A/TIAAudio.hh`
+
 ### `lfsr4(uint8_t &r)`
 
 **Return type:** `bool`

@@ -153,6 +153,18 @@ Mixed sample for the right output, panned and scaled according to NR50/NR51. per
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
+### `setState(const APUState &state)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/audio/APU/APU.hh`
+
+### `getState() const`
+
+**Return type:** `APUState`
+
+**Source:** `src/emulators/audio/APU/APU.hh`
+
 ### `stepFrame()`
 
 **Return type:** `void`

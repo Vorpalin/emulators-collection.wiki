@@ -157,6 +157,47 @@ Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 f
 
 **Source:** `src/emulators/console/Console.hh`
 
+### `saveState() const =0`
+
+**Return type:** `std::string`
+
+Save the current state of the emulator to a stream.
+
+A string containing the serialized state.
+
+#### Returns
+
+A string containing the serialized state.
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `loadState(const std::string &json)=0`
+
+**Return type:** `bool`
+
+Load the state of the emulator from a stream.
+
+json
+
+
+A string containing the serialized state. 
+
+
+
+true if the state was successfully loaded, false otherwise.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `json` | A string containing the serialized state. |
+
+#### Returns
+
+true if the state was successfully loaded, false otherwise.
+
+**Source:** `src/emulators/console/Console.hh`
+
 ---
 
 *Automatically generated from Doxygen XML.*
