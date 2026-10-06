@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [pages/LibraryPage.tsx:14](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/pages/LibraryPage.tsx#L14)
+Defined in: [pages/LibraryPage.tsx:14](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/pages/LibraryPage.tsx#L14)
 
 LibraryPage component allows users to manage their personal game library. It provides a user interface to view, filter, search, add, and remove games. The component handles the state of the library and interacts with the user's settings to persist changes.
 It also displays appropriate messages when the library is empty or when no games match the current filter or search query.

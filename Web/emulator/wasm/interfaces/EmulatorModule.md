@@ -1,6 +1,6 @@
 # Interface: EmulatorModule
 
-Defined in: [emulator/wasm.ts:114](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/emulator/wasm.ts#L114)
+Defined in: [emulator/wasm.ts:114](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/emulator/wasm.ts#L114)
 
 Interface representing the WebAssembly module for the emulator, providing access to the Emulator class and memory buffers for audio and video data.
 This interface defines the structure of the WebAssembly module, allowing for the creation of emulator instances and access to the underlying memory used for audio and video processing.
@@ -12,7 +12,7 @@ This interface defines the structure of the WebAssembly module, allowing for the
 
 > **Emulator**: () => [`EmulatorInstance`](EmulatorInstance.md)
 
-Defined in: [emulator/wasm.ts:120](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/emulator/wasm.ts#L120)
+Defined in: [emulator/wasm.ts:120](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/emulator/wasm.ts#L120)
 
 The constructor for creating new instances of the emulator.
 
@@ -26,7 +26,7 @@ The constructor for creating new instances of the emulator.
 
 > **HEAPF32**: `Float32Array`
 
-Defined in: [emulator/wasm.ts:132](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/emulator/wasm.ts#L132)
+Defined in: [emulator/wasm.ts:132](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/emulator/wasm.ts#L132)
 
 A Float32Array representing the WebAssembly memory buffer for 32-bit floating-point data, used for audio and other data.
 
@@ -36,6 +36,6 @@ A Float32Array representing the WebAssembly memory buffer for 32-bit floating-po
 
 > **HEAPU8**: `Uint8Array`
 
-Defined in: [emulator/wasm.ts:126](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/emulator/wasm.ts#L126)
+Defined in: [emulator/wasm.ts:126](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/emulator/wasm.ts#L126)
 
 A Uint8Array representing the WebAssembly memory buffer for unsigned 8-bit integer data, used for video and other data.
