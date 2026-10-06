@@ -10,8 +10,6 @@
 
 ### `TIA1AState tia`
 
-### `Atari2600CartridgeState cartridge`
-
 ---
 
 *Automatically generated from Doxygen XML.*

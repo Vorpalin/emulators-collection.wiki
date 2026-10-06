@@ -10,8 +10,6 @@
 
 ### `APUState apu`
 
-### `GameBoyCartridgeState cartridge`
-
 ### `GameBoyPPUState ppu`
 
 ### `GameBoyTimerState timer`

@@ -34,8 +34,6 @@
 
 ### `bool highResolutionMode`
 
-### `std::vector< uint8_t > rom`
-
 ### `double sampleRate`
 
 ### `double sampleAcc`
