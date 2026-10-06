@@ -1,10 +1,9 @@
 # API Reference
 
-The API documentation is automatically generated from the C++ source code using Doxygen.
+Documentation generated automatically from the source code.
 
-## Classes and structures
-
-See the [API documentation](API/API.md).
+- [C++ emulator cores](API/API) (Doxygen)
+- [Web frontend](Web/Web-API) (TypeDoc)
 
 ---
 

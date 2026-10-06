@@ -538,11 +538,27 @@ Byte value to write.
 
 **Return type:** `void`
 
+Get the current CPU state as a serializable structure.
+
+The current CPU state.
+
+#### Returns
+
+The current CPU state.
+
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
 ### `getState() const`
 
 **Return type:** `CPU65State`
+
+Get the current CPU state as a serializable structure.
+
+The current CPU state.
+
+#### Returns
+
+The current CPU state.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 

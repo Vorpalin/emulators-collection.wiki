@@ -165,11 +165,40 @@ True if the fire button is currently pressed.
 
 **Return type:** `void`
 
+Get the current TIA state as a serializable structure.
+
+The current TIA state.
+
+#### Returns
+
+The current TIA state.
+
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
 ### `getState() const`
 
 **Return type:** `TIA1AState`
+
+Sets the TIA state from a serializable structure.
+
+state
+
+
+The state to set. 
+
+
+
+The current TIA state.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | The state to set. |
+
+#### Returns
+
+The current TIA state.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 

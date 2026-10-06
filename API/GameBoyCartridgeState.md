@@ -2,6 +2,10 @@
 
 **Type:** struct
 
+Serializable state of a Game Boy cartridge.
+
+This structure holds the state of the cartridge for the purpose of saving and loading the emulator's state.
+
 ## Variables
 
 ### `std::vector< uint8_t > romData`

@@ -2,6 +2,10 @@
 
 **Type:** struct
 
+Serializable state of the Game Boy PPU.
+
+This structure holds the state of the PPU for the purpose of saving and loading the PPU's state.
+
 ## Variables
 
 ### `PPURegisters regs`

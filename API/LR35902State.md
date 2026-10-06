@@ -2,6 +2,10 @@
 
 **Type:** struct
 
+Serializable state of an LR35902 CPU.
+
+This structure holds the state of the CPU for the purpose of saving and loading the CPU's state.
+
 ## Variables
 
 ### `uint8_t A`

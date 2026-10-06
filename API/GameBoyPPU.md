@@ -298,11 +298,32 @@ Read-only access to the PPU registers.
 
 **Return type:** `void`
 
+Sets the PPU state from a serializable structure.
+
+state
+
+
+The state to set.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | The state to set. |
+
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
 ### `getState() const`
 
 **Return type:** `GameBoyPPUState`
+
+Gets the current PPU state as a serializable structure.
+
+The current PPU state.
+
+#### Returns
+
+The current PPU state.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 

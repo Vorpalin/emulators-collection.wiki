@@ -2,6 +2,10 @@
 
 **Type:** struct
 
+Serializable state of a CPU65.
+
+This structure holds the state of the CPU for the purpose of saving and loading the CPU's state.
+
 ## Variables
 
 ### `uint8_t A`

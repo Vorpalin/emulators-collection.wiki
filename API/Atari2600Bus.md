@@ -247,11 +247,32 @@ Callback receiving the written address and value.
 
 **Return type:** `Atari2600BusState`
 
+Get the current state of the bus for serialization/debugging.
+
+Current state of the bus.
+
+#### Returns
+
+Current state of the bus.
+
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `setState(const Atari2600BusState &state)`
 
 **Return type:** `void`
+
+Set the current state of the bus from a previously saved state.
+
+state
+
+
+State to restore.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | State to restore. |
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 

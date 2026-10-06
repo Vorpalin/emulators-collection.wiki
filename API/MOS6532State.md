@@ -2,6 +2,10 @@
 
 **Type:** struct
 
+Serializable state of the MOS6532.
+
+This structure holds the state of the MOS6532 for the purpose of saving and loading the MOS6532's state.
+
 ## Variables
 
 ### `std::array< uint8_t, 128 > ram`

@@ -106,11 +106,32 @@ Value written by the CPU.
 
 **Return type:** `void`
 
+Sets the controller state from a GameBoyControllerState object.
+
+state
+
+
+The GameBoyControllerState to set.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | The GameBoyControllerState to set. |
+
 **Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 
 ### `getState() const`
 
 **Return type:** `GameBoyControllerState`
+
+Gets the current controller state as a GameBoyControllerState object.
+
+The current GameBoyControllerState.
+
+#### Returns
+
+The current GameBoyControllerState.
 
 **Source:** `src/emulators/controller/game_boy_controller/GameBoyController.hh`
 

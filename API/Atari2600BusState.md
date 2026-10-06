@@ -2,6 +2,8 @@
 
 **Type:** struct
 
+State of the Atari 2600 bus, for serialization/deserialization.
+
 ## Variables
 
 ### `CPU65State cpu`

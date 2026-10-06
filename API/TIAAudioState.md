@@ -2,6 +2,8 @@
 
 **Type:** struct
 
+State of the TIA audio engine, for serialization/debugging.
+
 ## Variables
 
 ### `uint8_t regs`

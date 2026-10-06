@@ -157,11 +157,32 @@ Mixed sample for the right output, panned and scaled according to NR50/NR51. per
 
 **Return type:** `void`
 
+Sets the current APU state from a serialized representation.
+
+state
+
+
+The APU state to restore.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | The APU state to restore. |
+
 **Source:** `src/emulators/audio/APU/APU.hh`
 
 ### `getState() const`
 
 **Return type:** `APUState`
+
+Returns the current APU state for serialization/debugging.
+
+Current state of all four channels and the global mixing registers.
+
+#### Returns
+
+Current state of all four channels and the global mixing registers.
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 

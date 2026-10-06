@@ -275,11 +275,32 @@ Gets the current stereo audio sample (left/right, each in [-1, 1]).
 
 **Return type:** `void`
 
+Set the current state of the bus from a previously saved state.
+
+state
+
+
+State to restore.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | State to restore. |
+
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
 ### `getState() const`
 
 **Return type:** `GameBoyBusState`
+
+Get the current state of the bus for serialization/debugging.
+
+Current state of the bus.
+
+#### Returns
+
+Current state of the bus.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 

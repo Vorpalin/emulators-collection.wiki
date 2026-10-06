@@ -2,6 +2,10 @@
 
 **Type:** struct
 
+Serializable state of the TIA1A.
+
+This structure holds the state of the TIA1A for the purpose of saving and loading the TIA1A's state.
+
 ## Variables
 
 ### `std::array< uint8_t, 2 > p_grp`

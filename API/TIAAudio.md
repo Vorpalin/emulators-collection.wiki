@@ -102,11 +102,32 @@ Number of samples to generate.
 
 **Return type:** `void`
 
+Returns the current TIA audio state for serialization/debugging.
+
+Current state of both channels and their generator state.
+
+#### Returns
+
+Current state of both channels and their generator state.
+
 **Source:** `src/emulators/audio/TIA1A/TIAAudio.hh`
 
 ### `getState() const`
 
 **Return type:** `TIAAudioState`
+
+Sets the current TIA audio state from a serialized representation.
+
+state
+
+
+The TIA audio state to restore.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | The TIA audio state to restore. |
 
 **Source:** `src/emulators/audio/TIA1A/TIAAudio.hh`
 

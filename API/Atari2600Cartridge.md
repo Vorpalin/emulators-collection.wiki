@@ -134,11 +134,32 @@ Byte value written (may be ignored, depending on the bank-switching scheme).
 
 **Return type:** `void`
 
+Set the current state of the cartridge for deserialization.
+
+state
+
+
+The state to set the cartridge to.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | The state to set the cartridge to. |
+
 **Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
 ### `getState() const`
 
 **Return type:** `Atari2600CartridgeState`
+
+Get the current state of the cartridge for serialization.
+
+The current state of the cartridge.
+
+#### Returns
+
+The current state of the cartridge.
 
 **Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 

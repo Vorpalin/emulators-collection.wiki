@@ -149,11 +149,23 @@ Intended for debugging.
 
 **Return type:** `void`
 
+Returns the external RAM bank currently mapped at 0xA000-0xBFFF.
+
+Intended for debugging.
+
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
 ### `getState() const`
 
 **Return type:** `GameBoyCartridgeState`
+
+Returns the current state of the cartridge for serialization.
+
+A GameBoyCartridgeState object representing the current state.
+
+#### Returns
+
+A GameBoyCartridgeState object representing the current state.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 

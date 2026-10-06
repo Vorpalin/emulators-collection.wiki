@@ -2,6 +2,8 @@
 
 **Type:** struct
 
+Complete state of the APU, including all four channels and the global mixing registers.
+
 ## Variables
 
 ### `Channel1 channel1`

@@ -2,6 +2,10 @@
 
 **Type:** struct
 
+State of the Game Boy bus, for serialization/deserialization.
+
+This structure holds the state of all components in the Game Boy bus for the purpose of saving and loading the emulator's state.
+
 ## Variables
 
 ### `LR35902State cpu`
