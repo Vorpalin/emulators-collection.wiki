@@ -1,6 +1,6 @@
 # Interface: PadMapping
 
-Defined in: [emulator/gamepad.ts:11](https://github.com/Vorpalin/emulators-collection/blob/32b0b8b29df28c4a92872c79fa1e68df2c6eb655/web/src/emulator/gamepad.ts#L11)
+Defined in: [emulator/gamepad.ts:11](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/emulator/gamepad.ts#L11)
 
 Represents the mapping of a gamepad for a specific system.
 
@@ -10,7 +10,7 @@ Represents the mapping of a gamepad for a specific system.
 
 > **buttons**: `Record`\<`string`, `number`[]\>
 
-Defined in: [emulator/gamepad.ts:19](https://github.com/Vorpalin/emulators-collection/blob/32b0b8b29df28c4a92872c79fa1e68df2c6eb655/web/src/emulator/gamepad.ts#L19)
+Defined in: [emulator/gamepad.ts:19](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/emulator/gamepad.ts#L19)
 
 A record mapping each button action to an array of button indices.
 
@@ -20,6 +20,6 @@ A record mapping each button action to an array of button indices.
 
 > **directions**: `Record`\<`Direction`, `string`\>
 
-Defined in: [emulator/gamepad.ts:15](https://github.com/Vorpalin/emulators-collection/blob/32b0b8b29df28c4a92872c79fa1e68df2c6eb655/web/src/emulator/gamepad.ts#L15)
+Defined in: [emulator/gamepad.ts:15](https://github.com/Vorpalin/emulators-collection/blob/d9ae86d82d80a4ee5ca725da2f53fc62e6eb8b88/web/src/emulator/gamepad.ts#L15)
 
 A record mapping each direction to its corresponding action string.
