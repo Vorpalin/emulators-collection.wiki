@@ -2,7 +2,7 @@
 
 > **useGamepadName**(): `string` \| `null`
 
-Defined in: [emulator/gamepad.ts:96](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/emulator/gamepad.ts#L96)
+Defined in: [emulator/gamepad.ts:96](https://github.com/Vorpalin/emulators-collection/blob/5369bf0eb842c651b0f7a54d6498c9c4d5fa3877/web/src/emulator/gamepad.ts#L96)
 
 A custom React hook that returns the name of the first connected gamepad, or null if no gamepad is connected.
 

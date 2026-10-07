@@ -1,6 +1,6 @@
 # Interface: NewGame
 
-Defined in: [hooks/useGames.ts:16](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/hooks/useGames.ts#L16)
+Defined in: [hooks/useGames.ts:16](https://github.com/Vorpalin/emulators-collection/blob/5369bf0eb842c651b0f7a54d6498c9c4d5fa3877/web/src/hooks/useGames.ts#L16)
 
 Represents a new game to be added to the collection.
  NewGame
@@ -11,7 +11,7 @@ Represents a new game to be added to the collection.
 
 > **file**: `File`
 
-Defined in: [hooks/useGames.ts:28](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/hooks/useGames.ts#L28)
+Defined in: [hooks/useGames.ts:28](https://github.com/Vorpalin/emulators-collection/blob/5369bf0eb842c651b0f7a54d6498c9c4d5fa3877/web/src/hooks/useGames.ts#L28)
 
 The ROM file of the game.
 
@@ -21,7 +21,7 @@ The ROM file of the game.
 
 > **system**: [`SystemId`](../../../emulator/systems/type-aliases/SystemId.md)
 
-Defined in: [hooks/useGames.ts:24](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/hooks/useGames.ts#L24)
+Defined in: [hooks/useGames.ts:24](https://github.com/Vorpalin/emulators-collection/blob/5369bf0eb842c651b0f7a54d6498c9c4d5fa3877/web/src/hooks/useGames.ts#L24)
 
 The system the game is for.
 
@@ -31,6 +31,6 @@ The system the game is for.
 
 > **title**: `string`
 
-Defined in: [hooks/useGames.ts:20](https://github.com/Vorpalin/emulators-collection/blob/782f7eba27114d6d21daf3dfebb6ba0fa539a869/web/src/hooks/useGames.ts#L20)
+Defined in: [hooks/useGames.ts:20](https://github.com/Vorpalin/emulators-collection/blob/5369bf0eb842c651b0f7a54d6498c9c4d5fa3877/web/src/hooks/useGames.ts#L20)
 
 The title of the game.
