@@ -2,7 +2,7 @@
 
 > **readGamepadActions**(`mapping`): `Set`\<`string`\>
 
-Defined in: [emulator/gamepad.ts:68](https://github.com/Vorpalin/emulators-collection/blob/c08388a55cab0468ded035797e30787285f24d1a/web/src/emulator/gamepad.ts#L68)
+Defined in: [emulator/gamepad.ts:68](https://github.com/Vorpalin/emulators-collection/blob/1df0660d06e2e9b32a34a253101f7c24808abd50/web/src/emulator/gamepad.ts#L68)
 
 Reads the actions from a gamepad based on its mapping.
 

@@ -2,7 +2,7 @@
 
 > **loadRom**(`game`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [hooks/useGames.ts:126](https://github.com/Vorpalin/emulators-collection/blob/c08388a55cab0468ded035797e30787285f24d1a/web/src/hooks/useGames.ts#L126)
+Defined in: [hooks/useGames.ts:126](https://github.com/Vorpalin/emulators-collection/blob/1df0660d06e2e9b32a34a253101f7c24808abd50/web/src/hooks/useGames.ts#L126)
 
 Loads the ROM data for a given game.
 
