@@ -2,7 +2,7 @@
 
 > **fetchRom**(`url`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [lib/fetchRom.ts:9](https://github.com/Vorpalin/emulators-collection/blob/1df0660d06e2e9b32a34a253101f7c24808abd50/web/src/lib/fetchRom.ts#L9)
+Defined in: [lib/fetchRom.ts:9](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/lib/fetchRom.ts#L9)
 
 Fetch a ROM from a URL and return it as a Uint8Array.
 Throws an error if the ROM is too large or if the fetch fails.

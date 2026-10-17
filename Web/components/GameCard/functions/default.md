@@ -2,7 +2,7 @@
 
 > **default**(`game`): `Element`
 
-Defined in: [components/GameCard.tsx:60](https://github.com/Vorpalin/emulators-collection/blob/1df0660d06e2e9b32a34a253101f7c24808abd50/web/src/components/GameCard.tsx#L60)
+Defined in: [components/GameCard.tsx:60](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/components/GameCard.tsx#L60)
 
 GameCard component displays a card for a game with its details and actions.
 
