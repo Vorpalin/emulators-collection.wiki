@@ -2,7 +2,7 @@
 
 > **localizeBindings**(`bindings`, `layout`): `Record`\<`string`, `string`\>
 
-Defined in: [emulator/keyboardLayout.ts:128](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/emulator/keyboardLayout.ts#L128)
+Defined in: [emulator/keyboardLayout.ts:128](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/emulator/keyboardLayout.ts#L128)
 
 Localizes a set of keyboard bindings based on the provided layout map.
 

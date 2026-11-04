@@ -6,6 +6,10 @@ Abstract interface for an emulated system bus: handles ROM loading, reset, timin
 
 ## Functions
 
+### `~Bus()=default`
+
+**Source:** `src/emulators/bus/Bus.hh`
+
 ### `loadROM(std::string &filename)=0`
 
 **Return type:** `void`

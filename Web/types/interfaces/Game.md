@@ -1,6 +1,6 @@
 # Interface: Game
 
-Defined in: [types.ts:3](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L3)
+Defined in: [types.ts:3](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L3)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [types.ts:3](https://github.com/Vorpalin/emulators-collection/blob/5
 
 > **created\_at**: `string`
 
-Defined in: [types.ts:11](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L11)
+Defined in: [types.ts:11](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L11)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [types.ts:11](https://github.com/Vorpalin/emulators-collection/blob/
 
 > **id**: `string`
 
-Defined in: [types.ts:4](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L4)
+Defined in: [types.ts:4](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L4)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [types.ts:4](https://github.com/Vorpalin/emulators-collection/blob/5
 
 > **owner\_id**: `string`
 
-Defined in: [types.ts:5](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L5)
+Defined in: [types.ts:5](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L5)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [types.ts:5](https://github.com/Vorpalin/emulators-collection/blob/5
 
 > **rom\_path**: `string` \| `null`
 
-Defined in: [types.ts:8](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L8)
+Defined in: [types.ts:8](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L8)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [types.ts:8](https://github.com/Vorpalin/emulators-collection/blob/5
 
 > **rom\_url**: `string` \| `null`
 
-Defined in: [types.ts:10](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L10)
+Defined in: [types.ts:10](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L10)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [types.ts:10](https://github.com/Vorpalin/emulators-collection/blob/
 
 > **size\_bytes**: `number` \| `null`
 
-Defined in: [types.ts:9](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L9)
+Defined in: [types.ts:9](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L9)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [types.ts:9](https://github.com/Vorpalin/emulators-collection/blob/5
 
 > **system**: [`SystemId`](../../emulator/systems/type-aliases/SystemId.md)
 
-Defined in: [types.ts:7](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L7)
+Defined in: [types.ts:7](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L7)
 
 ***
 
@@ -64,4 +64,4 @@ Defined in: [types.ts:7](https://github.com/Vorpalin/emulators-collection/blob/5
 
 > **title**: `string`
 
-Defined in: [types.ts:6](https://github.com/Vorpalin/emulators-collection/blob/5b5725376d862b13900ffd82898788c59e7f72e8/web/src/types.ts#L6)
+Defined in: [types.ts:6](https://github.com/Vorpalin/emulators-collection/blob/4c4a2f0c89cc299551eff3c93a996d7a6430c223/web/src/types.ts#L6)

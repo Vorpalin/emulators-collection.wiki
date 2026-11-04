@@ -19,6 +19,7 @@ Supported emulator types are:
 "chip8": CHIP-8.
 "atari2600": Atari 2600.
 "gameboy": Game Boy.
+"nes": Nintendo Entertainment System.
 
 
 The pointers returned by framebufferPtr() and audioPtr() are addresses in the WebAssembly linear memory. They must be interpreted by the JavaScript side using the appropriate typed array.

@@ -150,7 +150,7 @@ Running cycle counter, incremented by this access.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
-### `ahx(uint16_t addr, uint8_t high)`
+### `ahx(uint16_t base, uint16_t addr)`
 
 **Return type:** `void`
 
@@ -178,7 +178,7 @@ High byte of the effective address, used in the AND.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
-### `shy(uint16_t addr)`
+### `shy(uint16_t base, uint16_t addr)`
 
 **Return type:** `void`
 
@@ -197,7 +197,7 @@ Effective address to write to.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
-### `shx(uint16_t addr)`
+### `shx(uint16_t base, uint16_t addr)`
 
 **Return type:** `void`
 
@@ -216,7 +216,7 @@ Effective address to write to.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
-### `tas(uint16_t addr)`
+### `tas(uint16_t base, uint16_t addr)`
 
 **Return type:** `void`
 
@@ -534,17 +534,84 @@ Byte value to write.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
+### `setDecimalModeEnabled(bool enabled)`
+
+**Return type:** `void`
+
+Enable or disable BCD arithmetic when the D flag is set.
+
+The NES CPU (Ricoh 2A03) has no decimal mode: SED/CLD still toggle the flag but ADC/SBC always work in binary. Enabled by default (Atari 2600, MOS 6507). 
+
+enabled
+
+
+True to honour the D flag, false to ignore it.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `enabled` | True to honour the D flag, false to ignore it. |
+
+**Source:** `src/emulators/cpu/CPU65/CPU65.hh`
+
+### `nmi()`
+
+**Return type:** `uint32_t`
+
+Service a non-maskable interrupt (vector $FFFA).
+
+Cycles consumed (7).
+
+#### Returns
+
+Cycles consumed (7).
+
+**Source:** `src/emulators/cpu/CPU65/CPU65.hh`
+
+### `irq(bool ignoreMask=false)`
+
+**Return type:** `uint32_t`
+
+Service a maskable interrupt (vector $FFFE) if the I flag is clear.
+
+ignoreMask
+
+
+Take the interrupt even if I is set (for callers that emulate the one-instruction polling delay of CLI/SEI/PLP). 
+
+
+
+Cycles consumed (7), or 0 if the interrupt is masked.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `ignoreMask` | Take the interrupt even if I is set (for callers that emulate the one-instruction polling delay of CLI/SEI/PLP). |
+
+#### Returns
+
+Cycles consumed (7), or 0 if the interrupt is masked.
+
+**Source:** `src/emulators/cpu/CPU65/CPU65.hh`
+
 ### `setState(const CPU65State &state)`
 
 **Return type:** `void`
 
-Get the current CPU state as a serializable structure.
+Set the current CPU state from a serializable structure.
 
-The current CPU state.
+state
 
-#### Returns
 
-The current CPU state.
+The state to restore.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `state` | The state to restore. |
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -559,6 +626,33 @@ The current CPU state.
 #### Returns
 
 The current CPU state.
+
+**Source:** `src/emulators/cpu/CPU65/CPU65.hh`
+
+### `interrupt(uint16_t vector)`
+
+**Return type:** `uint32_t`
+
+Push PC and status, set I and jump through an interrupt vector.
+
+vector
+
+
+Address of the 16-bit vector ($FFFA NMI, $FFFE IRQ). 
+
+
+
+Cycles consumed.
+
+#### Parameters
+
+| Name | Description |
+|---|---|
+| `vector` | Address of the 16-bit vector ($FFFA NMI, $FFFE IRQ). |
+
+#### Returns
+
+Cycles consumed.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -1451,6 +1545,10 @@ Negative Flag.
 ### `bool halted`
 
 True if the CPU has hit a KIL/JAM instruction.
+
+### `bool decimalEnabled`
+
+False on the NES (no BCD in the 2A03).
 
 ---
 
