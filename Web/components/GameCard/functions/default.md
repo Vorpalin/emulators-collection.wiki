@@ -1,16 +1,16 @@
 # Function: default()
 
-> **default**(`game`): `Element`
+> **default**(`__namedParameters`): `Element`
 
-Defined in: [components/GameCard.tsx:61](https://github.com/Vorpalin/emulators-collection/blob/3fbb3dd43f3326415914b43628f710c310fbb273/web/src/components/GameCard.tsx#L61)
-
-GameCard component displays a card for a game with its details and actions.
+Defined in: [components/GameCard.tsx:47](https://github.com/Vorpalin/emulators-collection/blob/10f3b07587524c4fff69dd6a95a0bfe769fac685/web/src/components/GameCard.tsx#L47)
 
 ## Parameters
 
-### game
+### \_\_namedParameters
 
-The game object to display.
+#### deleting?
+
+`boolean` = `false`
 
 #### game
 
@@ -18,7 +18,7 @@ The game object to display.
 
 #### onDelete
 
-(`g`) => `void`
+(`game`) => `void`
 
 ## Returns
 
