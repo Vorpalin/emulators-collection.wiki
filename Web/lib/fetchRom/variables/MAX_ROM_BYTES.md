@@ -2,4 +2,4 @@
 
 > `const` **MAX\_ROM\_BYTES**: `number`
 
-Defined in: [lib/fetchRom.ts:1](https://github.com/Vorpalin/emulators-collection/blob/10f3b07587524c4fff69dd6a95a0bfe769fac685/web/src/lib/fetchRom.ts#L1)
+Defined in: [lib/fetchRom.ts:1](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/lib/fetchRom.ts#L1)

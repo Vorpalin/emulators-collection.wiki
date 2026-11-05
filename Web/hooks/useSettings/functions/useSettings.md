@@ -2,7 +2,7 @@
 
 > **useSettings**(): `object`
 
-Defined in: [hooks/useSettings.ts:14](https://github.com/Vorpalin/emulators-collection/blob/10f3b07587524c4fff69dd6a95a0bfe769fac685/web/src/hooks/useSettings.ts#L14)
+Defined in: [hooks/useSettings.ts:14](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/hooks/useSettings.ts#L14)
 
 A custom React hook for managing the user's settings.
 
