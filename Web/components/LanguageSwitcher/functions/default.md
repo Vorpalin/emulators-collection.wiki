@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [components/LanguageSwitcher.tsx:3](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/components/LanguageSwitcher.tsx#L3)
+Defined in: [components/LanguageSwitcher.tsx:3](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/components/LanguageSwitcher.tsx#L3)
 
 ## Returns
 

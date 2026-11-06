@@ -1,6 +1,6 @@
 # Interface: SessionOptions
 
-Defined in: [emulator/session.ts:15](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/emulator/session.ts#L15)
+Defined in: [emulator/session.ts:15](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/emulator/session.ts#L15)
 
 Options for creating an emulator session.
 
@@ -26,7 +26,7 @@ volume The initial volume level (0 to 100).
 
 > **bindings**: `Record`\<`string`, `string`\>
 
-Defined in: [emulator/session.ts:27](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/emulator/session.ts#L27)
+Defined in: [emulator/session.ts:27](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/emulator/session.ts#L27)
 
 A record mapping action IDs to keyboard key codes.
 
@@ -36,7 +36,7 @@ A record mapping action IDs to keyboard key codes.
 
 > **canvas**: `HTMLCanvasElement`
 
-Defined in: [emulator/session.ts:19](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/emulator/session.ts#L19)
+Defined in: [emulator/session.ts:19](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/emulator/session.ts#L19)
 
 The HTML canvas element where the emulator will render its output.
 
@@ -46,7 +46,7 @@ The HTML canvas element where the emulator will render its output.
 
 > **system**: [`SystemDef`](../../systems/interfaces/SystemDef.md)
 
-Defined in: [emulator/session.ts:23](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/emulator/session.ts#L23)
+Defined in: [emulator/session.ts:23](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/emulator/session.ts#L23)
 
 The system definition for the emulator (e.g., Game Boy, Atari 2600).
 
@@ -56,6 +56,6 @@ The system definition for the emulator (e.g., Game Boy, Atari 2600).
 
 > **volume**: `number`
 
-Defined in: [emulator/session.ts:31](https://github.com/Vorpalin/emulators-collection/blob/f0c639f45d1efb7aecfeceaac3ab66a4da483034/web/src/emulator/session.ts#L31)
+Defined in: [emulator/session.ts:31](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/emulator/session.ts#L31)
 
 The initial volume level (0 to 100).
