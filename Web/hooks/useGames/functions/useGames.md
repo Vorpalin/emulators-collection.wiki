@@ -2,7 +2,7 @@
 
 > **useGames**(): `object`
 
-Defined in: [hooks/useGames.ts:51](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/hooks/useGames.ts#L51)
+Defined in: [hooks/useGames.ts:51](https://github.com/Vorpalin/emulators-collection/blob/5f270d9d66ee510d7d388fd6a355fc8c6fbee073/web/src/hooks/useGames.ts#L51)
 
 A custom React hook for managing games in the application.
 It provides functionalities to fetch, add, and remove games from the Supabase database.

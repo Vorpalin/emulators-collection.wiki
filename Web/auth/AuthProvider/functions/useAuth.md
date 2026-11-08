@@ -2,7 +2,7 @@
 
 > **useAuth**(): `AuthState`
 
-Defined in: [auth/AuthProvider.tsx:72](https://github.com/Vorpalin/emulators-collection/blob/9b2f16c29b458848681268acb326684b9a758c2c/web/src/auth/AuthProvider.tsx#L72)
+Defined in: [auth/AuthProvider.tsx:72](https://github.com/Vorpalin/emulators-collection/blob/5f270d9d66ee510d7d388fd6a355fc8c6fbee073/web/src/auth/AuthProvider.tsx#L72)
 
 Hook to access the authentication state.
 

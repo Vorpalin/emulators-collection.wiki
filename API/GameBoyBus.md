@@ -219,6 +219,16 @@ Number of T-cycles (4.194304 MHz clock) the instruction took.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
+### `serialOutput() const`
+
+**Return type:** `const std::string &`
+
+Bytes the program has sent over the serial port (SB/SC).
+
+Every write of 0x81 (start, internal clock) to SC appends SB. Nothing is ever shifted in; test ROMs (e.g. Blargg's) use this to print their result. Capped at 64 KiB and cleared by reset().
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
 ### `getJoypad()`
 
 **Return type:** `GameBoyController &`
@@ -368,6 +378,10 @@ Serial transfer data (SB, 0xFF01).
 ### `uint8_t serialControl`
 
 Serial transfer control (SC, 0xFF02).
+
+### `std::string serialOutput_`
+
+Serial bytes sent so far (diagnostics only).
 
 ### `bool dmaActive`
 
