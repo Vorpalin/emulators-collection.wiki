@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [pages/PlayerPage.tsx:34](https://github.com/Vorpalin/emulators-collection/blob/5f270d9d66ee510d7d388fd6a355fc8c6fbee073/web/src/pages/PlayerPage.tsx#L34)
+Defined in: [pages/PlayerPage.tsx:35](https://github.com/Vorpalin/emulators-collection/blob/30fd9b10ac22367d6c2aa8ce95ae65662588e630/web/src/pages/PlayerPage.tsx#L35)
 
 PlayerPage component is responsible for rendering the game player interface. It manages the state of the game, including loading the ROM, handling user input, and controlling the emulator session. The component provides controls for pausing, muting, saving/loading states, and adjusting volume.
 

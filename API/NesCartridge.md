@@ -120,6 +120,28 @@ Notify the mapper of a filtered A12 rising edge (scanline counter).
 
 **Source:** `src/emulators/cartridge/nes_cartridge/NesCartridge.hh`
 
+### `batteryRam() const`
+
+**Return type:** `std::vector< uint8_t >`
+
+Battery-backed PRG-RAM (empty if the cartridge has no battery).
+
+**Source:** `src/emulators/cartridge/nes_cartridge/NesCartridge.hh`
+
+### `loadBatteryRam(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+**Source:** `src/emulators/cartridge/nes_cartridge/NesCartridge.hh`
+
+### `consumeRamDirty()`
+
+**Return type:** `bool`
+
+True if the program wrote to PRG-RAM since the last call.
+
+**Source:** `src/emulators/cartridge/nes_cartridge/NesCartridge.hh`
+
 ### `saveState() const`
 
 **Return type:** `nlohmann::json`

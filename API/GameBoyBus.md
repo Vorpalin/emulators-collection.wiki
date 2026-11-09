@@ -229,6 +229,20 @@ Every write of 0x81 (start, internal clock) to SC appends SB. Nothing is ever sh
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
+### `getCartridge()`
+
+**Return type:** `GameBoyCartridge &`
+
+Gives access to the cartridge (battery RAM, header info).
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `getCartridge() const`
+
+**Return type:** `const GameBoyCartridge &`
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
 ### `getJoypad()`
 
 **Return type:** `GameBoyController &`

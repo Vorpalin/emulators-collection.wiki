@@ -169,6 +169,48 @@ A GameBoyCartridgeState object representing the current state.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
+### `hasBattery() const`
+
+**Return type:** `bool`
+
+True if the cartridge type has a battery (RAM survives power-off).
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
+### `batteryRam() const`
+
+**Return type:** `const std::vector< uint8_t > &`
+
+Battery RAM contents (raw bytes, same layout as a .sav file).
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
+### `loadBatteryRam(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+Restores battery RAM. Fails if there is no battery or the size differs.
+
+Does not mark the RAM as modified.
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
+### `consumeRamDirty()`
+
+**Return type:** `bool`
+
+Returns true if the program changed external RAM since the last call.
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
+### `storeRam(size_t offset, uint8_t value)`
+
+**Return type:** `void`
+
+Writes one external RAM byte and tracks whether it changed.
+
+**Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
+
 ### `detectMBC()`
 
 **Return type:** `void`
@@ -246,6 +288,14 @@ Whole ROM image.
 ### `std::vector< uint8_t > ramData`
 
 External (battery) RAM.
+
+### `bool hasBattery_`
+
+Cartridge type includes a battery.
+
+### `bool ramDirty_`
+
+RAM changed since consumeRamDirty().
 
 ### `MBCType mbcType`
 

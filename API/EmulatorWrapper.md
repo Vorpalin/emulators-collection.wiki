@@ -254,6 +254,49 @@ WebAssembly memory address of the audio buffer, or 0 if no emulator is loaded.
 
 **Source:** `src/wasm/bindings.cc`
 
+### `hasBattery() const`
+
+**Return type:** `bool`
+
+Tells whether the loaded cartridge has battery-backed RAM.
+
+Only such cartridges (Game Boy, NES) keep an "in-game save".
+
+**Source:** `src/wasm/bindings.cc`
+
+### `saveRam() const`
+
+**Return type:** `val`
+
+Copies the battery RAM into a new JavaScript Uint8Array.
+
+The returned array owns its data (it does not alias WebAssembly memory), so it stays valid after the emulator keeps running.
+
+**Source:** `src/wasm/bindings.cc`
+
+### `loadRam(const val &data)`
+
+**Return type:** `bool`
+
+Restores battery RAM previously returned by saveRam().
+
+false
+
+
+If there is no battery or the size does not match.
+
+**Source:** `src/wasm/bindings.cc`
+
+### `consumeRamDirty()`
+
+**Return type:** `bool`
+
+True if the game changed its battery RAM since the last call.
+
+This is how the front-end notices that the game has saved.
+
+**Source:** `src/wasm/bindings.cc`
+
 ## Variables
 
 ### `std::unique_ptr< Console > console_`

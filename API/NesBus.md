@@ -206,6 +206,12 @@ True once per completed video frame.
 
 **Source:** `src/emulators/bus/nes_bus/NesBus.hh`
 
+### `cartridge() const`
+
+**Return type:** `const NesCartridge &`
+
+**Source:** `src/emulators/bus/nes_bus/NesBus.hh`
+
 ### `setState(const NesBusState &state)`
 
 **Return type:** `void`

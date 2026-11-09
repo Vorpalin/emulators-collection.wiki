@@ -106,6 +106,28 @@ Restore a state produced by SaveState().
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
 
+### `PrgRam() const`
+
+**Return type:** `const std::vector< uint8_t > &`
+
+**Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
+
+### `LoadPrgRam(const uint8_t *data, size_t size)`
+
+**Return type:** `bool`
+
+Restores PRG-RAM (battery save). Size must match; not flagged as dirty.
+
+**Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
+
+### `ConsumeRamDirty()`
+
+**Return type:** `bool`
+
+True if the program changed PRG-RAM since the last call.
+
+**Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
+
 ### `ReadPrg(size_t offset) const`
 
 **Return type:** `uint8_t`
@@ -169,6 +191,8 @@ Restore a state produced by SaveState().
 ## Variables
 
 ### `RomData rom_`
+
+### `bool ram_dirty_`
 
 ---
 

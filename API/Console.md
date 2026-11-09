@@ -6,6 +6,38 @@ Abstract base class defining the interface a concrete emulator must implement so
 
 ## Functions
 
+### `hasBattery() const`
+
+**Return type:** `bool`
+
+True if the loaded cartridge keeps its RAM with a battery.
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `saveRam() const`
+
+**Return type:** `std::vector< uint8_t >`
+
+Copy of the battery RAM (raw bytes, same layout as a .sav file).
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `loadRam(const uint8_t *data, std::size_t size)`
+
+**Return type:** `bool`
+
+Restores battery RAM. Call after loadProgram(); the size must match.
+
+**Source:** `src/emulators/console/Console.hh`
+
+### `consumeRamDirty()`
+
+**Return type:** `bool`
+
+True if the program changed the battery RAM since the last call (that is how a front-end notices that the game has saved).
+
+**Source:** `src/emulators/console/Console.hh`
+
 ### `~Console()=default`
 
 **Source:** `src/emulators/console/Console.hh`

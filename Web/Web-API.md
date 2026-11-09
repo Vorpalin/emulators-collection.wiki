@@ -21,6 +21,7 @@
 - [hooks/useProfile](hooks/useProfile/Web-API.md)
 - [hooks/useSettings](hooks/useSettings/Web-API.md)
 - [i18n/I18nProvider](i18n/I18nProvider/Web-API.md)
+- [lib/batteryStore](lib/batteryStore/Web-API.md)
 - [lib/fetchRom](lib/fetchRom/Web-API.md)
 - [lib/redirect](lib/redirect/Web-API.md)
 - [lib/supabase](lib/supabase/Web-API.md)
