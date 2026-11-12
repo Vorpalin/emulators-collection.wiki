@@ -34,6 +34,7 @@ Creates and loads an emulator from a JavaScript ROM buffer.
 
 The emulator implementation is selected from type. The ROM data contained in rom is converted from a JavaScript array to a C++ byte vector before being passed to the emulator.
 If an audio sample rate has previously been configured with setSampleRate(), it is applied to the newly created emulator.
+The new emulator only replaces the current one once the ROM has been accepted. If loading fails, the previously loaded emulator (if any) is left untouched, so a rejected ROM can never leave a half-initialised machine behind that stepFrame() would then run.
 
 
 type
