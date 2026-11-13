@@ -2,9 +2,10 @@
 
 > **validateRomFile**(`file`): `string` \| `null`
 
-Defined in: [hooks/useGames.ts:36](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/hooks/useGames.ts#L36)
+Defined in: [hooks/useGames.ts:20](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/hooks/useGames.ts#L20)
 
-Validates a ROM file based on its size.
+Validates that an imported ROM contains data. Its maximum size is determined
+by the browser's available IndexedDB quota rather than a fixed app limit.
 
 ## Parameters
 
@@ -12,10 +13,6 @@ Validates a ROM file based on its size.
 
 `File`
 
-The ROM file to validate.
-
 ## Returns
 
 `string` \| `null`
-
-A string error message if the file is invalid, or null if the file is valid.

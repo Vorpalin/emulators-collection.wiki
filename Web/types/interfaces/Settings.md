@@ -1,6 +1,6 @@
 # Interface: Settings
 
-Defined in: [types.ts:14](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/types.ts#L14)
+Defined in: [types.ts:12](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/types.ts#L12)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [types.ts:14](https://github.com/Vorpalin/emulators-collection/blob/
 
 > **crt\_filter**: `boolean`
 
-Defined in: [types.ts:16](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/types.ts#L16)
+Defined in: [types.ts:14](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/types.ts#L14)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [types.ts:16](https://github.com/Vorpalin/emulators-collection/blob/
 
 > **key\_bindings**: `Partial`\<`Record`\<[`SystemId`](../../emulator/systems/type-aliases/SystemId.md), `Record`\<`string`, `string`\>\>\>
 
-Defined in: [types.ts:15](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/types.ts#L15)
+Defined in: [types.ts:13](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/types.ts#L13)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [types.ts:15](https://github.com/Vorpalin/emulators-collection/blob/
 
 > **volume**: `number`
 
-Defined in: [types.ts:17](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/types.ts#L17)
+Defined in: [types.ts:15](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/types.ts#L15)

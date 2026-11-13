@@ -2,9 +2,9 @@
 
 > **loadRom**(`game`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [hooks/useGames.ts:126](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/hooks/useGames.ts#L126)
+Defined in: [hooks/useGames.ts:105](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/hooks/useGames.ts#L105)
 
-Loads the ROM data for a given game.
+Loads a ROM from this browser's IndexedDB store.
 
 ## Parameters
 
@@ -12,10 +12,6 @@ Loads the ROM data for a given game.
 
 [`Game`](../../../types/interfaces/Game.md)
 
-The game object containing information about the ROM.
-
 ## Returns
 
 `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
-
-A promise that resolves to a Uint8Array containing the ROM data.

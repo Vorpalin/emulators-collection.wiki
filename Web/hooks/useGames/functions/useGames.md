@@ -2,17 +2,14 @@
 
 > **useGames**(): `object`
 
-Defined in: [hooks/useGames.ts:51](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/hooks/useGames.ts#L51)
+Defined in: [hooks/useGames.ts:29](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/hooks/useGames.ts#L29)
 
-A custom React hook for managing games in the application.
-It provides functionalities to fetch, add, and remove games from the Supabase database.
-It also handles loading and error states.
+Manages the user's game metadata in Supabase and ROM binaries in local
+browser storage. ROM files never leave the browser.
 
 ## Returns
 
 `object`
-
-An object containing the list of games, loading state, error state, and functions to add, remove, and refresh games.
 
 ### add
 
