@@ -1,6 +1,6 @@
 # Class: EmulatorSession
 
-Defined in: [emulator/session.ts:67](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L67)
+Defined in: [emulator/session.ts:85](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L85)
 
 Represents an emulator session that manages the state and behavior of an emulator instance.
 It handles audio, video rendering, input controls, and save states.
@@ -11,7 +11,7 @@ It handles audio, video rendering, input controls, and save states.
 
 > **new EmulatorSession**(`opts`): `EmulatorSession`
 
-Defined in: [emulator/session.ts:118](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L118)
+Defined in: [emulator/session.ts:142](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L142)
 
 Creates a new emulator session with the specified options.
 
@@ -35,7 +35,7 @@ The options for configuring the emulator session.
 
 > **get** **hasBatterySave**(): `boolean`
 
-Defined in: [emulator/session.ts:429](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L429)
+Defined in: [emulator/session.ts:523](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L523)
 
 Returns whether the loaded cartridge keeps an in-game save (battery RAM).
 
@@ -53,7 +53,7 @@ True if in-game saves are persisted for this game.
 
 > **get** **isPaused**(): `boolean`
 
-Defined in: [emulator/session.ts:248](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L248)
+Defined in: [emulator/session.ts:274](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L274)
 
 Returns whether the emulator session is currently paused.
 
@@ -69,7 +69,7 @@ True if the emulator session is paused, false otherwise.
 
 > **destroy**(): `void`
 
-Defined in: [emulator/session.ts:353](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L353)
+Defined in: [emulator/session.ts:379](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L379)
 
 Destroys the emulator session, releasing all resources and stopping the main loop.
 After calling this method, the emulator session cannot be used again.
@@ -86,7 +86,7 @@ Calling it more than once is safe.
 
 > **loadState**(`data`): `boolean`
 
-Defined in: [emulator/session.ts:323](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L323)
+Defined in: [emulator/session.ts:349](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L349)
 
 Loads a previously saved state into the emulator session.
 
@@ -114,7 +114,7 @@ Will throw an error if the emulator session is not running, has been destroyed, 
 
 > **pause**(): `void`
 
-Defined in: [emulator/session.ts:224](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L224)
+Defined in: [emulator/session.ts:248](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L248)
 
 Pauses the emulator session, suspending audio playback and releasing all input controls.
 
@@ -128,7 +128,7 @@ Pauses the emulator session, suspending audio playback and releasing all input c
 
 > **reset**(): `void`
 
-Defined in: [emulator/session.ts:255](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L255)
+Defined in: [emulator/session.ts:281](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L281)
 
 Resets the emulator session, clearing the current state and returning to the initial state of the loaded ROM.
 
@@ -142,7 +142,7 @@ Resets the emulator session, clearing the current state and returning to the ini
 
 > **resume**(): `void`
 
-Defined in: [emulator/session.ts:237](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L237)
+Defined in: [emulator/session.ts:263](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L263)
 
 Resumes the emulator session, resuming audio playback and allowing input controls to be processed again.
 
@@ -156,7 +156,7 @@ Resumes the emulator session, resuming audio playback and allowing input control
 
 > **saveState**(): `string`
 
-Defined in: [emulator/session.ts:309](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L309)
+Defined in: [emulator/session.ts:335](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L335)
 
 Saves the current state of the emulator session as a string.
 
@@ -176,7 +176,7 @@ Will throw an error if the emulator session is not running or has been destroyed
 
 > **setActionPressed**(`actionId`, `pressed`): `void`
 
-Defined in: [emulator/session.ts:294](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L294)
+Defined in: [emulator/session.ts:320](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L320)
 
 Sets the pressed state of a specific action in the emulator session.
 
@@ -204,7 +204,7 @@ True if the action is pressed, false if it is released.
 
 > **setMuted**(`muted`): `void`
 
-Defined in: [emulator/session.ts:276](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L276)
+Defined in: [emulator/session.ts:302](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L302)
 
 Sets whether the emulator session's audio is muted.
 
@@ -226,7 +226,7 @@ True to mute the audio, false to unmute.
 
 > **setVolume**(`volume`): `void`
 
-Defined in: [emulator/session.ts:267](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L267)
+Defined in: [emulator/session.ts:293](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L293)
 
 Sets the volume level for the emulator session.
 The volume level is clamped between 0 (muted) and 100 (maximum volume).
@@ -249,7 +249,7 @@ The desired volume level (0 to 100).
 
 > **start**(`rom`, `battery?`): `Promise`\<`void`\>
 
-Defined in: [emulator/session.ts:138](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L138)
+Defined in: [emulator/session.ts:162](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L162)
 
 Starts the emulator session by loading the specified ROM and initializing audio and video rendering.
 
@@ -287,7 +287,7 @@ Will throw an error if the ROM is invalid or not supported by the emulator.
 
 > **updateBindings**(`bindings`): `void`
 
-Defined in: [emulator/session.ts:285](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/emulator/session.ts#L285)
+Defined in: [emulator/session.ts:311](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/emulator/session.ts#L311)
 
 Updates the key bindings for the emulator session.
 

@@ -2,4 +2,4 @@
 
 > **ThemePreference** = `"system"` \| `"light"` \| `"dark"`
 
-Defined in: [theme/ThemeProvider.tsx:3](https://github.com/Vorpalin/emulators-collection/blob/ed4f310070be7d4e2c29bb84efd778e36f8fc9af/web/src/theme/ThemeProvider.tsx#L3)
+Defined in: [theme/ThemeProvider.tsx:3](https://github.com/Vorpalin/emulators-collection/blob/aaf7c16b68d7382542dd4d264db23d364d1517f1/web/src/theme/ThemeProvider.tsx#L3)
