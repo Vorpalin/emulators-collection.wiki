@@ -1,6 +1,6 @@
 # Interface: NewGame
 
-Defined in: [hooks/useGames.ts:10](https://github.com/Vorpalin/emulators-collection/blob/51c5b9dfac3aff23388ceb32a29a387668128b7b/web/src/hooks/useGames.ts#L10)
+Defined in: [hooks/useGames.ts:10](https://github.com/Vorpalin/emulators-collection/blob/b17cb3e19153f0a01ce8d6aec0d3da98ead164f4/web/src/hooks/useGames.ts#L10)
 
 Represents a new game to be added to the collection.
 
@@ -10,7 +10,7 @@ Represents a new game to be added to the collection.
 
 > **file**: `File`
 
-Defined in: [hooks/useGames.ts:13](https://github.com/Vorpalin/emulators-collection/blob/51c5b9dfac3aff23388ceb32a29a387668128b7b/web/src/hooks/useGames.ts#L13)
+Defined in: [hooks/useGames.ts:13](https://github.com/Vorpalin/emulators-collection/blob/b17cb3e19153f0a01ce8d6aec0d3da98ead164f4/web/src/hooks/useGames.ts#L13)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [hooks/useGames.ts:13](https://github.com/Vorpalin/emulators-collect
 
 > **system**: [`SystemId`](../../../emulator/systems/type-aliases/SystemId.md)
 
-Defined in: [hooks/useGames.ts:12](https://github.com/Vorpalin/emulators-collection/blob/51c5b9dfac3aff23388ceb32a29a387668128b7b/web/src/hooks/useGames.ts#L12)
+Defined in: [hooks/useGames.ts:12](https://github.com/Vorpalin/emulators-collection/blob/b17cb3e19153f0a01ce8d6aec0d3da98ead164f4/web/src/hooks/useGames.ts#L12)
 
 ***
 
@@ -26,4 +26,4 @@ Defined in: [hooks/useGames.ts:12](https://github.com/Vorpalin/emulators-collect
 
 > **title**: `string`
 
-Defined in: [hooks/useGames.ts:11](https://github.com/Vorpalin/emulators-collection/blob/51c5b9dfac3aff23388ceb32a29a387668128b7b/web/src/hooks/useGames.ts#L11)
+Defined in: [hooks/useGames.ts:11](https://github.com/Vorpalin/emulators-collection/blob/b17cb3e19153f0a01ce8d6aec0d3da98ead164f4/web/src/hooks/useGames.ts#L11)
