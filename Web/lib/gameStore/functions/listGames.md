@@ -2,7 +2,7 @@
 
 > **listGames**(): `Promise`\<[`Game`](../../../types/interfaces/Game.md)[]\>
 
-Defined in: [lib/gameStore.ts:27](https://github.com/Vorpalin/emulators-collection/blob/b17cb3e19153f0a01ce8d6aec0d3da98ead164f4/web/src/lib/gameStore.ts#L27)
+Defined in: [lib/gameStore.ts:27](https://github.com/Vorpalin/emulators-collection/blob/3fbf22b9da06d947051a296ca9d9469b5276ee3e/web/src/lib/gameStore.ts#L27)
 
 Lists game metadata saved in this browser.
 

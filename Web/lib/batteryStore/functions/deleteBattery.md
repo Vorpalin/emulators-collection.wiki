@@ -2,7 +2,7 @@
 
 > **deleteBattery**(`gameId`): `Promise`\<`void`\>
 
-Defined in: [lib/batteryStore.ts:72](https://github.com/Vorpalin/emulators-collection/blob/b17cb3e19153f0a01ce8d6aec0d3da98ead164f4/web/src/lib/batteryStore.ts#L72)
+Defined in: [lib/batteryStore.ts:72](https://github.com/Vorpalin/emulators-collection/blob/3fbf22b9da06d947051a296ca9d9469b5276ee3e/web/src/lib/batteryStore.ts#L72)
 
 Deletes the stored in-game save of a game.
 
