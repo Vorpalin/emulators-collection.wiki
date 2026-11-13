@@ -2,7 +2,7 @@
 
 > **useGames**(): `object`
 
-Defined in: [hooks/useGames.ts:29](https://github.com/Vorpalin/emulators-collection/blob/eaf0bff3e2f98d7af2fe2179ad923646c01bc14d/web/src/hooks/useGames.ts#L29)
+Defined in: [hooks/useGames.ts:29](https://github.com/Vorpalin/emulators-collection/blob/7737e5989aa3e97d09bf36321441e734568b040e/web/src/hooks/useGames.ts#L29)
 
 Manages the user's game metadata in Supabase and ROM binaries in local
 browser storage. ROM files never leave the browser.

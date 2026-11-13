@@ -1,0 +1,5 @@
+# Variable: BATTERY\_STORE
+
+> `const` **BATTERY\_STORE**: `"battery"` = `'battery'`
+
+Defined in: [lib/emulatorDatabase.ts:11](https://github.com/Vorpalin/emulators-collection/blob/7737e5989aa3e97d09bf36321441e734568b040e/web/src/lib/emulatorDatabase.ts#L11)
