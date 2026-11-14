@@ -2,7 +2,7 @@
 
 > **localizeBinding**(`code`, `layout`): `string`
 
-Defined in: [emulator/keyboardLayout.ts:113](https://github.com/Vorpalin/emulators-collection/blob/3fbf22b9da06d947051a296ca9d9469b5276ee3e/web/src/emulator/keyboardLayout.ts#L113)
+Defined in: [emulator/keyboardLayout.ts:113](https://github.com/Vorpalin/emulators-collection/blob/13665c192509a0ec695b2b638e1a014350a48a96/web/src/emulator/keyboardLayout.ts#L113)
 
 Localizes a keyboard binding code based on the provided layout map.
 
