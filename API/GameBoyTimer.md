@@ -142,17 +142,23 @@ The current Game Boy Timer state.
 
 **Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
 
-### `timerThreshold() const`
+### `timerInput() const`
 
-**Return type:** `uint32_t`
+**Return type:** `uint8_t`
 
-Calculate the timer threshold based on the current timer control.
+Read the timer input selected by TAC and the divider.
 
-The timer threshold.
+The selected timer input signal.
 
 #### Returns
 
-The timer threshold.
+The selected timer input signal.
+
+**Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
+
+### `incrementTIMA()`
+
+**Return type:** `void`
 
 **Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
 
@@ -180,7 +186,11 @@ Internal counter for timer ticks.
 
 ### `uint32_t dividerCounter`
 
-Internal counter for divider ticks.
+Legacy state field; unused.
+
+### `uint8_t reloadDelay`
+
+Pending TIMA reload delay (0 = inactive).
 
 ### `GameBoyInterruptController * interrupts`
 

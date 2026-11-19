@@ -51,7 +51,7 @@ PPU registers
 
 
 0xFF4C-0xFF7F   
-Unused    
+Unused / CGB registers (see below)    
 
 
 0xFF80-0xFFFE   
@@ -59,7 +59,11 @@ High RAM
 
 
 0xFFFF   
-Interrupt Enable register
+Interrupt Enable register   
+
+
+
+Game Boy Color (enabled automatically when the cartridge header says so): KEY1 (0xFF4D) speed switch, VBK (0xFF4F) VRAM bank, HDMA1-5 (0xFF51-0xFF55), BCPS/BCPD/OCPS/OCPD/OPRI (0xFF68-0xFF6C, in the PPU) and SVBK (0xFF70) which banks 0xD000-0xDFFF over 7 WRAM banks.
 
 ## Inheritance
 
@@ -211,11 +215,45 @@ Typically called once per elapsed machine cycle by the CPU.
 
 Executes one CPU instruction and advances PPU, timer and APU.
 
-Number of T-cycles (4.194304 MHz clock) the instruction took.
+Elapsed time in T-cycles of the fixed 4.194304 MHz clock. In CGB double-speed mode the CPU runs twice as fast, so an instruction counts for half as much real time: this keeps the video/audio pacing of the caller independent of the CPU speed.
 
 #### Returns
 
-Number of T-cycles (4.194304 MHz clock) the instruction took.
+Elapsed time in T-cycles of the fixed 4.194304 MHz clock. In CGB double-speed mode the CPU runs twice as fast, so an instruction counts for half as much real time: this keeps the video/audio pacing of the caller independent of the CPU speed.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `onStop()`
+
+**Return type:** `void`
+
+Switches CPU speed when a STOP is about to execute.
+
+Called by step(). On a Game Boy Color with KEY1 bit 0 armed, this toggles between normal and double speed.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `cgbMode() const`
+
+**Return type:** `bool`
+
+True when running in Game Boy Color mode.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `doubleSpeed() const`
+
+**Return type:** `bool`
+
+True when the CGB CPU is in double-speed mode.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `getColorFramebuffer() const`
+
+**Return type:** `const std::array< uint16_t, 160 *144 > &`
+
+CGB RGB555 framebuffer (valid when cgbMode() is true).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -347,6 +385,52 @@ High byte of the source address; 160 bytes are copied from sourceHigh << 8 into 
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
+### `tickOamDma(uint32_t dots)`
+
+**Return type:** `void`
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `configureHardware()`
+
+**Return type:** `void`
+
+Picks DMG or CGB mode from the cartridge header and applies the matching power-on state (CPU registers, banks, DMA, speed).
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `wramAt(uint16_t offset)`
+
+**Return type:** `uint8_t &`
+
+WRAM byte for an offset in 0x0000-0x1FFF (SVBK-banked on CGB).
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `hdmaCopyBlock()`
+
+**Return type:** `void`
+
+Copies one 16-byte HDMA block into VRAM and stalls the CPU.
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `writeHdma5(uint8_t value)`
+
+**Return type:** `void`
+
+Handles a write to HDMA5 (0xFF55).
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
+### `readHdma5() const`
+
+**Return type:** `uint8_t`
+
+Value read from HDMA5 (0xFF55).
+
+**Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
+
 ## Variables
 
 ### `GameBoyInterruptController interrupts`
@@ -397,9 +481,57 @@ Serial transfer control (SC, 0xFF02).
 
 Serial bytes sent so far (diagnostics only).
 
+### `bool cgbMode_`
+
+Running a CGB-aware cartridge.
+
+### `bool doubleSpeed_`
+
+KEY1 bit 7.
+
+### `bool speedSwitchArmed_`
+
+KEY1 bit 0.
+
+### `uint8_t svbk_`
+
+Selected WRAM bank (0xD000-0xDFFF).
+
+### `std::array< uint8_t, 0x6000 > wramExt`
+
+WRAM banks 2-7 (bank 1 is wram).
+
+### `uint16_t hdmaSource_`
+
+### `uint16_t hdmaDest_`
+
+Offset in VRAM (0-0x1FF0).
+
+### `uint8_t hdmaRemaining_`
+
+16-byte blocks left.
+
+### `bool hdmaActive_`
+
+HBlank DMA pending.
+
+### `uint32_t stallCycles_`
+
+M-cycles the CPU is stalled by DMA.
+
 ### `bool dmaActive`
 
 True while an OAM DMA transfer is running.
+
+### `uint16_t dmaSource_`
+
+### `uint16_t dmaIndex_`
+
+### `uint8_t dmaDotCounter_`
+
+### `bool dmaJustStarted_`
+
+### `bool dmaReadInProgress_`
 
 ### `bool frameReady`
 

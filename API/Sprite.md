@@ -6,6 +6,22 @@ One 4-byte OAM entry.
 
 ## Functions
 
+### `cgbPalette() const`
+
+**Return type:** `int`
+
+Bits 0-2.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `cgbVramBank() const`
+
+**Return type:** `int`
+
+Bit 3.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
 ### `priorityBehindBG() const`
 
 **Return type:** `bool`

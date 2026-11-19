@@ -2,9 +2,9 @@
 
 **Type:** class
 
-Scanline-based PPU: VRAM, OAM, LCD registers and rendering.
+Scanline-rendered PPU: VRAM, OAM, LCD registers and rendering.
 
-Each scanline lasts 456 dots and goes through OAM scan, drawing and HBlank; lines 144-153 are VBlank. The PPU renders each scanline (background, window, sprites) into a 160x144 framebuffer, and notifies the rest of the system through callbacks (frame ready, VBlank and STAT interrupts).
+Each scanline lasts 456 dots and goes through OAM scan, drawing and HBlank; lines 144-153 are VBlank. CPU access restrictions are enforced for VRAM, OAM and CGB palette RAM. The PPU renders each scanline (background, window, sprites) into a 160x144 framebuffer, and notifies the rest of the system through callbacks (frame ready, VBlank and STAT interrupts).
 
 ## Functions
 
@@ -21,6 +21,38 @@ Registers the callback raised for the VBlank interrupt.
 **Return type:** `void`
 
 Registers the callback raised for the STAT interrupt.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `renderBgWindowLineCgb(int line)`
+
+**Return type:** `void`
+
+Renders BG + window for one line with attributes (CGB).
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `renderSpritesLineCgb(int line)`
+
+**Return type:** `void`
+
+Renders sprites for one line with CGB attributes/priorities.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `vramAt(int bank, uint16_t offset) const`
+
+**Return type:** `uint8_t`
+
+Reads one VRAM byte from an explicit bank (offset 0-0x1FFF).
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `paletteColor(const std::array< uint8_t, 64 > &ram, int palette, int colorIndex)`
+
+**Return type:** `uint16_t`
+
+Reads a colour (RGB555) from a palette RAM.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -206,6 +238,22 @@ Byte to write.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
+### `writeVRAMDMA(uint16_t addr, uint8_t value)`
+
+**Return type:** `void`
+
+Writes VRAM as a DMA master, bypassing CPU/PPU access locks.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `writeOAMDMA(uint16_t addr, uint8_t value)`
+
+**Return type:** `void`
+
+Writes OAM as a DMA master, bypassing CPU/PPU access locks.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
 ### `readRegister(uint16_t addr) const`
 
 **Return type:** `uint8_t`
@@ -286,11 +334,47 @@ Function to call at the start of VBlank.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
+### `onHBlank(std::function< void()> cb)`
+
+**Return type:** `void`
+
+Registers the callback raised at the start of every HBlank (lines 0-143). Used by the CGB HBlank DMA.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
 ### `registers() const`
 
 **Return type:** `const PPURegisters &`
 
 Read-only access to the PPU registers.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `setCgbMode(bool enabled)`
+
+**Return type:** `void`
+
+Enables or disables Game Boy Color rendering.
+
+In CGB mode the PPU exposes VRAM bank 1, the colour palette RAM (BCPS/BCPD/OCPS/OCPD), OPRI, and renders into colorFramebuffer(). When disabled the PPU behaves exactly like a DMG.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `cgbMode() const`
+
+**Return type:** `bool`
+
+True when rendering in Game Boy Color mode.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `colorFramebuffer() const`
+
+**Return type:** `const std::array< uint16_t, SCREEN_WIDTH *SCREEN_HEIGHT > &`
+
+CGB output: one RGB555 value (0bBBBBBGGGGGRRRRR) per pixel.
+
+Only meaningful when cgbMode() is true.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -324,6 +408,30 @@ The current PPU state.
 #### Returns
 
 The current PPU state.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `vramAccessible() const`
+
+**Return type:** `bool`
+
+Whether CPU accesses to VRAM are currently permitted.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `oamAccessible() const`
+
+**Return type:** `bool`
+
+Whether CPU accesses to OAM are currently permitted.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
+### `paletteRamAccessible() const`
+
+**Return type:** `bool`
+
+Whether CPU accesses to CGB palette RAM are currently permitted.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -408,6 +516,14 @@ Compares LY with LYC, updates the coincidence flag and STAT interrupt.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
+### `updateStatInterruptLine()`
+
+**Return type:** `void`
+
+Updates the combined STAT interrupt signal and requests only its rising edge.
+
+**Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
+
 ### `getColorFromPalette(uint8_t paletteReg, uint8_t colorIndex) const`
 
 **Return type:** `uint8_t`
@@ -444,7 +560,7 @@ Resulting shade (0-3).
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
-### `readTilePixel(uint16_t tileDataAddr, int tileX, int tileY) const`
+### `readTilePixel(uint16_t tileDataAddr, int tileX, int tileY, int bank=0) const`
 
 **Return type:** `uint8_t`
 
@@ -511,6 +627,56 @@ Output pixels.
 
 Dot counter within the current line (0-455).
 
+### `int windowLineCounter_`
+
+Internal window line counter: advances only on lines where the window is really drawn, and restarts every frame. It is NOT simply LY - WY: a game that parks the window off-screen (WX >= 167) or toggles it mid-frame resumes from where the window left off.
+
+### `bool cgbMode_`
+
+CGB rendering enabled.
+
+### `std::array< uint8_t, 0x2000 > vram1_`
+
+VRAM bank 1.
+
+### `uint8_t vramBank_`
+
+Selected VRAM bank (VBK bit 0).
+
+### `uint8_t bcps_`
+
+BG palette index/auto-increment.
+
+### `uint8_t ocps_`
+
+OBJ palette index/auto-increment.
+
+### `uint8_t opri_`
+
+OBJ priority mode (bit 0).
+
+### `std::array< uint8_t, 64 > bgPalRam_`
+
+8 palettes x 4 colours x 2 bytes.
+
+### `std::array< uint8_t, 64 > objPalRam_`
+
+8 palettes x 4 colours x 2 bytes.
+
+### `std::array< uint16_t, SCREEN_WIDTH *SCREEN_HEIGHT > colorFb_`
+
+RGB555.
+
+### `std::array< uint8_t, SCREEN_WIDTH > lineBgIndex_`
+
+Per-line BG info used for sprite priority (CGB path only).
+
+### `std::array< bool, SCREEN_WIDTH > lineBgPriority_`
+
+### `std::function< void()> hblankCallback_`
+
+Called when HBlank starts.
+
 ### `std::function< void()> frameReadyCallback_`
 
 Called when a frame is complete.
@@ -522,6 +688,10 @@ Called to request a VBlank interrupt.
 ### `std::function< void()> statInterrupt_`
 
 Called to request a STAT interrupt.
+
+### `bool statSignal_`
+
+Previous level of the combined STAT IRQ line.
 
 ---
 

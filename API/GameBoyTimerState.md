@@ -20,6 +20,8 @@ This structure holds the state of the Game Boy Timer for the purpose of saving a
 
 ### `uint32_t dividerCounter`
 
+### `uint8_t reloadDelay`
+
 ---
 
 *Automatically generated from Doxygen XML.*

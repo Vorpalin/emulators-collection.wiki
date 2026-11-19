@@ -34,6 +34,8 @@ This structure holds the state of the CPU for the purpose of saving and loading 
 
 ### `bool halted`
 
+### `bool haltBug`
+
 ---
 
 *Automatically generated from Doxygen XML.*
