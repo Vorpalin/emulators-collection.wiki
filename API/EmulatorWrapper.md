@@ -20,6 +20,8 @@ Supported emulator types are:
 "atari2600": Atari 2600.
 "gameboy": Game Boy.
 "nes": Nintendo Entertainment System.
+"mastersystem": Sega Master System.
+"gamegear": Sega Game Gear.
 
 
 The pointers returned by framebufferPtr() and audioPtr() are addresses in the WebAssembly linear memory. They must be interpreted by the JavaScript side using the appropriate typed array.
@@ -261,7 +263,7 @@ WebAssembly memory address of the audio buffer, or 0 if no emulator is loaded.
 
 Tells whether the loaded cartridge has battery-backed RAM.
 
-Only such cartridges (Game Boy, NES) keep an "in-game save".
+Only such cartridges (Game Boy, NES, Master System, Game Gear) keep an "in-game save".
 
 **Source:** `src/wasm/bindings.cc`
 
