@@ -2,7 +2,7 @@
 
 > **appUrl**(`path?`): `string`
 
-Defined in: [lib/redirect.ts:8](https://github.com/Vorpalin/emulators-collection/blob/e37b38840b0ef3a26d62b77658c13b7e2e7b3e04/web/src/lib/redirect.ts#L8)
+Defined in: [lib/redirect.ts:8](https://github.com/Vorpalin/emulators-collection/blob/32fc6036ff115bd1c1da7c58f83b29905d9e610e/web/src/lib/redirect.ts#L8)
 
 Get the full URL for a given path, taking into account the environment (native or web).
 

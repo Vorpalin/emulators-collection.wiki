@@ -2,7 +2,7 @@
 
 > **validateRomFile**(`file`): `string` \| `null`
 
-Defined in: [hooks/useGames.ts:22](https://github.com/Vorpalin/emulators-collection/blob/e37b38840b0ef3a26d62b77658c13b7e2e7b3e04/web/src/hooks/useGames.ts#L22)
+Defined in: [hooks/useGames.ts:22](https://github.com/Vorpalin/emulators-collection/blob/32fc6036ff115bd1c1da7c58f83b29905d9e610e/web/src/hooks/useGames.ts#L22)
 
 Validates that an imported ROM contains data. Its maximum size is determined
 by the browser's available IndexedDB quota rather than a fixed app limit.
