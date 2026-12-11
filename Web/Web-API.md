@@ -23,6 +23,7 @@
 - [hooks/useWakeLock](hooks/useWakeLock/Web-API.md)
 - [i18n/I18nProvider](i18n/I18nProvider/Web-API.md)
 - [lib/batteryStore](lib/batteryStore/Web-API.md)
+- [lib/config](lib/config/Web-API.md)
 - [lib/emulatorDatabase](lib/emulatorDatabase/Web-API.md)
 - [lib/errors](lib/errors/Web-API.md)
 - [lib/gameStore](lib/gameStore/Web-API.md)

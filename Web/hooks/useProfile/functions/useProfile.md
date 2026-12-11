@@ -2,11 +2,12 @@
 
 > **useProfile**(): `object`
 
-Defined in: [hooks/useProfile.ts:11](https://github.com/Vorpalin/emulators-collection/blob/653bafe058cd14836cdc88b2576c32b819179b38/web/src/hooks/useProfile.ts#L11)
+Defined in: [hooks/useProfile.ts:13](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/hooks/useProfile.ts#L13)
 
 A custom React hook for managing the user's profile information.
 It fetches the username of the currently authenticated user from the Supabase database.
-The hook updates the username state whenever the user changes.
+The hook updates the username state whenever the user changes. In guest mode there is no
+profile, so no request is made.
 
 ## Returns
 
