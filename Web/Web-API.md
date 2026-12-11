@@ -20,6 +20,7 @@
 - [hooks/useGames](hooks/useGames/Web-API.md)
 - [hooks/useProfile](hooks/useProfile/Web-API.md)
 - [hooks/useSettings](hooks/useSettings/Web-API.md)
+- [hooks/useWakeLock](hooks/useWakeLock/Web-API.md)
 - [i18n/I18nProvider](i18n/I18nProvider/Web-API.md)
 - [lib/batteryStore](lib/batteryStore/Web-API.md)
 - [lib/emulatorDatabase](lib/emulatorDatabase/Web-API.md)
