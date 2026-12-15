@@ -6,6 +6,7 @@
 - [auth/AuthProvider](auth/AuthProvider/Web-API.md)
 - [auth/ProtectedRoute](auth/ProtectedRoute/Web-API.md)
 - [components/AddGameForm](components/AddGameForm/Web-API.md)
+- [components/ControllerLayout](components/ControllerLayout/Web-API.md)
 - [components/GameCard](components/GameCard/Web-API.md)
 - [components/LanguageSwitcher](components/LanguageSwitcher/Web-API.md)
 - [components/Layout](components/Layout/Web-API.md)

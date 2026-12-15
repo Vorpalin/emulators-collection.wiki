@@ -2,7 +2,7 @@
 
 > **useSettings**(): `object`
 
-Defined in: [hooks/useSettings.ts:29](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/hooks/useSettings.ts#L29)
+Defined in: [hooks/useSettings.ts:29](https://github.com/Vorpalin/emulators-collection/blob/61b7f1aff7cc0b903e9d587693d8b5692bfe52ab/web/src/hooks/useSettings.ts#L29)
 
 A custom React hook for managing the user's settings.
 Settings are stored in Supabase, or in localStorage when the site runs in guest mode.
@@ -15,7 +15,7 @@ An object containing the user's settings, a loading state, an update function, a
 
 ### bindingsFor
 
-> **bindingsFor**: (`system`) => `Record`\<`string`, `string`\>
+> **bindingsFor**: (`system`) => `Record`\<`string`, `string`[]\>
 
 #### Parameters
 
@@ -25,11 +25,11 @@ An object containing the user's settings, a loading state, an update function, a
 
 #### Returns
 
-`Record`\<`string`, `string`\>
+`Record`\<`string`, `string`[]\>
 
 ### defaultsFor
 
-> **defaultsFor**: (`system`) => `Record`\<`string`, `string`\>
+> **defaultsFor**: (`system`) => `Record`\<`string`, `string`[]\>
 
 #### Parameters
 
@@ -39,7 +39,7 @@ An object containing the user's settings, a loading state, an update function, a
 
 #### Returns
 
-`Record`\<`string`, `string`\>
+`Record`\<`string`, `string`[]\>
 
 ### loading
 

@@ -1,8 +1,8 @@
 # Function: localizeBindings()
 
-> **localizeBindings**(`bindings`, `layout`): `Record`\<`string`, `string`\>
+> **localizeBindings**(`bindings`, `layout`): `Record`\<`string`, `string`[]\>
 
-Defined in: [emulator/keyboardLayout.ts:128](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/keyboardLayout.ts#L128)
+Defined in: [emulator/keyboardLayout.ts:128](https://github.com/Vorpalin/emulators-collection/blob/61b7f1aff7cc0b903e9d587693d8b5692bfe52ab/web/src/emulator/keyboardLayout.ts#L128)
 
 Localizes a set of keyboard bindings based on the provided layout map.
 
@@ -10,7 +10,7 @@ Localizes a set of keyboard bindings based on the provided layout map.
 
 ### bindings
 
-`Record`\<`string`, `string`\>
+`Record`\<`string`, `string` \| `string`[]\>
 
 A record of keyboard binding codes to localize.
 
@@ -22,6 +22,6 @@ The layout map to use for localization, or null if not available.
 
 ## Returns
 
-`Record`\<`string`, `string`\>
+`Record`\<`string`, `string`[]\>
 
 A record of the localized keyboard binding codes.
