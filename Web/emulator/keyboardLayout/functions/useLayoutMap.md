@@ -2,7 +2,7 @@
 
 > **useLayoutMap**(): [`LayoutMap`](../type-aliases/LayoutMap.md) \| `null`
 
-Defined in: [emulator/keyboardLayout.ts:48](https://github.com/Vorpalin/emulators-collection/blob/69826cd5b3751461cc73bd44e61173a1604166b7/web/src/emulator/keyboardLayout.ts#L48)
+Defined in: [emulator/keyboardLayout.ts:48](https://github.com/Vorpalin/emulators-collection/blob/28c483811cce7e20c9942ee65383d9105e678df5/web/src/emulator/keyboardLayout.ts#L48)
 
 A custom React hook that returns the current keyboard layout map, or null if not available.
 
