@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [pages/ResetPasswordPage.tsx:13](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/pages/ResetPasswordPage.tsx#L13)
+Defined in: [pages/ResetPasswordPage.tsx:13](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/pages/ResetPasswordPage.tsx#L13)
 
 ResetPasswordPage component provides a user interface for users to reset their password. It verifies the validity of the reset link, allows users to enter a new password, and handles the submission of the new password to update the user's account.
 It also manages the state of the form inputs, displays appropriate messages based on the link validity and submission status, and redirects users upon successful password update.

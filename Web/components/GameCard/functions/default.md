@@ -2,7 +2,7 @@
 
 > **default**(`__namedParameters`): `Element`
 
-Defined in: [components/GameCard.tsx:49](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/components/GameCard.tsx#L49)
+Defined in: [components/GameCard.tsx:54](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/components/GameCard.tsx#L54)
 
 ## Parameters
 

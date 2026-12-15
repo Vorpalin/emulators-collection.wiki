@@ -1,6 +1,6 @@
 # Interface: SystemDef
 
-Defined in: [emulator/systems.ts:35](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/emulator/systems.ts#L35)
+Defined in: [emulator/systems.ts:36](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/systems.ts#L36)
 
 Defines the structure of a system within the emulator, including its unique identifier, display label, supported file extensions, display aspect ratio, available actions, and default input bindings.
 Each system represents a specific platform or console that can be emulated, with its own set of actions and input configurations.
@@ -11,7 +11,7 @@ Each system represents a specific platform or console that can be emulated, with
 
 > **actions**: [`ActionDef`](ActionDef.md)[]
 
-Defined in: [emulator/systems.ts:55](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/emulator/systems.ts#L55)
+Defined in: [emulator/systems.ts:56](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/systems.ts#L56)
 
 The list of available actions for the system, defining the inputs that can be triggered.
 
@@ -21,7 +21,7 @@ The list of available actions for the system, defining the inputs that can be tr
 
 > **defaultBindings**: `Record`\<`string`, `string`\>
 
-Defined in: [emulator/systems.ts:59](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/emulator/systems.ts#L59)
+Defined in: [emulator/systems.ts:60](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/systems.ts#L60)
 
 The default input bindings for the system, mapping action identifiers to key codes or input sources.
 
@@ -31,7 +31,7 @@ The default input bindings for the system, mapping action identifiers to key cod
 
 > **displayAspect**: `number`
 
-Defined in: [emulator/systems.ts:51](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/emulator/systems.ts#L51)
+Defined in: [emulator/systems.ts:52](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/systems.ts#L52)
 
 The aspect ratio of the display for the system, used to correctly render the output.
 
@@ -41,7 +41,7 @@ The aspect ratio of the display for the system, used to correctly render the out
 
 > **extensions**: `string`[]
 
-Defined in: [emulator/systems.ts:47](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/emulator/systems.ts#L47)
+Defined in: [emulator/systems.ts:48](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/systems.ts#L48)
 
 The list of supported file extensions for ROMs associated with the system.
 
@@ -51,7 +51,7 @@ The list of supported file extensions for ROMs associated with the system.
 
 > **id**: [`SystemId`](../type-aliases/SystemId.md)
 
-Defined in: [emulator/systems.ts:39](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/emulator/systems.ts#L39)
+Defined in: [emulator/systems.ts:40](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/systems.ts#L40)
 
 The unique identifier for the system, used to reference it in the emulator session.
 
@@ -61,6 +61,6 @@ The unique identifier for the system, used to reference it in the emulator sessi
 
 > **label**: `string`
 
-Defined in: [emulator/systems.ts:43](https://github.com/Vorpalin/emulators-collection/blob/b6e538ed2716c306fac002f8088d2aa71471360f/web/src/emulator/systems.ts#L43)
+Defined in: [emulator/systems.ts:44](https://github.com/Vorpalin/emulators-collection/blob/a2f425d87277f2b1cdd44fd68d67789ac08dd899/web/src/emulator/systems.ts#L44)
 
 The display label for the system, used in user interfaces to describe the system.

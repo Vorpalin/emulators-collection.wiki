@@ -22,6 +22,7 @@ Supported emulator types are:
 "nes": Nintendo Entertainment System.
 "mastersystem": Sega Master System.
 "gamegear": Sega Game Gear.
+"megadrive": Sega Mega Drive / Genesis.
 
 
 The pointers returned by framebufferPtr() and audioPtr() are addresses in the WebAssembly linear memory. They must be interpreted by the JavaScript side using the appropriate typed array.
