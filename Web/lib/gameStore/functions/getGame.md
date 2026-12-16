@@ -2,7 +2,7 @@
 
 > **getGame**(`gameId`): `Promise`\<[`Game`](../../../types/interfaces/Game.md) \| `undefined`\>
 
-Defined in: [lib/gameStore.ts:32](https://github.com/Vorpalin/emulators-collection/blob/081a4df9d0be6dcc0a8d6532416a53b088be2b30/web/src/lib/gameStore.ts#L32)
+Defined in: [lib/gameStore.ts:32](https://github.com/Vorpalin/emulators-collection/blob/ee354179e1eb161c138bbfa5ad23e0980fe7a1c8/web/src/lib/gameStore.ts#L32)
 
 Gets one game's metadata from this browser.
 
