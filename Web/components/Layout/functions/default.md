@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [components/Layout.tsx:16](https://github.com/Vorpalin/emulators-collection/blob/03706a1327bb38c94526006e436203f7d58b8589/web/src/components/Layout.tsx#L16)
+Defined in: [components/Layout.tsx:22](https://github.com/Vorpalin/emulators-collection/blob/b868898b9e9dc045d1fb925702c17b7b25da42d4/web/src/components/Layout.tsx#L22)
 
 ## Returns
 
