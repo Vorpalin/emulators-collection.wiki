@@ -2,4 +2,4 @@
 
 > `const` **supabase**: `SupabaseClient`\<`any`, `"public"`, `"public"`, `any`, `any`\>
 
-Defined in: [lib/supabase.ts:19](https://github.com/Vorpalin/emulators-collection/blob/28c483811cce7e20c9942ee65383d9105e678df5/web/src/lib/supabase.ts#L19)
+Defined in: [lib/supabase.ts:19](https://github.com/Vorpalin/emulators-collection/blob/99e3bfe670e1627f74de8026ac589005964a45cd/web/src/lib/supabase.ts#L19)
