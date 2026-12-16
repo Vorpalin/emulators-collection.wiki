@@ -2,7 +2,7 @@
 
 > **useTheme**(): `ThemeContextValue`
 
-Defined in: [theme/ThemeProvider.tsx:64](https://github.com/Vorpalin/emulators-collection/blob/42b07f351c30cbbb3b51344cbd532ad0212c31ab/web/src/theme/ThemeProvider.tsx#L64)
+Defined in: [theme/ThemeProvider.tsx:64](https://github.com/Vorpalin/emulators-collection/blob/2b2c1bc7880ffe215a4d0c3f848e4b414d0581e4/web/src/theme/ThemeProvider.tsx#L64)
 
 ## Returns
 

@@ -2,7 +2,7 @@
 
 > `const` **default**: () => `Promise`\<`unknown`\>
 
-Defined in: [emulator/emulators-wasm.d.ts:2](https://github.com/Vorpalin/emulators-collection/blob/42b07f351c30cbbb3b51344cbd532ad0212c31ab/web/src/emulator/emulators-wasm.d.ts#L2)
+Defined in: [emulator/emulators-wasm.d.ts:2](https://github.com/Vorpalin/emulators-collection/blob/2b2c1bc7880ffe215a4d0c3f848e4b414d0581e4/web/src/emulator/emulators-wasm.d.ts#L2)
 
 ## Returns
 
