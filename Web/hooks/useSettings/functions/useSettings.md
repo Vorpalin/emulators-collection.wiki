@@ -2,7 +2,7 @@
 
 > **useSettings**(): `object`
 
-Defined in: [hooks/useSettings.ts:28](https://github.com/Vorpalin/emulators-collection/blob/c4375c081a60b748ff46dfec78f8586d693094b0/web/src/hooks/useSettings.ts#L28)
+Defined in: [hooks/useSettings.ts:28](https://github.com/Vorpalin/emulators-collection/blob/03706a1327bb38c94526006e436203f7d58b8589/web/src/hooks/useSettings.ts#L28)
 
 A custom React hook for managing the user's settings.
 Settings are stored in Supabase, or in localStorage when the site runs in guest mode.

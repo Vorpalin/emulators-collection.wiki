@@ -2,7 +2,7 @@
 
 > **default**(): `Element` \| `null`
 
-Defined in: [components/UpdatePrompt.tsx:22](https://github.com/Vorpalin/emulators-collection/blob/c4375c081a60b748ff46dfec78f8586d693094b0/web/src/components/UpdatePrompt.tsx#L22)
+Defined in: [components/UpdatePrompt.tsx:22](https://github.com/Vorpalin/emulators-collection/blob/03706a1327bb38c94526006e436203f7d58b8589/web/src/components/UpdatePrompt.tsx#L22)
 
 UpdatePrompt component displays a prompt to the user when a new version of the app is available or when the app is ready to work offline.
 
