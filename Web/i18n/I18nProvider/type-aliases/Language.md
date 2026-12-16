@@ -2,4 +2,4 @@
 
 > **Language** = `"en"` \| `"fr"`
 
-Defined in: [i18n/I18nProvider.tsx:4](https://github.com/Vorpalin/emulators-collection/blob/ee354179e1eb161c138bbfa5ad23e0980fe7a1c8/web/src/i18n/I18nProvider.tsx#L4)
+Defined in: [i18n/I18nProvider.tsx:4](https://github.com/Vorpalin/emulators-collection/blob/c4375c081a60b748ff46dfec78f8586d693094b0/web/src/i18n/I18nProvider.tsx#L4)
