@@ -1,6 +1,6 @@
 # Class: LocalizedError
 
-Defined in: [lib/errors.ts:45](https://github.com/Vorpalin/emulators-collection/blob/99e3bfe670e1627f74de8026ac589005964a45cd/web/src/lib/errors.ts#L45)
+Defined in: [lib/errors.ts:45](https://github.com/Vorpalin/emulators-collection/blob/42b07f351c30cbbb3b51344cbd532ad0212c31ab/web/src/lib/errors.ts#L45)
 
 An error whose message is translated into the current interface language when it is created.
 
@@ -14,7 +14,7 @@ An error whose message is translated into the current interface language when it
 
 > **new LocalizedError**(`key`, `fallback`, `options?`): `LocalizedError`
 
-Defined in: [lib/errors.ts:55](https://github.com/Vorpalin/emulators-collection/blob/99e3bfe670e1627f74de8026ac589005964a45cd/web/src/lib/errors.ts#L55)
+Defined in: [lib/errors.ts:55](https://github.com/Vorpalin/emulators-collection/blob/42b07f351c30cbbb3b51344cbd532ad0212c31ab/web/src/lib/errors.ts#L55)
 
 Creates the error.
 
@@ -58,6 +58,6 @@ The values of the message placeholders, and the error that caused this one.
 
 > `readonly` **key**: `string`
 
-Defined in: [lib/errors.ts:47](https://github.com/Vorpalin/emulators-collection/blob/99e3bfe670e1627f74de8026ac589005964a45cd/web/src/lib/errors.ts#L47)
+Defined in: [lib/errors.ts:47](https://github.com/Vorpalin/emulators-collection/blob/42b07f351c30cbbb3b51344cbd532ad0212c31ab/web/src/lib/errors.ts#L47)
 
 The translation key of the message.

@@ -2,7 +2,7 @@
 
 > **loadRom**(`game`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [hooks/useGames.ts:145](https://github.com/Vorpalin/emulators-collection/blob/99e3bfe670e1627f74de8026ac589005964a45cd/web/src/hooks/useGames.ts#L145)
+Defined in: [hooks/useGames.ts:145](https://github.com/Vorpalin/emulators-collection/blob/42b07f351c30cbbb3b51344cbd532ad0212c31ab/web/src/hooks/useGames.ts#L145)
 
 Loads a ROM from this browser's IndexedDB store.
 

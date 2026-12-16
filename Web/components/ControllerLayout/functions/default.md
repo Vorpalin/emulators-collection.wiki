@@ -2,7 +2,7 @@
 
 > **default**(`__namedParameters`): `Element`
 
-Defined in: [components/ControllerLayout.tsx:89](https://github.com/Vorpalin/emulators-collection/blob/99e3bfe670e1627f74de8026ac589005964a45cd/web/src/components/ControllerLayout.tsx#L89)
+Defined in: [components/ControllerLayout.tsx:89](https://github.com/Vorpalin/emulators-collection/blob/42b07f351c30cbbb3b51344cbd532ad0212c31ab/web/src/components/ControllerLayout.tsx#L89)
 
 ## Parameters
 
