@@ -2,7 +2,7 @@
 
 > **detectSystem**(`filename`): [`SystemId`](../type-aliases/SystemId.md) \| `null`
 
-Defined in: [emulator/systems.ts:259](https://github.com/Vorpalin/emulators-collection/blob/1a01df7502581d68d201063b0e28f21e034d7986/web/src/emulator/systems.ts#L259)
+Defined in: [emulator/systems.ts:259](https://github.com/Vorpalin/emulators-collection/blob/e2256c113d9b896a68e9b72164f692076c0937b3/web/src/emulator/systems.ts#L259)
 
 Detects the system type based on the provided filename by checking its extension against the known extensions for each system.
 If a matching system is found, its SystemId is returned; otherwise, null is returned.

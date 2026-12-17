@@ -2,7 +2,7 @@
 
 > **getRom**(`gameId`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [lib/romStore.ts:51](https://github.com/Vorpalin/emulators-collection/blob/1a01df7502581d68d201063b0e28f21e034d7986/web/src/lib/romStore.ts#L51)
+Defined in: [lib/romStore.ts:51](https://github.com/Vorpalin/emulators-collection/blob/e2256c113d9b896a68e9b72164f692076c0937b3/web/src/lib/romStore.ts#L51)
 
 Loads a ROM saved in this browser.
 
