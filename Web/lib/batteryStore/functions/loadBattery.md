@@ -2,7 +2,7 @@
 
 > **loadBattery**(`gameId`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\> \| `null`\>
 
-Defined in: [lib/batteryStore.ts:49](https://github.com/Vorpalin/emulators-collection/blob/e2256c113d9b896a68e9b72164f692076c0937b3/web/src/lib/batteryStore.ts#L49)
+Defined in: [lib/batteryStore.ts:49](https://github.com/Vorpalin/emulators-collection/blob/a3ca117a0bb44d44de006b10d222721cce208fb7/web/src/lib/batteryStore.ts#L49)
 
 Reads the stored in-game save of a game.
 
