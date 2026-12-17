@@ -1,14 +1,23 @@
 # emulator/gamepad
 
-## Interfaces
-
-- [PadMapping](interfaces/PadMapping.md)
-
-## Variables
-
-- [GAMEPAD\_MAPPINGS](variables/GAMEPAD_MAPPINGS.md)
-
 ## Functions
 
-- [readGamepadActions](functions/readGamepadActions.md)
 - [useGamepadName](functions/useGamepadName.md)
+
+## References
+
+### GAMEPAD\_MAPPINGS
+
+Re-exports [GAMEPAD_MAPPINGS](../gamepadMapping/variables/GAMEPAD_MAPPINGS.md)
+
+***
+
+### PadMapping
+
+Re-exports [PadMapping](../gamepadMapping/interfaces/PadMapping.md)
+
+***
+
+### readGamepadActions
+
+Re-exports [readGamepadActions](../gamepadMapping/functions/readGamepadActions.md)

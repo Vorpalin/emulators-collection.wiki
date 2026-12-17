@@ -14,6 +14,7 @@
 - [components/UpdatePrompt](components/UpdatePrompt/Web-API.md)
 - [emulator/emulators-wasm](emulator/emulators-wasm/Web-API.md)
 - [emulator/gamepad](emulator/gamepad/Web-API.md)
+- [emulator/gamepadMapping](emulator/gamepadMapping/Web-API.md)
 - [emulator/keyboardLabels](emulator/keyboardLabels/Web-API.md)
 - [emulator/keyboardLayout](emulator/keyboardLayout/Web-API.md)
 - [emulator/session](emulator/session/Web-API.md)
