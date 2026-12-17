@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [App.tsx:27](https://github.com/Vorpalin/emulators-collection/blob/d263edc677e061c1a653e7ea6a28fc683172f490/web/src/App.tsx#L27)
+Defined in: [App.tsx:27](https://github.com/Vorpalin/emulators-collection/blob/af225e657a728efa21a715d749533d15f4c272e4/web/src/App.tsx#L27)
 
 Main application component.
 

@@ -2,7 +2,7 @@
 
 > **I18nProvider**(`__namedParameters`): `Element`
 
-Defined in: [i18n/I18nProvider.tsx:445](https://github.com/Vorpalin/emulators-collection/blob/d263edc677e061c1a653e7ea6a28fc683172f490/web/src/i18n/I18nProvider.tsx#L445)
+Defined in: [i18n/I18nProvider.tsx:465](https://github.com/Vorpalin/emulators-collection/blob/af225e657a728efa21a715d749533d15f4c272e4/web/src/i18n/I18nProvider.tsx#L465)
 
 ## Parameters
 

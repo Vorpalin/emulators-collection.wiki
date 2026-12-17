@@ -34,6 +34,7 @@
 - [lib/redirect](lib/redirect/Web-API.md)
 - [lib/romStore](lib/romStore/Web-API.md)
 - [lib/romValidation](lib/romValidation/Web-API.md)
+- [lib/saveStateStore](lib/saveStateStore/Web-API.md)
 - [lib/supabase](lib/supabase/Web-API.md)
 - [main](main/Web-API.md)
 - [pages/ControlsPage](pages/ControlsPage/Web-API.md)

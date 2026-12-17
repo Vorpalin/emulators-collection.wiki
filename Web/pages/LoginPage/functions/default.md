@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [pages/LoginPage.tsx:19](https://github.com/Vorpalin/emulators-collection/blob/d263edc677e061c1a653e7ea6a28fc683172f490/web/src/pages/LoginPage.tsx#L19)
+Defined in: [pages/LoginPage.tsx:19](https://github.com/Vorpalin/emulators-collection/blob/af225e657a728efa21a715d749533d15f4c272e4/web/src/pages/LoginPage.tsx#L19)
 
 LoginPage component provides a user interface for signing in, signing up, and resetting passwords. It manages the state of the form inputs, handles form submission, and displays appropriate messages based on the user's actions.
 
