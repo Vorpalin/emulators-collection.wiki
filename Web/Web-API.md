@@ -28,6 +28,7 @@
 - [lib/config](lib/config/Web-API.md)
 - [lib/emulatorDatabase](lib/emulatorDatabase/Web-API.md)
 - [lib/errors](lib/errors/Web-API.md)
+- [lib/gameLibrary](lib/gameLibrary/Web-API.md)
 - [lib/gameStore](lib/gameStore/Web-API.md)
 - [lib/redirect](lib/redirect/Web-API.md)
 - [lib/romStore](lib/romStore/Web-API.md)

@@ -2,7 +2,7 @@
 
 > **Translate** = (`key`, `values?`) => `string`
 
-Defined in: [lib/errors.ts:13](https://github.com/Vorpalin/emulators-collection/blob/f0aec9755398cf44a575614a443776568d70b008/web/src/lib/errors.ts#L13)
+Defined in: [lib/errors.ts:13](https://github.com/Vorpalin/emulators-collection/blob/661b5a7494d765730f9a2c3866520b9a28852aa4/web/src/lib/errors.ts#L13)
 
 Translates a message key, replacing the `{name}` placeholders with `values`.
 
