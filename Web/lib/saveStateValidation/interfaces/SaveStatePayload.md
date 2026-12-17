@@ -1,6 +1,6 @@
 # Interface: SaveStatePayload
 
-Defined in: [lib/saveStateValidation.ts:2](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/saveStateValidation.ts#L2)
+Defined in: [lib/saveStateValidation.ts:2](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/saveStateValidation.ts#L2)
 
 Pure validation for values read from the save-state store.
 
@@ -10,7 +10,7 @@ Pure validation for values read from the save-state store.
 
 > **createdAt**: `number`
 
-Defined in: [lib/saveStateValidation.ts:7](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/saveStateValidation.ts#L7)
+Defined in: [lib/saveStateValidation.ts:7](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/saveStateValidation.ts#L7)
 
 ***
 
@@ -18,7 +18,7 @@ Defined in: [lib/saveStateValidation.ts:7](https://github.com/Vorpalin/emulators
 
 > **data**: `string`
 
-Defined in: [lib/saveStateValidation.ts:6](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/saveStateValidation.ts#L6)
+Defined in: [lib/saveStateValidation.ts:6](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/saveStateValidation.ts#L6)
 
 ***
 
@@ -26,7 +26,7 @@ Defined in: [lib/saveStateValidation.ts:6](https://github.com/Vorpalin/emulators
 
 > **gameId**: `string`
 
-Defined in: [lib/saveStateValidation.ts:3](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/saveStateValidation.ts#L3)
+Defined in: [lib/saveStateValidation.ts:3](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/saveStateValidation.ts#L3)
 
 ***
 
@@ -34,7 +34,7 @@ Defined in: [lib/saveStateValidation.ts:3](https://github.com/Vorpalin/emulators
 
 > **name**: `string`
 
-Defined in: [lib/saveStateValidation.ts:5](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/saveStateValidation.ts#L5)
+Defined in: [lib/saveStateValidation.ts:5](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/saveStateValidation.ts#L5)
 
 ***
 
@@ -42,7 +42,7 @@ Defined in: [lib/saveStateValidation.ts:5](https://github.com/Vorpalin/emulators
 
 > **slotId**: `string`
 
-Defined in: [lib/saveStateValidation.ts:4](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/saveStateValidation.ts#L4)
+Defined in: [lib/saveStateValidation.ts:4](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/saveStateValidation.ts#L4)
 
 ***
 
@@ -50,4 +50,4 @@ Defined in: [lib/saveStateValidation.ts:4](https://github.com/Vorpalin/emulators
 
 > **updatedAt**: `number`
 
-Defined in: [lib/saveStateValidation.ts:8](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/saveStateValidation.ts#L8)
+Defined in: [lib/saveStateValidation.ts:8](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/saveStateValidation.ts#L8)
