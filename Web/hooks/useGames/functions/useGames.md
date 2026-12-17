@@ -2,7 +2,7 @@
 
 > **useGames**(): `object`
 
-Defined in: [hooks/useGames.ts:60](https://github.com/Vorpalin/emulators-collection/blob/453045fba21fe91bc5f30133d717fa717a5dadcc/web/src/hooks/useGames.ts#L60)
+Defined in: [hooks/useGames.ts:60](https://github.com/Vorpalin/emulators-collection/blob/231b24f84ddfcf89e2fb84e859481f8ac896284d/web/src/hooks/useGames.ts#L60)
 
 Manages game metadata, ROM binaries and battery saves locally in this
 browser. Supabase is only used once to migrate metadata for legacy local ROMs.

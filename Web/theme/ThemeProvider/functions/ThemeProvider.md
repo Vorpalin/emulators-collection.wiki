@@ -2,7 +2,7 @@
 
 > **ThemeProvider**(`__namedParameters`): `Element`
 
-Defined in: [theme/ThemeProvider.tsx:23](https://github.com/Vorpalin/emulators-collection/blob/453045fba21fe91bc5f30133d717fa717a5dadcc/web/src/theme/ThemeProvider.tsx#L23)
+Defined in: [theme/ThemeProvider.tsx:23](https://github.com/Vorpalin/emulators-collection/blob/231b24f84ddfcf89e2fb84e859481f8ac896284d/web/src/theme/ThemeProvider.tsx#L23)
 
 ## Parameters
 

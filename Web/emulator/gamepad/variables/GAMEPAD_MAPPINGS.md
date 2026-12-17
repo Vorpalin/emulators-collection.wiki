@@ -2,7 +2,7 @@
 
 > `const` **GAMEPAD\_MAPPINGS**: `Record`\<[`SystemId`](../../systems/type-aliases/SystemId.md), [`PadMapping`](../interfaces/PadMapping.md)\>
 
-Defined in: [emulator/gamepad.ts:37](https://github.com/Vorpalin/emulators-collection/blob/453045fba21fe91bc5f30133d717fa717a5dadcc/web/src/emulator/gamepad.ts#L37)
+Defined in: [emulator/gamepad.ts:37](https://github.com/Vorpalin/emulators-collection/blob/231b24f84ddfcf89e2fb84e859481f8ac896284d/web/src/emulator/gamepad.ts#L37)
 
 A record that defines the gamepad mappings for different systems.
 Each system has its own mapping of directions and buttons.

@@ -2,7 +2,7 @@
 
 > **default**(): `Element`
 
-Defined in: [auth/ProtectedRoute.tsx:8](https://github.com/Vorpalin/emulators-collection/blob/453045fba21fe91bc5f30133d717fa717a5dadcc/web/src/auth/ProtectedRoute.tsx#L8)
+Defined in: [auth/ProtectedRoute.tsx:8](https://github.com/Vorpalin/emulators-collection/blob/231b24f84ddfcf89e2fb84e859481f8ac896284d/web/src/auth/ProtectedRoute.tsx#L8)
 
 A route that requires authentication. If the user is not authenticated, they will be redirected to the login page.
 
