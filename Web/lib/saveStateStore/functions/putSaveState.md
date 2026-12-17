@@ -2,7 +2,7 @@
 
 > **putSaveState**(`gameId`, `slotId`, `name`, `data`): `Promise`\<`void`\>
 
-Defined in: [lib/saveStateStore.ts:57](https://github.com/Vorpalin/emulators-collection/blob/f9815e6866c4086f38ebbd10442aeac2762eb0be/web/src/lib/saveStateStore.ts#L57)
+Defined in: [lib/saveStateStore.ts:57](https://github.com/Vorpalin/emulators-collection/blob/ab4e898842c40ac249acdced06e072b59a56e9ca/web/src/lib/saveStateStore.ts#L57)
 
 Creates or replaces a local save-state slot without affecting battery RAM.
 
