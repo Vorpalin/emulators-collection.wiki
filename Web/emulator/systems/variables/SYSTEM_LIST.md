@@ -2,4 +2,4 @@
 
 > `const` **SYSTEM\_LIST**: [`SystemDef`](../interfaces/SystemDef.md)[]
 
-Defined in: [emulator/systems.ts:251](https://github.com/Vorpalin/emulators-collection/blob/10ebdf3b32f2aab04642a30d5215eea42e050b16/web/src/emulator/systems.ts#L251)
+Defined in: [emulator/systems.ts:251](https://github.com/Vorpalin/emulators-collection/blob/0b52ff717dd9fc563c30d889a6f35d36e93ec372/web/src/emulator/systems.ts#L251)

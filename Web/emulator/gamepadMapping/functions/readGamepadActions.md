@@ -2,7 +2,7 @@
 
 > **readGamepadActions**(`mapping`): `Set`\<`string`\>
 
-Defined in: [emulator/gamepadMapping.ts:51](https://github.com/Vorpalin/emulators-collection/blob/10ebdf3b32f2aab04642a30d5215eea42e050b16/web/src/emulator/gamepadMapping.ts#L51)
+Defined in: [emulator/gamepadMapping.ts:51](https://github.com/Vorpalin/emulators-collection/blob/0b52ff717dd9fc563c30d889a6f35d36e93ec372/web/src/emulator/gamepadMapping.ts#L51)
 
 Reads pressed actions without depending on React or browser UI hooks.
 
