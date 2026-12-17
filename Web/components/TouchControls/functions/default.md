@@ -2,7 +2,7 @@
 
 > **default**(`system`): `Element`
 
-Defined in: [components/TouchControls.tsx:456](https://github.com/Vorpalin/emulators-collection/blob/ab4e898842c40ac249acdced06e072b59a56e9ca/web/src/components/TouchControls.tsx#L456)
+Defined in: [components/TouchControls.tsx:456](https://github.com/Vorpalin/emulators-collection/blob/d4b8b9f2be035c6e9dec8153a5ac7886b89e14ad/web/src/components/TouchControls.tsx#L456)
 
 TouchControls component renders the touch controls layout for a given system, including directional pads and buttons.
 It handles user interactions and invokes the provided onAction callback when control actions occur.

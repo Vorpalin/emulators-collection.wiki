@@ -29,6 +29,7 @@
 - [lib/batteryStore](lib/batteryStore/Web-API.md)
 - [lib/config](lib/config/Web-API.md)
 - [lib/emulatorDatabase](lib/emulatorDatabase/Web-API.md)
+- [lib/errorMessage](lib/errorMessage/Web-API.md)
 - [lib/errors](lib/errors/Web-API.md)
 - [lib/gameLibrary](lib/gameLibrary/Web-API.md)
 - [lib/gameMetadata](lib/gameMetadata/Web-API.md)
