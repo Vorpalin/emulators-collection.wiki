@@ -2,7 +2,7 @@
 
 > `const` **COMPACT\_LANDSCAPE\_QUERY**: `"(orientation: landscape) and (max-height: 600px)"` = `'(orientation: landscape) and (max-height: 600px)'`
 
-Defined in: [components/TouchControls.tsx:45](https://github.com/Vorpalin/emulators-collection/blob/231b24f84ddfcf89e2fb84e859481f8ac896284d/web/src/components/TouchControls.tsx#L45)
+Defined in: [components/TouchControls.tsx:45](https://github.com/Vorpalin/emulators-collection/blob/f0aec9755398cf44a575614a443776568d70b008/web/src/components/TouchControls.tsx#L45)
 
 Media query matching a phone held sideways: wide, but with very little vertical space.
 In that situation the controls and the screen have to share a very short viewport.
