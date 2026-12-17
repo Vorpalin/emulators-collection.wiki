@@ -2,7 +2,7 @@
 
 > **loadEmulatorModule**(): `Promise`\<[`EmulatorModule`](../interfaces/EmulatorModule.md)\>
 
-Defined in: [emulator/wasm.ts:169](https://github.com/Vorpalin/emulators-collection/blob/5b354f0b0136e5bbdf982a9e74a92bea696687f2/web/src/emulator/wasm.ts#L169)
+Defined in: [emulator/wasm.ts:169](https://github.com/Vorpalin/emulators-collection/blob/e28ae698e5c424936d06dc114ba9f9c97c852117/web/src/emulator/wasm.ts#L169)
 
 Loads the WebAssembly module for the emulator, returning a promise that resolves to the EmulatorModule interface.
 If the module has already been loaded, the existing promise is returned; otherwise, a new import is initiated.
