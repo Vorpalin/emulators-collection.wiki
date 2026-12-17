@@ -2,4 +2,4 @@
 
 > `const` **GAME\_STORE**: `"games"` = `'games'`
 
-Defined in: [lib/emulatorDatabase.ts:12](https://github.com/Vorpalin/emulators-collection/blob/2ce1f3f02120c40cf855ab682d4db4aa796a3863/web/src/lib/emulatorDatabase.ts#L12)
+Defined in: [lib/emulatorDatabase.ts:12](https://github.com/Vorpalin/emulators-collection/blob/10ebdf3b32f2aab04642a30d5215eea42e050b16/web/src/lib/emulatorDatabase.ts#L12)

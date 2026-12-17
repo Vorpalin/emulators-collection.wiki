@@ -2,4 +2,4 @@
 
 > `const` **ACCEPTED\_EXTENSIONS**: `string`
 
-Defined in: [emulator/systems.ts:265](https://github.com/Vorpalin/emulators-collection/blob/2ce1f3f02120c40cf855ab682d4db4aa796a3863/web/src/emulator/systems.ts#L265)
+Defined in: [emulator/systems.ts:265](https://github.com/Vorpalin/emulators-collection/blob/10ebdf3b32f2aab04642a30d5215eea42e050b16/web/src/emulator/systems.ts#L265)
