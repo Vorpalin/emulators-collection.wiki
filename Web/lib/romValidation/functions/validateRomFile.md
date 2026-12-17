@@ -2,7 +2,7 @@
 
 > **validateRomFile**(`file`, `system?`): `string` \| `null`
 
-Defined in: [lib/romValidation.ts:5](https://github.com/Vorpalin/emulators-collection/blob/625ae699f024ef3bc90578f42f031dea27f09c92/web/src/lib/romValidation.ts#L5)
+Defined in: [lib/romValidation.ts:5](https://github.com/Vorpalin/emulators-collection/blob/8649952a317ede6b5b9feda61f66ea92e19369f8/web/src/lib/romValidation.ts#L5)
 
 Validates a ROM file before it is stored locally.
 
