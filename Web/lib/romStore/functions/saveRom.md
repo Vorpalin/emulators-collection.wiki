@@ -2,7 +2,7 @@
 
 > **saveRom**(`gameId`, `file`): `Promise`\<`void`\>
 
-Defined in: [lib/romStore.ts:25](https://github.com/Vorpalin/emulators-collection/blob/e28ae698e5c424936d06dc114ba9f9c97c852117/web/src/lib/romStore.ts#L25)
+Defined in: [lib/romStore.ts:25](https://github.com/Vorpalin/emulators-collection/blob/a688fa9726bfce613df09759ad41e92795650a62/web/src/lib/romStore.ts#L25)
 
 Stores a ROM in this browser. The browser controls the available quota; there
 is deliberately no application-level ROM size limit.
