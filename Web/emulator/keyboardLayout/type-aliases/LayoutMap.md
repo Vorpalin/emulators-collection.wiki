@@ -2,4 +2,4 @@
 
 > **LayoutMap** = `ReadonlyMap`\<`string`, `string`\>
 
-Defined in: [emulator/keyboardLayout.ts:3](https://github.com/Vorpalin/emulators-collection/blob/c49ba10dbcb5c7620f94f6b92658e95e85cfec74/web/src/emulator/keyboardLayout.ts#L3)
+Defined in: [emulator/keyboardLayout.ts:3](https://github.com/Vorpalin/emulators-collection/blob/98220242653e7567f0ce2e05833daf3e7b0bab3b/web/src/emulator/keyboardLayout.ts#L3)

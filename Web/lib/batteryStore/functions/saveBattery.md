@@ -2,7 +2,7 @@
 
 > **saveBattery**(`gameId`, `data`): `Promise`\<`void`\>
 
-Defined in: [lib/batteryStore.ts:62](https://github.com/Vorpalin/emulators-collection/blob/c49ba10dbcb5c7620f94f6b92658e95e85cfec74/web/src/lib/batteryStore.ts#L62)
+Defined in: [lib/batteryStore.ts:62](https://github.com/Vorpalin/emulators-collection/blob/98220242653e7567f0ce2e05833daf3e7b0bab3b/web/src/lib/batteryStore.ts#L62)
 
 Stores (replaces) the in-game save of a game.
 
