@@ -2,7 +2,7 @@
 
 > **filterAndSortGames**\<`T`\>(`games`, `filter`, `query`, `sort`): `T`[]
 
-Defined in: [lib/gameLibrary.ts:7](https://github.com/Vorpalin/emulators-collection/blob/8649952a317ede6b5b9feda61f66ea92e19369f8/web/src/lib/gameLibrary.ts#L7)
+Defined in: [lib/gameLibrary.ts:7](https://github.com/Vorpalin/emulators-collection/blob/1a01df7502581d68d201063b0e28f21e034d7986/web/src/lib/gameLibrary.ts#L7)
 
 Filters and sorts a library without mutating the caller's game array.
 

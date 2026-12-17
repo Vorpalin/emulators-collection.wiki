@@ -2,7 +2,7 @@
 
 > **useKeyLabel**(): (`code`) => `string`
 
-Defined in: [emulator/keyboardLayout.ts:69](https://github.com/Vorpalin/emulators-collection/blob/8649952a317ede6b5b9feda61f66ea92e19369f8/web/src/emulator/keyboardLayout.ts#L69)
+Defined in: [emulator/keyboardLayout.ts:69](https://github.com/Vorpalin/emulators-collection/blob/1a01df7502581d68d201063b0e28f21e034d7986/web/src/emulator/keyboardLayout.ts#L69)
 
 A custom React hook that returns a function to get the human-readable label for a given keyboard code.
 

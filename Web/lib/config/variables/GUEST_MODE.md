@@ -2,7 +2,7 @@
 
 > `const` **GUEST\_MODE**: `boolean`
 
-Defined in: [lib/config.ts:9](https://github.com/Vorpalin/emulators-collection/blob/8649952a317ede6b5b9feda61f66ea92e19369f8/web/src/lib/config.ts#L9)
+Defined in: [lib/config.ts:9](https://github.com/Vorpalin/emulators-collection/blob/1a01df7502581d68d201063b0e28f21e034d7986/web/src/lib/config.ts#L9)
 
 Guest mode: the site is served without a login screen and without Supabase.
 

@@ -19,6 +19,7 @@
 - [emulator/keyboardLayout](emulator/keyboardLayout/Web-API.md)
 - [emulator/session](emulator/session/Web-API.md)
 - [emulator/systems](emulator/systems/Web-API.md)
+- [emulator/touchInput](emulator/touchInput/Web-API.md)
 - [emulator/wasm](emulator/wasm/Web-API.md)
 - [hooks/useGames](hooks/useGames/Web-API.md)
 - [hooks/useProfile](hooks/useProfile/Web-API.md)

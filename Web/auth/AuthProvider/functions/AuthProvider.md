@@ -2,7 +2,7 @@
 
 > **AuthProvider**(`children`): `Element`
 
-Defined in: [auth/AuthProvider.tsx:40](https://github.com/Vorpalin/emulators-collection/blob/8649952a317ede6b5b9feda61f66ea92e19369f8/web/src/auth/AuthProvider.tsx#L40)
+Defined in: [auth/AuthProvider.tsx:40](https://github.com/Vorpalin/emulators-collection/blob/1a01df7502581d68d201063b0e28f21e034d7986/web/src/auth/AuthProvider.tsx#L40)
 
 Provides authentication context to its children.
 
