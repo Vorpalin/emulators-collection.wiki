@@ -2,7 +2,7 @@
 
 > **keyLabelFor**(`code`, `layout`): `string`
 
-Defined in: [emulator/keyboardLayout.ts:86](https://github.com/Vorpalin/emulators-collection/blob/095fb621ff49d9eadc43be0721e43389ad784b8a/web/src/emulator/keyboardLayout.ts#L86)
+Defined in: [emulator/keyboardLayout.ts:86](https://github.com/Vorpalin/emulators-collection/blob/6562830f277bbf77ddf8026cc947fe8186226055/web/src/emulator/keyboardLayout.ts#L86)
 
 Returns a human-readable label for a given keyboard code, using the provided layout map if available.
 
