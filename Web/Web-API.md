@@ -41,6 +41,7 @@
 - [lib/saveStateKey](lib/saveStateKey/Web-API.md)
 - [lib/saveStateStore](lib/saveStateStore/Web-API.md)
 - [lib/saveStateValidation](lib/saveStateValidation/Web-API.md)
+- [lib/screenGlow](lib/screenGlow/Web-API.md)
 - [lib/supabase](lib/supabase/Web-API.md)
 - [main](main/Web-API.md)
 - [pages/ControlsPage](pages/ControlsPage/Web-API.md)
