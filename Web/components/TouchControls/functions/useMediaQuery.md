@@ -2,7 +2,7 @@
 
 > **useMediaQuery**(`query`): `boolean`
 
-Defined in: [components/TouchControls.tsx:19](https://github.com/Vorpalin/emulators-collection/blob/98220242653e7567f0ce2e05833daf3e7b0bab3b/web/src/components/TouchControls.tsx#L19)
+Defined in: [components/TouchControls.tsx:19](https://github.com/Vorpalin/emulators-collection/blob/7655187fb221539732f1ab79c734fd0a8a0b62a8/web/src/components/TouchControls.tsx#L19)
 
 Custom hook to determine if the current device matches a given media query.
 
