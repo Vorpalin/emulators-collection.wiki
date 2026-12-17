@@ -1,6 +1,6 @@
 # Interface: PadMapping
 
-Defined in: [emulator/gamepadMapping.ts:5](https://github.com/Vorpalin/emulators-collection/blob/d4b8b9f2be035c6e9dec8153a5ac7886b89e14ad/web/src/emulator/gamepadMapping.ts#L5)
+Defined in: [emulator/gamepadMapping.ts:5](https://github.com/Vorpalin/emulators-collection/blob/ddabc6b0d3ea944410de4723a01922b523caaac9/web/src/emulator/gamepadMapping.ts#L5)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [emulator/gamepadMapping.ts:5](https://github.com/Vorpalin/emulators
 
 > **buttons**: `Record`\<`string`, `number`[]\>
 
-Defined in: [emulator/gamepadMapping.ts:7](https://github.com/Vorpalin/emulators-collection/blob/d4b8b9f2be035c6e9dec8153a5ac7886b89e14ad/web/src/emulator/gamepadMapping.ts#L7)
+Defined in: [emulator/gamepadMapping.ts:7](https://github.com/Vorpalin/emulators-collection/blob/ddabc6b0d3ea944410de4723a01922b523caaac9/web/src/emulator/gamepadMapping.ts#L7)
 
 ***
 
@@ -16,4 +16,4 @@ Defined in: [emulator/gamepadMapping.ts:7](https://github.com/Vorpalin/emulators
 
 > **directions**: `Record`\<`Direction`, `string`\>
 
-Defined in: [emulator/gamepadMapping.ts:6](https://github.com/Vorpalin/emulators-collection/blob/d4b8b9f2be035c6e9dec8153a5ac7886b89e14ad/web/src/emulator/gamepadMapping.ts#L6)
+Defined in: [emulator/gamepadMapping.ts:6](https://github.com/Vorpalin/emulators-collection/blob/ddabc6b0d3ea944410de4723a01922b523caaac9/web/src/emulator/gamepadMapping.ts#L6)

@@ -2,7 +2,7 @@
 
 > **getSaveState**(`gameId`, `slotId`): `Promise`\<[`SaveStateRecord`](../interfaces/SaveStateRecord.md) \| `undefined`\>
 
-Defined in: [lib/saveStateStore.ts:47](https://github.com/Vorpalin/emulators-collection/blob/d4b8b9f2be035c6e9dec8153a5ac7886b89e14ad/web/src/lib/saveStateStore.ts#L47)
+Defined in: [lib/saveStateStore.ts:47](https://github.com/Vorpalin/emulators-collection/blob/ddabc6b0d3ea944410de4723a01922b523caaac9/web/src/lib/saveStateStore.ts#L47)
 
 Loads one named local save-state slot.
 
