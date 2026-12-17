@@ -2,6 +2,6 @@
 
 > `const` **GUEST\_USER\_ID**: `"guest"` = `'guest'`
 
-Defined in: [lib/config.ts:12](https://github.com/Vorpalin/emulators-collection/blob/8cbf194bd29d21e6008340b17cf733bd8651ab57/web/src/lib/config.ts#L12)
+Defined in: [lib/config.ts:12](https://github.com/Vorpalin/emulators-collection/blob/8bac0d52421c4a4ff0b51a87c7694071762532a2/web/src/lib/config.ts#L12)
 
 Identifier used as owner of the games created while in guest mode.
