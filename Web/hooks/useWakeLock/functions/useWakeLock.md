@@ -2,7 +2,7 @@
 
 > **useWakeLock**(`active`): `void`
 
-Defined in: [hooks/useWakeLock.ts:12](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/hooks/useWakeLock.ts#L12)
+Defined in: [hooks/useWakeLock.ts:12](https://github.com/Vorpalin/emulators-collection/blob/62ac977ac85bcf3f65de182c408d4e629b05b70c/web/src/hooks/useWakeLock.ts#L12)
 
 Keeps the screen awake while `active` is true (e.g. during gameplay on a phone, where the
 display would otherwise dim after a few seconds without touch input).

@@ -2,7 +2,7 @@
 
 > **loadLocalGame**(`gameId`): `Promise`\<[`Game`](../../../types/interfaces/Game.md) \| `undefined`\>
 
-Defined in: [hooks/useGames.ts:143](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/hooks/useGames.ts#L143)
+Defined in: [hooks/useGames.ts:143](https://github.com/Vorpalin/emulators-collection/blob/62ac977ac85bcf3f65de182c408d4e629b05b70c/web/src/hooks/useGames.ts#L143)
 
 Loads game metadata from this browser's IndexedDB store.
 

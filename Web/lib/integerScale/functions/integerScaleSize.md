@@ -2,7 +2,7 @@
 
 > **integerScaleSize**(`containerWidth`, `containerHeight`, `canvasWidth`, `canvasHeight`): [`IntegerScaleSize`](../interfaces/IntegerScaleSize.md) \| `null`
 
-Defined in: [lib/integerScale.ts:10](https://github.com/Vorpalin/emulators-collection/blob/e99d823a9357a936369644c364a86b5d819a9b20/web/src/lib/integerScale.ts#L10)
+Defined in: [lib/integerScale.ts:10](https://github.com/Vorpalin/emulators-collection/blob/62ac977ac85bcf3f65de182c408d4e629b05b70c/web/src/lib/integerScale.ts#L10)
 
 Calculate the largest whole-number canvas scale that fits in its container.
 Returns null when source dimensions are invalid or the container is too small.
