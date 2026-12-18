@@ -2,9 +2,9 @@
 
 **Type:** struct
 
-Serializable state of the TIA1A.
+Serializable state of the [TIA1A](#tia1a).
 
-This structure holds the state of the TIA1A for the purpose of saving and loading the TIA1A's state.
+This structure holds the state of the [TIA1A](#tia1a) for the purpose of saving and loading the [TIA1A](#tia1a)'s state.
 
 ## Variables
 

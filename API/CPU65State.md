@@ -2,9 +2,9 @@
 
 **Type:** struct
 
-Serializable state of a CPU65.
+Serializable state of a [CPU65](#cpu65).
 
-This structure holds the state of the CPU for the purpose of saving and loading the CPU's state.
+This structure holds the state of the [CPU](#cpu) for the purpose of saving and loading the [CPU](#cpu)'s state.
 
 ## Variables
 

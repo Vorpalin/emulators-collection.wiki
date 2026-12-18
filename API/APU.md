@@ -4,16 +4,20 @@
 
 Game Boy Audio Processing Unit.
 
-Owns the state of the four sound channels and the global mixing registers (NR50/NR51/NR52), advances them in lock-step with the CPU via tick(), and exposes the current mixed audio sample(s) for playback.
-Typical usage from the bus/SoC glue code: apu.tick(cyclesElapsed);
-if(apu.write(address,value)){...}//foraddresses0xFF10-0xFF3F
-floatmono=apu.getSample();
+Owns the state of the four sound channels and the global mixing registers (NR50/NR51/NR52), advances them in lock-step with the [CPU](#cpu) via [tick()](#tick), and exposes the current mixed audio sample(s) for playback.
+
+Typical usage from the bus/SoC glue code: 
+```cpp
+apu.tick(cyclesElapsed);
+if (apu.write(address, value)) { ... } // for addresses 0xFF10-0xFF3F
+float mono = apu.getSample();
+```
 
 ## Functions
 
 ### `APU()`
 
-Constructs the APU with all channels silenced and registers at their post-reset values.
+Constructs the [APU](#apu) with all channels silenced and registers at their post-reset values.
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -25,22 +29,17 @@ Constructs the APU with all channels silenced and registers at their post-reset 
 
 **Return type:** `void`
 
-Advances the APU state machine.
+Advances the [APU](#apu) state machine.
 
-cycles
+- **cycles**: Number of elapsed [CPU](#cpu) clock cycles (T-cycles) to emulate since the previous call.
 
-
-Number of elapsed CPU clock cycles (T-cycles) to emulate since the previous call.
-
-
-
-Drives each channel's frequency timer (and therefore its waveform generation / LFSR shifting), and clocks the 512 Hz frame sequencer (stepFrame()) which in turn periodically invokes stepLength(), stepVolumeEnvelope() and stepSweep() at their standard rates.
+Drives each channel's frequency timer (and therefore its waveform generation / LFSR shifting), and clocks the 512 Hz frame sequencer ([stepFrame()](#stepframe)) which in turn periodically invokes [stepLength()](#steplength), [stepVolumeEnvelope()](#stepvolumeenvelope) and [stepSweep()](#stepsweep) at their standard rates.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `cycles` | Number of elapsed CPU clock cycles (T-cycles) to emulate since the previous call. |
+| `cycles` | Number of elapsed [CPU](#cpu) clock cycles (T-cycles) to emulate since the previous call. |
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -56,24 +55,13 @@ Resets all channels, the frame sequencer and the global mixing registers (NR50/N
 
 **Return type:** `void`
 
-Writes a value to an APU register or to wave RAM.
+Writes a value to an [APU](#apu) register or to wave RAM.
 
-addr
+- **addr**: Absolute address in the range 0xFF10-0xFF3F.
 
+- **data**: Byte value to write.
 
-Absolute address in the range 0xFF10-0xFF3F. 
-
-
-
-
-data
-
-
-Byte value to write.
-
-
-
-Handles writes to the per-channel NRxx registers (including triggering a channel when its trigger bit is set), to NR50/NR51/NR52, and to Channel 3's wave RAM (0xFF30-0xFF3F). Writes to most audio registers are ignored while the APU is powered off (NR52 bit 7 clear), per hardware behavior.
+Handles writes to the per-channel NRxx registers (including triggering a channel when its trigger bit is set), to NR50/NR51/NR52, and to Channel 3's wave RAM (0xFF30-0xFF3F). Writes to most audio registers are ignored while the [APU](#apu) is powered off (NR52 bit 7 clear), per hardware behavior.
 
 #### Parameters
 
@@ -88,26 +76,17 @@ Handles writes to the per-channel NRxx registers (including triggering a channel
 
 **Return type:** `uint8_t`
 
-Reads the value of an APU register or wave RAM byte.
+Reads the value of an [APU](#apu) register or wave RAM byte.
 
-addr
+- **addr**: Absolute address in the range 0xFF10-0xFF3F.
 
-
-Absolute address in the range 0xFF10-0xFF3F. 
-
-
-
-The register's current value. Write-only bits read back as set (1), per hardware behavior.
+**Returns:** The register's current value. Write-only bits read back as set (1), per hardware behavior.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `addr` | Absolute address in the range 0xFF10-0xFF3F. |
-
-#### Returns
-
-The register's current value. Write-only bits read back as set (1), per hardware behavior.
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -117,11 +96,7 @@ The register's current value. Write-only bits read back as set (1), per hardware
 
 Returns the current mono-mixed audio sample.
 
-Mixed sample of all enabled/audible channels, normalized to the [-1.0, 1.0] (or [0.0, 1.0], depending on the DAC convention used by the implementation) floating-point range. mono mix
-
-#### Returns
-
-Mixed sample of all enabled/audible channels, normalized to the [-1.0, 1.0] (or [0.0, 1.0], depending on the DAC convention used by the implementation) floating-point range. mono mix
+**Returns:** Mixed sample of all enabled/audible channels, normalized to the [-1.0, 1.0] (or [0.0, 1.0], depending on the DAC convention used by the implementation) floating-point range. mono mix
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -131,18 +106,9 @@ Mixed sample of all enabled/audible channels, normalized to the [-1.0, 1.0] (or 
 
 Returns the current stereo-mixed audio sample.
 
-left
+- **left**: Mixed sample for the left output, panned and scaled according to NR50/NR51.
 
-
-Mixed sample for the left output, panned and scaled according to NR50/NR51. 
-
-
-
-
-right
-
-
-Mixed sample for the right output, panned and scaled according to NR50/NR51. per-side mix
+- **right**: Mixed sample for the right output, panned and scaled according to NR50/NR51. per-side mix
 
 #### Parameters
 
@@ -157,18 +123,15 @@ Mixed sample for the right output, panned and scaled according to NR50/NR51. per
 
 **Return type:** `void`
 
-Sets the current APU state from a serialized representation.
+Sets the current [APU](#apu) state from a serialized representation.
 
-state
-
-
-The APU state to restore.
+- **state**: The [APU](#apu) state to restore.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `state` | The APU state to restore. |
+| `state` | The [APU](#apu) state to restore. |
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -176,13 +139,9 @@ The APU state to restore.
 
 **Return type:** `APUState`
 
-Returns the current APU state for serialization/debugging.
+Returns the current [APU](#apu) state for serialization/debugging.
 
-Current state of all four channels and the global mixing registers.
-
-#### Returns
-
-Current state of all four channels and the global mixing registers.
+**Returns:** Current state of all four channels and the global mixing registers.
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -190,7 +149,7 @@ Current state of all four channels and the global mixing registers.
 
 **Return type:** `void`
 
-Advances the frame sequencer by one step, dispatching to stepLength() (steps 0, 2, 4, 6), stepSweep() (steps 2, 6) and stepVolumeEnvelope() (step 7), matching real hardware timing.
+Advances the frame sequencer by one step, dispatching to [stepLength()](#steplength) (steps 0, 2, 4, 6), [stepSweep()](#stepsweep) (steps 2, 6) and [stepVolumeEnvelope()](#stepvolumeenvelope) (step 7), matching real hardware timing.
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -222,11 +181,7 @@ Clocks Channel 1's frequency sweep unit, recalculating and applying its frequenc
 
 **Return type:** `int`
 
-Computes Channel 1's next frequency from its shadow frequency and NR10's sweep shift/direction, used by stepSweep() both to check for overflow and to obtain the value written back on an actual sweep update. The newly calculated 11-bit frequency value.
-
-#### Returns
-
-The newly calculated 11-bit frequency value.
+Computes Channel 1's next frequency from its shadow frequency and NR10's sweep shift/direction, used by [stepSweep()](#stepsweep) both to check for overflow and to obtain the value written back on an actual sweep update. **Returns:** The newly calculated 11-bit frequency value.
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -242,7 +197,7 @@ Triggers (restarts) Channel 1: reloads its length counter if expired, resets the
 
 **Return type:** `void`
 
-Triggers (restarts) Channel 2, analogous to triggerChannel1() minus the sweep setup.
+Triggers (restarts) Channel 2, analogous to [triggerChannel1()](#triggerchannel1) minus the sweep setup.
 
 **Source:** `src/emulators/audio/APU/APU.hh`
 
@@ -270,11 +225,11 @@ Master audio power state (NR52 bit 7). When false, all channels are silenced and
 
 ### `int frameStep`
 
-Current step (0-7) of the 512 Hz frame sequencer, advanced by stepFrame(); determines which of stepLength(), stepSweep() and stepVolumeEnvelope() fire on a given frame sequencer tick.
+Current step (0-7) of the 512 Hz frame sequencer, advanced by [stepFrame()](#stepframe); determines which of [stepLength()](#steplength), [stepSweep()](#stepsweep) and [stepVolumeEnvelope()](#stepvolumeenvelope) fire on a given frame sequencer tick.
 
 ### `int frameTimer`
 
-Countdown, in APU clock ticks, until the next frame sequencer step.
+Countdown, in [APU](#apu) clock ticks, until the next frame sequencer step.
 
 ### `struct Channel1 channel1`
 

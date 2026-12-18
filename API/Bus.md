@@ -16,10 +16,7 @@ Abstract interface for an emulated system bus: handles ROM loading, reset, timin
 
 Load a ROM file into the system's memory.
 
-filename
-
-
-Path to the ROM file to load.
+- **filename**: Path to the ROM file to load.
 
 #### Parameters
 
@@ -51,24 +48,15 @@ Advance the bus and connected devices by one timing step.
 
 Read a byte from the given memory-mapped address.
 
-address
+- **address**: Address to read from.
 
-
-Address to read from. 
-
-
-
-The byte value at that address.
+**Returns:** The byte value at that address.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `address` | Address to read from. |
-
-#### Returns
-
-The byte value at that address.
 
 **Source:** `src/emulators/bus/Bus.hh`
 
@@ -78,18 +66,9 @@ The byte value at that address.
 
 Write a byte to the given memory-mapped address.
 
-address
+- **address**: Address to write to.
 
-
-Address to write to. 
-
-
-
-
-value
-
-
-Byte value to write.
+- **value**: Byte value to write.
 
 #### Parameters
 

@@ -30,7 +30,7 @@ NR44 (0xFF23) - Trigger bit and length-enable bit.
 
 ### `int timer`
 
-Frequency timer, in APU clock ticks, counting down to the next LFSR shift.
+Frequency timer, in [APU](#apu) clock ticks, counting down to the next LFSR shift.
 
 ### `int length`
 

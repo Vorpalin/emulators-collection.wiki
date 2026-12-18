@@ -2,7 +2,7 @@
 
 **Type:** class
 
-Generates the Atari 2600's two TIA audio channels as mono float samples, driven purely by the latest register values written from the emulated CPU.
+Generates the Atari 2600's two TIA audio channels as mono float samples, driven purely by the latest register values written from the emulated [CPU](#cpu).
 
 ## Functions
 
@@ -24,12 +24,9 @@ Silence both channels and reset all generator state.
 
 **Return type:** `void`
 
-Set the output sample rate used by generate().
+Set the output sample rate used by [generate()](#generate).
 
-hz
-
-
-Sample rate in Hz (ignored if <= 0).
+- **hz**: Sample rate in Hz (ignored if <= 0).
 
 #### Parameters
 
@@ -43,23 +40,13 @@ Sample rate in Hz (ignored if <= 0).
 
 **Return type:** `void`
 
-Handle a CPU write to a TIA audio register.
+Handle a [CPU](#cpu) write to a TIA audio register.
 
 Ignores addresses outside the audio register range.
 
+- **addr**: Register address; only the low 6 bits are used, and only 0x15..0x1A are audio registers.
 
-addr
-
-
-Register address; only the low 6 bits are used, and only 0x15..0x1A are audio registers. 
-
-
-
-
-value
-
-
-Byte value written; masked to the register's valid bits.
+- **value**: Byte value written; masked to the register's valid bits.
 
 #### Parameters
 
@@ -76,24 +63,15 @@ Byte value written; masked to the register's valid bits.
 
 Synthesize mono samples from the current register state.
 
-out
+- **out**: Destination buffer for `count` float samples in [-1, 1].
 
-
-Destination buffer for count float samples in [-1, 1]. 
-
-
-
-
-count
-
-
-Number of samples to generate.
+- **count**: Number of samples to generate.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `out` | Destination buffer for count float samples in [-1, 1]. |
+| `out` | Destination buffer for `count` float samples in [-1, 1]. |
 | `count` | Number of samples to generate. |
 
 **Source:** `src/emulators/audio/TIA1A/TIAAudio.hh`
@@ -104,11 +82,7 @@ Number of samples to generate.
 
 Returns the current TIA audio state for serialization/debugging.
 
-Current state of both channels and their generator state.
-
-#### Returns
-
-Current state of both channels and their generator state.
+**Returns:** Current state of both channels and their generator state.
 
 **Source:** `src/emulators/audio/TIA1A/TIAAudio.hh`
 
@@ -118,10 +92,7 @@ Current state of both channels and their generator state.
 
 Sets the current TIA audio state from a serialized representation.
 
-state
-
-
-The TIA audio state to restore.
+- **state**: The TIA audio state to restore.
 
 #### Parameters
 

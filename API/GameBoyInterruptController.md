@@ -18,10 +18,7 @@ Resets the interrupt controller to its initial state.
 
 Requests an interrupt by setting the corresponding flag in the IF register.
 
-flag
-
-
-The interrupt flag to request.
+- **flag**: The interrupt flag to request.
 
 #### Parameters
 
@@ -37,13 +34,9 @@ The interrupt flag to request.
 
 Reads the IF register.
 
-The value of the IF register. 
+**Returns:** The value of the IF register.
 
-The top 3 bits of the IF register are always high.
-
-#### Returns
-
-The value of the IF register.
+**Note:** The top 3 bits of the IF register are always high.
 
 **Source:** `src/emulators/interrupt_controller/game_boy_interrupt_controller/GameBoyInterruptController.hh`
 
@@ -53,14 +46,9 @@ The value of the IF register.
 
 Writes to the IF register.
 
-value
+- **value**: The value to write to the IF register.
 
-
-The value to write to the IF register. 
-
-
-
-Only the lower 5 bits of the IF register are writable; the top 3 bits are always high.
+**Note:** Only the lower 5 bits of the IF register are writable; the top 3 bits are always high.
 
 #### Parameters
 
@@ -76,11 +64,7 @@ Only the lower 5 bits of the IF register are writable; the top 3 bits are always
 
 Reads the IE register.
 
-The value of the IE register.
-
-#### Returns
-
-The value of the IE register.
+**Returns:** The value of the IE register.
 
 **Source:** `src/emulators/interrupt_controller/game_boy_interrupt_controller/GameBoyInterruptController.hh`
 
@@ -90,14 +74,9 @@ The value of the IE register.
 
 Writes to the IE register.
 
-value
+- **value**: The value to write to the IE register.
 
-
-The value to write to the IE register. 
-
-
-
-Only the lower 5 bits of the IE register are writable; the top 3 bits are always high.
+**Note:** Only the lower 5 bits of the IE register are writable; the top 3 bits are always high.
 
 #### Parameters
 
@@ -119,10 +98,7 @@ Only the lower 5 bits of the IE register are writable; the top 3 bits are always
 
 Sets the interrupt controller state from a serializable structure.
 
-state
-
-
-The state to set.
+- **state**: The state to set.
 
 #### Parameters
 
@@ -138,11 +114,7 @@ The state to set.
 
 Gets the current interrupt controller state as a serializable structure.
 
-The current interrupt controller state.
-
-#### Returns
-
-The current interrupt controller state.
+**Returns:** The current interrupt controller state.
 
 **Source:** `src/emulators/interrupt_controller/game_boy_interrupt_controller/GameBoyInterruptController.hh`
 

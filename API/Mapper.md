@@ -28,7 +28,7 @@ Base class for all mappers.
 
 **Return type:** `uint8_t`
 
-CPU read in $4020-$FFFF.
+[CPU](#cpu) read in $4020-$FFFF.
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
 
@@ -36,7 +36,7 @@ CPU read in $4020-$FFFF.
 
 **Return type:** `void`
 
-CPU write in $4020-$FFFF.
+[CPU](#cpu) write in $4020-$FFFF.
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
 
@@ -80,7 +80,7 @@ Called by the PPU on every (filtered) rising edge of the PPU address line A12. S
 
 **Return type:** `bool`
 
-True while the mapper asserts the CPU IRQ line.
+True while the mapper asserts the [CPU](#cpu) IRQ line.
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
 
@@ -96,7 +96,7 @@ Serialize the mutable state (PRG-RAM, CHR-RAM and bank registers).
 
 **Return type:** `void`
 
-Restore a state produced by SaveState().
+Restore a state produced by [SaveState()](#savestate).
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper.hh`
 

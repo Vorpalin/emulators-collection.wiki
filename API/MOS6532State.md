@@ -2,9 +2,9 @@
 
 **Type:** struct
 
-Serializable state of the MOS6532.
+Serializable state of the [MOS6532](#mos6532).
 
-This structure holds the state of the MOS6532 for the purpose of saving and loading the MOS6532's state.
+This structure holds the state of the [MOS6532](#mos6532) for the purpose of saving and loading the [MOS6532](#mos6532)'s state.
 
 ## Variables
 

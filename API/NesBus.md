@@ -2,25 +2,26 @@
 
 **Type:** class
 
-CPU memory map of the NES.
+[CPU](#cpu) memory map of the NES.
 
-Range   
-Device    
+Range
 
+Device
 
-$0000-$1FFF   
-2 KiB RAM (mirrored)    
+$0000-$1FFF
 
+2 KiB RAM (mirrored)
 
-$2000-$3FFF   
-PPU registers (mirrored every 8)    
+$2000-$3FFF
 
+PPU registers (mirrored every 8)
 
-$4000-$4017   
-APU, OAM DMA, controllers    
+$4000-$4017
 
+[APU](#apu), OAM DMA, controllers
 
-$4020-$FFFF   
+$4020-$FFFF
+
 Cartridge (mapper)
 
 ## Inheritance
@@ -69,11 +70,7 @@ Load an iNES file from disk, then reset.
 
 Load an iNES image from memory, then reset.
 
-false if the image is invalid or its mapper is unsupported.
-
-#### Returns
-
-false if the image is invalid or its mapper is unsupported.
+**Returns:** false if the image is invalid or its mapper is unsupported.
 
 **Source:** `src/emulators/bus/nes_bus/NesBus.hh`
 
@@ -81,7 +78,7 @@ false if the image is invalid or its mapper is unsupported.
 
 **Return type:** `const std::string &`
 
-Reason of the last failed loadROM().
+Reason of the last failed [loadROM()](#loadrom).
 
 **Source:** `src/emulators/bus/nes_bus/NesBus.hh`
 
@@ -91,24 +88,15 @@ Reason of the last failed loadROM().
 
 Read a byte from the given memory-mapped address.
 
-address
+- **address**: Address to read from.
 
-
-Address to read from. 
-
-
-
-The byte value at that address.
+**Returns:** The byte value at that address.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `address` | Address to read from. |
-
-#### Returns
-
-The byte value at that address.
 
 **Source:** `src/emulators/bus/nes_bus/NesBus.hh`
 
@@ -118,18 +106,9 @@ The byte value at that address.
 
 Write a byte to the given memory-mapped address.
 
-address
+- **address**: Address to write to.
 
-
-Address to write to. 
-
-
-
-
-value
-
-
-Byte value to write.
+- **value**: Byte value to write.
 
 #### Parameters
 
@@ -144,7 +123,7 @@ Byte value to write.
 
 **Return type:** `void`
 
-Same as step(); satisfies the Bus interface.
+Same as [step()](#step); satisfies the [Bus](#bus) interface.
 
 **Source:** `src/emulators/bus/nes_bus/NesBus.hh`
 
@@ -152,13 +131,9 @@ Same as step(); satisfies the Bus interface.
 
 **Return type:** `uint32_t`
 
-Run one CPU instruction (or interrupt entry) and advance the PPU and APU accordingly.
+Run one [CPU](#cpu) instruction (or interrupt entry) and advance the PPU and [APU](#apu) accordingly.
 
-CPU cycles elapsed.
-
-#### Returns
-
-CPU cycles elapsed.
+**Returns:** [CPU](#cpu) cycles elapsed.
 
 **Source:** `src/emulators/bus/nes_bus/NesBus.hh`
 

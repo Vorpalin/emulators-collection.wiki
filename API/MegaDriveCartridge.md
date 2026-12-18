@@ -4,9 +4,11 @@
 
 Everything seen at 0x000000-0x3FFFFF of the 68000 address space.
 
-Accepted images: raw .bin / .md, .smd files (512-byte copier header with interleaved 16 KiB blocks, detected from the 0xAA 0xBB signature) and raw dumps carrying a 512-byte copier header. ROMs are padded to a power of two with 0xFF and mirrored, up to 8 MiB.
-Battery RAM. Declared by the header ("RA" at 0x1B0 and an address range). Odd-only, even-only and 16-bit lanes are supported, stored without the unused lane. With a ROM of 2 MiB or less it is always visible; larger ROMs map it with bit 0 of register 0xA130F1 (bit 1 write-protects it).
-SSF2 mapper. ROMs over 4 MiB show the eight 512 KiB windows through registers 0xA130F3-0xA130FF (slot 0 is fixed).
+Accepted images: raw `.bin` / `.md`, `.smd` files (512-byte copier header with interleaved 16 KiB blocks, detected from the 0xAA 0xBB signature) and raw dumps carrying a 512-byte copier header. ROMs are padded to a power of two with 0xFF and mirrored, up to 8 MiB.
+
+**Battery RAM.** Declared by the header ("RA" at 0x1B0 and an address range). Odd-only, even-only and 16-bit lanes are supported, stored without the unused lane. With a ROM of 2 MiB or less it is always visible; larger ROMs map it with bit 0 of register 0xA130F1 (bit 1 write-protects it).
+
+**SSF2 mapper.** ROMs over 4 MiB show the eight 512 KiB windows through registers 0xA130F3-0xA130FF (slot 0 is fixed).
 
 ## Functions
 
@@ -72,11 +74,7 @@ True if the game changed battery RAM since the last call.
 
 Loads a ROM image and resets the mapper.
 
-false (see error()) if the image is empty, too small or too big.
-
-#### Returns
-
-false (see error()) if the image is empty, too small or too big.
+**Returns:** false (see [error()](#error)) if the image is empty, too small or too big.
 
 **Source:** `src/emulators/cartridge/megadrive_cartridge/MegaDriveCartridge.hh`
 
@@ -118,7 +116,7 @@ Size in bytes of the ROM image before padding.
 
 **Return type:** `Region`
 
-Console region chosen from the header (USA, then Japan, Europe).
+[Console](#console) region chosen from the header (USA, then Japan, Europe).
 
 **Source:** `src/emulators/cartridge/megadrive_cartridge/MegaDriveCartridge.hh`
 

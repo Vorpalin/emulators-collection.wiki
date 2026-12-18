@@ -2,7 +2,7 @@
 
 **Type:** class
 
-Emulates the Atari 2600's TIA video chip. Advances one color clock at a time via tick(), accepts CPU register writes/reads, and produces a full NTSC-timed frame buffer.
+Emulates the Atari 2600's TIA video chip. Advances one color clock at a time via [tick()](#tick), accepts [CPU](#cpu) register writes/reads, and produces a full NTSC-timed frame buffer.
 
 ## Functions
 
@@ -32,20 +32,11 @@ Advance the TIA by one color clock, updating beam position, rendering the curren
 
 **Return type:** `void`
 
-Handle a CPU write to a TIA register.
+Handle a [CPU](#cpu) write to a TIA register.
 
-addr
+- **addr**: Register address (TIA address space).
 
-
-Register address (TIA address space). 
-
-
-
-
-value
-
-
-Byte value written.
+- **value**: Byte value written.
 
 #### Parameters
 
@@ -60,16 +51,11 @@ Byte value written.
 
 **Return type:** `uint8_t`
 
-Handle a CPU read from a TIA register (e.g. collision latches, input ports).
+Handle a [CPU](#cpu) read from a TIA register (e.g. collision latches, input ports).
 
-addr
+- **addr**: Register address (TIA address space).
 
-
-Register address (TIA address space). 
-
-
-
-The byte value read.
+**Returns:** The byte value read.
 
 #### Parameters
 
@@ -77,23 +63,15 @@ The byte value read.
 |---|---|
 | `addr` | Register address (TIA address space). |
 
-#### Returns
-
-The byte value read.
-
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
 ### `cpuHalted() const`
 
 **Return type:** `bool`
 
-Whether the CPU should currently be halted, e.g. due to WSYNC.
+Whether the [CPU](#cpu) should currently be halted, e.g. due to WSYNC.
 
-True if the CPU is halted.
-
-#### Returns
-
-True if the CPU is halted.
+**Returns:** True if the [CPU](#cpu) is halted.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -103,11 +81,7 @@ True if the CPU is halted.
 
 Whether a full frame has finished rendering and is ready to be displayed.
 
-True if a new frame is available in frame().
-
-#### Returns
-
-True if a new frame is available in frame().
+**Returns:** True if a new frame is available in [frame()](#frame).
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -125,11 +99,7 @@ Clear the frame-ready flag after the caller has consumed the frame buffer.
 
 Access the rendered frame buffer.
 
-Pointer to kWidth * kHeight color-index pixels.
-
-#### Returns
-
-Pointer to kWidth * kHeight color-index pixels.
+**Returns:** Pointer to kWidth * kHeight color-index pixels.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -139,24 +109,15 @@ Pointer to kWidth * kHeight color-index pixels.
 
 Set the fire-button state for a player's joystick input.
 
-player
+- **player**: [Player](#player) index (0 or 1).
 
-
-Player index (0 or 1). 
-
-
-
-
-pressed
-
-
-True if the fire button is currently pressed.
+- **pressed**: True if the fire button is currently pressed.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `player` | Player index (0 or 1). |
+| `player` | [Player](#player) index (0 or 1). |
 | `pressed` | True if the fire button is currently pressed. |
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
@@ -167,11 +128,7 @@ True if the fire button is currently pressed.
 
 Get the current TIA state as a serializable structure.
 
-The current TIA state.
-
-#### Returns
-
-The current TIA state.
+**Returns:** The current TIA state.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -181,24 +138,15 @@ The current TIA state.
 
 Sets the TIA state from a serializable structure.
 
-state
+- **state**: The state to set.
 
-
-The state to set. 
-
-
-
-The current TIA state.
+**Returns:** The current TIA state.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `state` | The state to set. |
-
-#### Returns
-
-The current TIA state.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -208,24 +156,15 @@ The current TIA state.
 
 Compute the color index of the pixel at horizontal position x, resolving sprite/playfield priority, and update collision bits.
 
-x
+- **x**: Horizontal beam position (0..kWidth-1).
 
-
-Horizontal beam position (0..kWidth-1). 
-
-
-
-Color index for the pixel.
+**Returns:** Color index for the pixel.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `x` | Horizontal beam position (0..kWidth-1). |
-
-#### Returns
-
-Color index for the pixel.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -235,24 +174,15 @@ Color index for the pixel.
 
 Test whether the playfield is set at horizontal position x.
 
-x
+- **x**: Horizontal beam position.
 
-
-Horizontal beam position. 
-
-
-
-True if the playfield bit is set at x.
+**Returns:** True if the playfield bit is set at x.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `x` | Horizontal beam position. |
-
-#### Returns
-
-True if the playfield bit is set at x.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -262,33 +192,18 @@ True if the playfield bit is set at x.
 
 Test whether a player sprite covers horizontal position x.
 
-p
+- **p**: [Player](#player) state to test.
 
+- **x**: Horizontal beam position.
 
-Player state to test. 
-
-
-
-
-x
-
-
-Horizontal beam position. 
-
-
-
-True if the player's graphics bitmap is set at x.
+**Returns:** True if the player's graphics bitmap is set at x.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `p` | Player state to test. |
+| `p` | [Player](#player) state to test. |
 | `x` | Horizontal beam position. |
-
-#### Returns
-
-True if the player's graphics bitmap is set at x.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -298,42 +213,21 @@ True if the player's graphics bitmap is set at x.
 
 Test whether a missile sprite covers horizontal position x.
 
-m
+- **m**: [Missile](#missile) state to test.
 
+- **p**: Associated player, used when the missile is locked to it.
 
-Missile state to test. 
+- **x**: Horizontal beam position.
 
-
-
-
-p
-
-
-Associated player, used when the missile is locked to it. 
-
-
-
-
-x
-
-
-Horizontal beam position. 
-
-
-
-True if the missile is visible at x.
+**Returns:** True if the missile is visible at x.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `m` | Missile state to test. |
+| `m` | [Missile](#missile) state to test. |
 | `p` | Associated player, used when the missile is locked to it. |
 | `x` | Horizontal beam position. |
-
-#### Returns
-
-True if the missile is visible at x.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -343,24 +237,15 @@ True if the missile is visible at x.
 
 Test whether the ball sprite covers horizontal position x.
 
-x
+- **x**: Horizontal beam position.
 
-
-Horizontal beam position. 
-
-
-
-True if the ball is visible at x.
+**Returns:** True if the ball is visible at x.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `x` | Horizontal beam position. |
-
-#### Returns
-
-True if the ball is visible at x.
 
 **Source:** `src/emulators/ppu/TIA1A/TIA1A.hh`
 
@@ -392,15 +277,15 @@ Horizontal blank clocks at the start of each line.
 
 ### `Player p_`
 
-Player 0 and Player 1 sprite state.
+[Player](#player) 0 and [Player](#player) 1 sprite state.
 
 ### `Missile m_`
 
-Missile 0 and Missile 1 sprite state.
+[Missile](#missile) 0 and [Missile](#missile) 1 sprite state.
 
 ### `Ball bl_`
 
-Ball sprite state.
+[Ball](#ball) sprite state.
 
 ### `uint8_t pf0_`
 
@@ -418,7 +303,7 @@ Playfield graphics registers and control.
 
 ### `uint8_t colubk_`
 
-Player, playfield and background colors.
+[Player](#player), playfield and background colors.
 
 ### `uint16_t cx_`
 

@@ -16,22 +16,11 @@ NES cartridge. Reads return 0 / writes are ignored while empty.
 
 Parse an iNES (or NES 2.0) image and instantiate its mapper.
 
-data
+- **data**: ROM bytes.
 
+- **size**: Number of bytes.
 
-ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes. 
-
-
-
-false if the image is invalid or uses an unsupported mapper; the reason is then available through error().
+**Returns:** false if the image is invalid or uses an unsupported mapper; the reason is then available through [error()](#error).
 
 #### Parameters
 
@@ -39,10 +28,6 @@ false if the image is invalid or uses an unsupported mapper; the reason is then 
 |---|---|
 | `data` | ROM bytes. |
 | `size` | Number of bytes. |
-
-#### Returns
-
-false if the image is invalid or uses an unsupported mapper; the reason is then available through error().
 
 **Source:** `src/emulators/cartridge/nes_cartridge/NesCartridge.hh`
 

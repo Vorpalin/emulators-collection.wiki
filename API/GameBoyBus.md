@@ -2,66 +2,65 @@
 
 **Type:** class
 
-Connects the CPU to memory and I/O and drives component timing.
+Connects the [CPU](#cpu) to memory and I/O and drives component timing.
 
-The bus owns the CPU, cartridge, PPU, timer, joypad, interrupt controller, work RAM and high RAM, and routes every CPU access to the right component according to the Game Boy memory map:
+The bus owns the [CPU](#cpu), cartridge, PPU, timer, joypad, interrupt controller, work RAM and high RAM, and routes every [CPU](#cpu) access to the right component according to the Game Boy memory map:
 
-Range   
-Content    
+Range
 
+Content
 
-0x0000-0x7FFF   
-Cartridge ROM (banked)    
+0x0000-0x7FFF
 
+Cartridge ROM (banked)
 
-0x8000-0x9FFF   
-Video RAM (PPU)    
+0x8000-0x9FFF
 
+Video RAM (PPU)
 
-0xA000-0xBFFF   
-Cartridge external RAM    
+0xA000-0xBFFF
 
+Cartridge external RAM
 
-0xC000-0xDFFF   
-Work RAM    
+0xC000-0xDFFF
 
+Work RAM
 
-0xE000-0xFDFF   
-Echo of work RAM    
+0xE000-0xFDFF
 
+Echo of work RAM
 
-0xFE00-0xFE9F   
-OAM (PPU)    
+0xFE00-0xFE9F
 
+OAM (PPU)
 
-0xFEA0-0xFEFF   
-Unusable    
+0xFEA0-0xFEFF
 
+Unusable
 
-0xFF00-0xFF0F   
-I/O registers    
+0xFF00-0xFF0F
 
+I/O registers
 
-0xFF10-0xFF3F   
-Audio registers    
+0xFF10-0xFF3F
 
+Audio registers
 
-0xFF40-0xFF4B   
-PPU registers    
+0xFF40-0xFF4B
 
+PPU registers
 
-0xFF4C-0xFF7F   
-Unused / CGB registers (see below)    
+0xFF4C-0xFF7F
 
+Unused / CGB registers (see below)
 
-0xFF80-0xFFFE   
-High RAM    
+0xFF80-0xFFFE
 
+High RAM
 
-0xFFFF   
-Interrupt Enable register   
+0xFFFF
 
-
+Interrupt Enable register
 
 Game Boy Color (enabled automatically when the cartridge header says so): KEY1 (0xFF4D) speed switch, VBK (0xFF4F) VRAM bank, HDMA1-5 (0xFF51-0xFF55), BCPS/BCPD/OCPS/OCPD/OPRI (0xFF68-0xFF6C, in the PPU) and SVBK (0xFF70) which banks 0xD000-0xDFFF over 7 WRAM banks.
 
@@ -87,10 +86,7 @@ Constructs the bus and all attached components.
 
 Loads a ROM into the cartridge.
 
-filename
-
-
-Path to the ROM file.
+- **filename**: Path to the ROM file.
 
 #### Parameters
 
@@ -106,22 +102,11 @@ Path to the ROM file.
 
 Load a ROM image from memory.
 
-data
+- **data**: Pointer to the ROM bytes.
 
+- **size**: Number of bytes.
 
-Pointer to the ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes. 
-
-
-
-false if the cartridge rejects the image.
+**Returns:** false if the cartridge rejects the image.
 
 #### Parameters
 
@@ -129,10 +114,6 @@ false if the cartridge rejects the image.
 |---|---|
 | `data` | Pointer to the ROM bytes. |
 | `size` | Number of bytes. |
-
-#### Returns
-
-false if the cartridge rejects the image.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -150,24 +131,15 @@ Resets all components to their power-on state.
 
 Reads a byte from the memory map.
 
-address
+- **address**: 16-bit bus address.
 
-
-16-bit bus address. 
-
-
-
-Byte at that address.
+**Returns:** Byte at that address.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `address` | 16-bit bus address. |
-
-#### Returns
-
-Byte at that address.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -177,18 +149,9 @@ Byte at that address.
 
 Writes a byte to the memory map.
 
-address
+- **address**: 16-bit bus address.
 
-
-16-bit bus address. 
-
-
-
-
-value
-
-
-Byte to write.
+- **value**: Byte to write.
 
 #### Parameters
 
@@ -205,7 +168,7 @@ Byte to write.
 
 Advances the whole system (timer, PPU, DMA, ...) by one step.
 
-Typically called once per elapsed machine cycle by the CPU.
+Typically called once per elapsed machine cycle by the [CPU](#cpu).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -213,13 +176,9 @@ Typically called once per elapsed machine cycle by the CPU.
 
 **Return type:** `uint32_t`
 
-Executes one CPU instruction and advances PPU, timer and APU.
+Executes one [CPU](#cpu) instruction and advances PPU, timer and [APU](#apu).
 
-Elapsed time in T-cycles of the fixed 4.194304 MHz clock. In CGB double-speed mode the CPU runs twice as fast, so an instruction counts for half as much real time: this keeps the video/audio pacing of the caller independent of the CPU speed.
-
-#### Returns
-
-Elapsed time in T-cycles of the fixed 4.194304 MHz clock. In CGB double-speed mode the CPU runs twice as fast, so an instruction counts for half as much real time: this keeps the video/audio pacing of the caller independent of the CPU speed.
+**Returns:** Elapsed time in T-cycles of the fixed 4.194304 MHz clock. In CGB double-speed mode the [CPU](#cpu) runs twice as fast, so an instruction counts for half as much real time: this keeps the video/audio pacing of the caller independent of the [CPU](#cpu) speed.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -227,9 +186,9 @@ Elapsed time in T-cycles of the fixed 4.194304 MHz clock. In CGB double-speed mo
 
 **Return type:** `void`
 
-Switches CPU speed when a STOP is about to execute.
+Switches [CPU](#cpu) speed when a STOP is about to execute.
 
-Called by step(). On a Game Boy Color with KEY1 bit 0 armed, this toggles between normal and double speed.
+Called by [step()](#step). On a Game Boy Color with KEY1 bit 0 armed, this toggles between normal and double speed.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -245,7 +204,7 @@ True when running in Game Boy Color mode.
 
 **Return type:** `bool`
 
-True when the CGB CPU is in double-speed mode.
+True when the CGB [CPU](#cpu) is in double-speed mode.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -253,7 +212,7 @@ True when the CGB CPU is in double-speed mode.
 
 **Return type:** `const std::array< uint16_t, 160 *144 > &`
 
-CGB RGB555 framebuffer (valid when cgbMode() is true).
+CGB RGB555 framebuffer (valid when [cgbMode()](#cgbmode) is true).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -263,7 +222,7 @@ CGB RGB555 framebuffer (valid when cgbMode() is true).
 
 Bytes the program has sent over the serial port (SB/SC).
 
-Every write of 0x81 (start, internal clock) to SC appends SB. Nothing is ever shifted in; test ROMs (e.g. Blargg's) use this to print their result. Capped at 64 KiB and cleared by reset().
+Every write of 0x81 (start, internal clock) to SC appends SB. Nothing is ever shifted in; test ROMs (e.g. Blargg's) use this to print their result. Capped at 64 KiB and cleared by [reset()](#reset).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -303,11 +262,7 @@ Returns the current 160x144 PPU framebuffer (shade per pixel).
 
 Tells whether a new frame has been completed since the last call, and clears the flag.
 
-true if a frame is ready to be displayed.
-
-#### Returns
-
-true if a frame is ready to be displayed.
+**Returns:** `true` if a frame is ready to be displayed.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -317,11 +272,7 @@ true if a frame is ready to be displayed.
 
 Gets the current audio sample.
 
-The current audio sample.
-
-#### Returns
-
-The current audio sample.
+**Returns:** The current audio sample.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -339,10 +290,7 @@ Gets the current stereo audio sample (left/right, each in [-1, 1]).
 
 Set the current state of the bus from a previously saved state.
 
-state
-
-
-State to restore.
+- **state**: State to restore.
 
 #### Parameters
 
@@ -358,11 +306,7 @@ State to restore.
 
 Get the current state of the bus for serialization/debugging.
 
-Current state of the bus.
-
-#### Returns
-
-Current state of the bus.
+**Returns:** Current state of the bus.
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -372,16 +316,13 @@ Current state of the bus.
 
 Starts an OAM DMA transfer (write to 0xFF46).
 
-sourceHigh
-
-
-High byte of the source address; 160 bytes are copied from sourceHigh << 8 into OAM.
+- **sourceHigh**: High byte of the source address; 160 bytes are copied from `sourceHigh << 8` into OAM.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `sourceHigh` | High byte of the source address; 160 bytes are copied from sourceHigh << 8 into OAM. |
+| `sourceHigh` | High byte of the source address; 160 bytes are copied from `sourceHigh << 8` into OAM. |
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -395,7 +336,7 @@ High byte of the source address; 160 bytes are copied from sourceHigh << 8 into 
 
 **Return type:** `void`
 
-Picks DMG or CGB mode from the cartridge header and applies the matching power-on state (CPU registers, banks, DMA, speed).
+Picks DMG or CGB mode from the cartridge header and applies the matching power-on state ([CPU](#cpu) registers, banks, DMA, speed).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -411,7 +352,7 @@ WRAM byte for an offset in 0x0000-0x1FFF (SVBK-banked on CGB).
 
 **Return type:** `void`
 
-Copies one 16-byte HDMA block into VRAM and stalls the CPU.
+Copies one 16-byte HDMA block into VRAM and stalls the [CPU](#cpu).
 
 **Source:** `src/emulators/bus/game_boy_bus/GameBoyBus.hh`
 
@@ -435,11 +376,11 @@ Value read from HDMA5 (0xFF55).
 
 ### `GameBoyInterruptController interrupts`
 
-Interrupt controller (IF at 0xFF0F, IE at 0xFFFF). Public so that the CPU and peripherals can request/query interrupts.
+Interrupt controller (IF at 0xFF0F, IE at 0xFFFF). Public so that the [CPU](#cpu) and peripherals can request/query interrupts.
 
 ### `LR35902 cpu`
 
-Sharp LR35902 CPU.
+Sharp [LR35902](#lr35902) [CPU](#cpu).
 
 ### `GameBoyCartridge cartridge`
 
@@ -517,7 +458,7 @@ HBlank DMA pending.
 
 ### `uint32_t stallCycles_`
 
-M-cycles the CPU is stalled by DMA.
+M-cycles the [CPU](#cpu) is stalled by DMA.
 
 ### `bool dmaActive`
 

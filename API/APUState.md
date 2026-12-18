@@ -2,7 +2,7 @@
 
 **Type:** struct
 
-Complete state of the APU, including all four channels and the global mixing registers.
+Complete state of the [APU](#apu), including all four channels and the global mixing registers.
 
 ## Variables
 

@@ -18,7 +18,7 @@ True if the loaded cartridge keeps its RAM with a battery.
 
 **Return type:** `std::vector< uint8_t >`
 
-Copy of the battery RAM (raw bytes, same layout as a .sav file).
+Copy of the battery RAM (raw bytes, same layout as a `.sav` file).
 
 **Source:** `src/emulators/console/Console.hh`
 
@@ -26,7 +26,7 @@ Copy of the battery RAM (raw bytes, same layout as a .sav file).
 
 **Return type:** `bool`
 
-Restores battery RAM. Call after loadProgram(); the size must match.
+Restores battery RAM. Call after [loadProgram()](#loadprogram); the size must match.
 
 **Source:** `src/emulators/console/Console.hh`
 
@@ -48,22 +48,11 @@ True if the program changed the battery RAM since the last call (that is how a f
 
 Load a program/ROM from memory and reset the machine.
 
-data
+- **data**: Pointer to the ROM bytes.
 
+- **size**: Number of bytes.
 
-Pointer to the ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes. 
-
-
-
-false if the ROM is invalid or too large.
+**Returns:** false if the ROM is invalid or too large.
 
 #### Parameters
 
@@ -71,10 +60,6 @@ false if the ROM is invalid or too large.
 |---|---|
 | `data` | Pointer to the ROM bytes. |
 | `size` | Number of bytes. |
-
-#### Returns
-
-false if the ROM is invalid or too large.
 
 **Source:** `src/emulators/console/Console.hh`
 
@@ -108,18 +93,9 @@ True when the program ended (exit opcode, fatal error...).
 
 Update the state of a key/button.
 
-key
+- **key**: Emulator-specific key index.
 
-
-Emulator-specific key index. 
-
-
-
-
-pressed
-
-
-True when pressed, false when released.
+- **pressed**: True when pressed, false when released.
 
 #### Parameters
 
@@ -150,7 +126,7 @@ Current display height in pixels (may change at runtime).
 
 **Return type:** `const uint8_t *`
 
-RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to stepFrame() / reset() / loadProgram().
+RGBA framebuffer ([width()](#width) * [height()](#height) * 4 bytes). Valid until the next call to [stepFrame()](#stepframe) / [reset()](#reset) / [loadProgram()](#loadprogram).
 
 **Source:** `src/emulators/console/Console.hh`
 
@@ -158,12 +134,9 @@ RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to st
 
 **Return type:** `void`
 
-Set the output sample rate. Call before the first stepFrame().
+Set the output sample rate. Call before the first [stepFrame()](#stepframe).
 
-hz
-
-
-Sample rate in Hz (e.g. 44100 or 48000).
+- **hz**: Sample rate in Hz (e.g. 44100 or 48000).
 
 #### Parameters
 
@@ -177,7 +150,7 @@ Sample rate in Hz (e.g. 44100 or 48000).
 
 **Return type:** `std::size_t`
 
-Number of stereo frames produced by the last stepFrame().
+Number of stereo frames produced by the last [stepFrame()](#stepframe).
 
 **Source:** `src/emulators/console/Console.hh`
 
@@ -185,7 +158,7 @@ Number of stereo frames produced by the last stepFrame().
 
 **Return type:** `const float *`
 
-Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 floats. Valid until the next stepFrame().
+Interleaved stereo samples (L,R,L,R...) in [-1, 1], with [audioFrameCount()](#audioframecount) * 2 floats. Valid until the next [stepFrame()](#stepframe).
 
 **Source:** `src/emulators/console/Console.hh`
 
@@ -195,11 +168,7 @@ Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 f
 
 Save the current state of the emulator to a stream.
 
-A string containing the serialized state.
-
-#### Returns
-
-A string containing the serialized state.
+**Returns:** A string containing the serialized state.
 
 **Source:** `src/emulators/console/Console.hh`
 
@@ -209,24 +178,15 @@ A string containing the serialized state.
 
 Load the state of the emulator from a stream.
 
-json
+- **json**: A string containing the serialized state.
 
-
-A string containing the serialized state. 
-
-
-
-true if the state was successfully loaded, false otherwise.
+**Returns:** true if the state was successfully loaded, false otherwise.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `json` | A string containing the serialized state. |
-
-#### Returns
-
-true if the state was successfully loaded, false otherwise.
 
 **Source:** `src/emulators/console/Console.hh`
 

@@ -2,7 +2,7 @@
 
 **Type:** struct
 
-Serializable APU state.
+Serializable [APU](#apu) state.
 
 ## Variables
 

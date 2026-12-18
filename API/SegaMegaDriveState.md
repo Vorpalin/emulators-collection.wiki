@@ -22,11 +22,11 @@ Serializable state of the whole machine.
 
 ### `int z80Clocks`
 
-Master clocks not yet turned into Z80 cycles.
+Master clocks not yet turned into [Z80](#z80) cycles.
 
 ### `int z80Debt`
 
-Z80 cycles still to run.
+[Z80](#z80) cycles still to run.
 
 ### `int lastLevel`
 

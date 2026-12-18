@@ -6,10 +6,7 @@
 
 ### `PPU2C02(NesCartridge *cartridge)`
 
-cartridge
-
-
-Cartridge providing CHR and mirroring (not owned).
+- **cartridge**: Cartridge providing CHR and mirroring (not owned).
 
 #### Parameters
 
@@ -175,7 +172,7 @@ Find the sprites that appear on the next scanline.
 
 **Return type:** `void`
 
-Fetch one pattern byte of sprite slot slot (dummy tile $FF if unused).
+Fetch one pattern byte of sprite slot `slot` (dummy tile $FF if unused).
 
 **Source:** `src/emulators/ppu/PPU2C02/PPU2C02.hh`
 

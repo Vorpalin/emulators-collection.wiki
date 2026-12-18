@@ -164,11 +164,11 @@ Bit 2: LY == LYC.
 
 ### `uint8_t obp0`
 
-0xFF48 - Sprite palette 0
+0xFF48 - [Sprite](#sprite) palette 0
 
 ### `uint8_t obp1`
 
-0xFF49 - Sprite palette 1
+0xFF49 - [Sprite](#sprite) palette 1
 
 ### `uint8_t wy`
 

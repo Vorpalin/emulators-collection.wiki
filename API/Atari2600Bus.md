@@ -2,7 +2,7 @@
 
 **Type:** class
 
-Concrete Bus implementation for the Atari 2600: decodes CPU addresses to the cartridge, RIOT (MOS6532) or TIA (TIA1A), owns the CPU65 core, and drives per-cycle ticking of the TIA.
+Concrete [Bus](#bus) implementation for the Atari 2600: decodes [CPU](#cpu) addresses to the cartridge, RIOT ([MOS6532](#mos6532)) or TIA ([TIA1A](#tia1a)), owns the [CPU65](#cpu65) core, and drives per-cycle ticking of the TIA.
 
 ## Inheritance
 
@@ -22,10 +22,7 @@ Construct the bus and its owned CPU/cartridge/RIOT/TIA components.
 
 Load a cartridge ROM image.
 
-filename
-
-
-Path to the ROM file to load.
+- **filename**: Path to the ROM file to load.
 
 #### Parameters
 
@@ -41,22 +38,11 @@ Path to the ROM file to load.
 
 Load a cartridge ROM image from memory.
 
-data
+- **data**: Pointer to the ROM bytes.
 
+- **size**: Number of bytes.
 
-Pointer to the ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes. 
-
-
-
-false if the ROM is rejected by the cartridge.
+**Returns:** false if the ROM is rejected by the cartridge.
 
 #### Parameters
 
@@ -65,17 +51,13 @@ false if the ROM is rejected by the cartridge.
 | `data` | Pointer to the ROM bytes. |
 | `size` | Number of bytes. |
 
-#### Returns
-
-false if the ROM is rejected by the cartridge.
-
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
 ### `reset()`
 
 **Return type:** `void`
 
-Reset the CPU and all attached components to their power-up state.
+Reset the [CPU](#cpu) and all attached components to their power-up state.
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
@@ -85,24 +67,15 @@ Reset the CPU and all attached components to their power-up state.
 
 Read a byte from the address decoded to cartridge, RIOT or TIA.
 
-address
+- **address**: Full 16-bit [CPU](#cpu) address.
 
-
-Full 16-bit CPU address. 
-
-
-
-The byte value read.
+**Returns:** The byte value read.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `address` | Full 16-bit CPU address. |
-
-#### Returns
-
-The byte value read.
+| `address` | Full 16-bit [CPU](#cpu) address. |
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
@@ -112,24 +85,15 @@ The byte value read.
 
 Write a byte to the address decoded to cartridge, RIOT or TIA. TIA audio-register writes also invoke the registered audio hook.
 
-address
+- **address**: Full 16-bit [CPU](#cpu) address.
 
-
-Full 16-bit CPU address. 
-
-
-
-
-value
-
-
-Byte value to write.
+- **value**: Byte value to write.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `address` | Full 16-bit CPU address. |
+| `address` | Full 16-bit [CPU](#cpu) address. |
 | `value` | Byte value to write. |
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
@@ -148,11 +112,7 @@ Advance the bus (and the TIA) by one clock cycle.
 
 Access the TIA's current rendered frame buffer.
 
-Pointer to the pixel data (see TIA1A::frame()).
-
-#### Returns
-
-Pointer to the pixel data (see TIA1A::frame()).
+**Returns:** Pointer to the pixel data (see [TIA1A::frame()](#tia1aframe)).
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
@@ -162,11 +122,7 @@ Pointer to the pixel data (see TIA1A::frame()).
 
 Whether the TIA has completed a full frame.
 
-True if a new frame is ready to be displayed.
-
-#### Returns
-
-True if a new frame is ready to be displayed.
+**Returns:** True if a new frame is ready to be displayed.
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
@@ -184,34 +140,13 @@ Clear the TIA's frame-ready flag after the frame is consumed.
 
 Update the RIOT's switch inputs and the TIA's fire-button state.
 
-swcha
+- **swcha**: Value for Port A (SWCHA), e.g. joystick directions.
 
+- **swchb**: Value for Port B (SWCHB), e.g. console switches.
 
-Value for Port A (SWCHA), e.g. joystick directions. 
+- **fire0**: Fire-button state for player 0.
 
-
-
-
-swchb
-
-
-Value for Port B (SWCHB), e.g. console switches. 
-
-
-
-
-fire0
-
-
-Fire-button state for player 0. 
-
-
-
-
-fire1
-
-
-Fire-button state for player 1.
+- **fire1**: Fire-button state for player 1.
 
 #### Parameters
 
@@ -228,12 +163,9 @@ Fire-button state for player 1.
 
 **Return type:** `void`
 
-Register a callback invoked after every write to a TIA audio register (0x15..0x1A), e.g. to feed a TIAAudio instance.
+Register a callback invoked after every write to a TIA audio register (0x15..0x1A), e.g. to feed a [TIAAudio](#tiaaudio) instance.
 
-hook
-
-
-Callback receiving the written address and value.
+- **hook**: Callback receiving the written address and value.
 
 #### Parameters
 
@@ -249,11 +181,7 @@ Callback receiving the written address and value.
 
 Get the current state of the bus for serialization/debugging.
 
-Current state of the bus.
-
-#### Returns
-
-Current state of the bus.
+**Returns:** Current state of the bus.
 
 **Source:** `src/emulators/bus/atari2600_bus/Atari2600Bus.hh`
 
@@ -263,10 +191,7 @@ Current state of the bus.
 
 Set the current state of the bus from a previously saved state.
 
-state
-
-
-State to restore.
+- **state**: State to restore.
 
 #### Parameters
 
@@ -292,7 +217,7 @@ Video generation and CPU-halt (WSYNC) signaling.
 
 ### `CPU65 cpu`
 
-CPU core driving the Atari 2600.
+[CPU](#cpu) core driving the Atari 2600.
 
 ### `std::function< void(uint16_t, uint8_t)> onAudioWrite`
 

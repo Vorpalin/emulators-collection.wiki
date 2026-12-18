@@ -4,7 +4,7 @@
 
 Emulates a CHIP-8 system: 4K memory, 16 general registers, a 64x32 (or 128x64 in high-resolution mode) monochrome display, a simple call stack, timers and a hex keypad.
 
-This class does not depend on SDL: video is exposed as an RGBA framebuffer, audio as float PCM samples, and input is received through setKey().
+This class does not depend on SDL: video is exposed as an RGBA framebuffer, audio as float PCM samples, and input is received through [setKey()](#setkey).
 
 ## Inheritance
 
@@ -14,7 +14,7 @@ This class does not depend on SDL: video is exposed as an RGBA framebuffer, audi
 
 ### `Chip8()`
 
-Construct a Chip8 instance with an empty memory and the font loaded.
+Construct a [Chip8](#chip8) instance with an empty memory and the font loaded.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -28,22 +28,11 @@ Construct a Chip8 instance with an empty memory and the font loaded.
 
 Load a program/ROM from memory and reset the machine.
 
-data
+- **data**: Pointer to the ROM bytes.
 
+- **size**: Number of bytes.
 
-Pointer to the ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes. 
-
-
-
-false if the ROM is invalid or too large.
+**Returns:** false if the ROM is invalid or too large.
 
 #### Parameters
 
@@ -51,10 +40,6 @@ false if the ROM is invalid or too large.
 |---|---|
 | `data` | Pointer to the ROM bytes. |
 | `size` | Number of bytes. |
-
-#### Returns
-
-false if the ROM is invalid or too large.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -88,18 +73,9 @@ True when the program ended (exit opcode, fatal error...).
 
 Update the state of a key/button.
 
-key
+- **key**: Emulator-specific key index.
 
-
-Emulator-specific key index. 
-
-
-
-
-pressed
-
-
-True when pressed, false when released.
+- **pressed**: True when pressed, false when released.
 
 #### Parameters
 
@@ -130,7 +106,7 @@ Current display height in pixels (may change at runtime).
 
 **Return type:** `const uint8_t *`
 
-RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to stepFrame() / reset() / loadProgram().
+RGBA framebuffer ([width()](#width) * [height()](#height) * 4 bytes). Valid until the next call to [stepFrame()](#stepframe) / [reset()](#reset) / [loadProgram()](#loadprogram).
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -138,12 +114,9 @@ RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to st
 
 **Return type:** `void`
 
-Set the output sample rate. Call before the first stepFrame().
+Set the output sample rate. Call before the first [stepFrame()](#stepframe).
 
-hz
-
-
-Sample rate in Hz (e.g. 44100 or 48000).
+- **hz**: Sample rate in Hz (e.g. 44100 or 48000).
 
 #### Parameters
 
@@ -157,7 +130,7 @@ Sample rate in Hz (e.g. 44100 or 48000).
 
 **Return type:** `std::size_t`
 
-Number of stereo frames produced by the last stepFrame().
+Number of stereo frames produced by the last [stepFrame()](#stepframe).
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -165,7 +138,7 @@ Number of stereo frames produced by the last stepFrame().
 
 **Return type:** `const float *`
 
-Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 floats. Valid until the next stepFrame().
+Interleaved stereo samples (L,R,L,R...) in [-1, 1], with [audioFrameCount()](#audioframecount) * 2 floats. Valid until the next [stepFrame()](#stepframe).
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -175,24 +148,15 @@ Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 f
 
 Load the state of the emulator from a stream.
 
-json
+- **json**: A string containing the serialized state.
 
-
-A string containing the serialized state. 
-
-
-
-true if the state was successfully loaded, false otherwise.
+**Returns:** true if the state was successfully loaded, false otherwise.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `json` | A string containing the serialized state. |
-
-#### Returns
-
-true if the state was successfully loaded, false otherwise.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -202,11 +166,7 @@ true if the state was successfully loaded, false otherwise.
 
 Save the current state of the emulator to a stream.
 
-A string containing the serialized state.
-
-#### Returns
-
-A string containing the serialized state.
+**Returns:** A string containing the serialized state.
 
 **Source:** `src/emulators/console/chip8/Chip8.hh`
 
@@ -274,7 +234,7 @@ Fetch, decode, and execute one instruction.
 
 ### `constexpr int kCyclesPerFrame`
 
-CPU instructions executed per 60 Hz frame (~720 instructions/second).
+[CPU](#cpu) instructions executed per 60 Hz frame (~720 instructions/second).
 
 ### `constexpr int kBeepHoldFrames`
 
@@ -290,10 +250,9 @@ anti-click fade
 
 ### `uint8_t memory`
 
-CHIP-8 memory map:
-0x000-0x1FF: interpreter area (font set stored here).
-0x050-0x0A0: built-in font set.
-0x200-0xFFF: program ROM and work RAM.
+CHIP-8 memory map:- 0x000-0x1FF: interpreter area (font set stored here).
+- 0x050-0x0A0: built-in font set.
+- 0x200-0xFFF: program ROM and work RAM.
 
 ### `uint8_t V`
 
@@ -353,7 +312,7 @@ True when SCHIP 128x64 mode is active.
 
 ### `std::vector< uint8_t > rom_`
 
-Copy of the loaded ROM, used by reset().
+Copy of the loaded ROM, used by [reset()](#reset).
 
 ### `std::array< uint8_t, 128 *64 *4 > framebuffer_`
 

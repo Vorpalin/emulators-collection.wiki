@@ -8,12 +8,9 @@ Emulates the Game Boy Timer.
 
 ### `GameBoyTimer(GameBoyInterruptController *interrupts)`
 
-Construct a GameBoyTimer and reset it to its power-up state.
+Construct a [GameBoyTimer](#gameboytimer) and reset it to its power-up state.
 
-interrupts
-
-
-Pointer to the interrupt controller.
+- **interrupts**: Pointer to the interrupt controller.
 
 #### Parameters
 
@@ -39,18 +36,15 @@ Reset the Game Boy Timer to its power-up state.
 
 **Return type:** `void`
 
-Advance the timer by the given number of CPU cycles.
+Advance the timer by the given number of [CPU](#cpu) cycles.
 
-cycles
-
-
-Number of CPU cycles to advance the timer by.
+- **cycles**: Number of [CPU](#cpu) cycles to advance the timer by.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `cycles` | Number of CPU cycles to advance the timer by. |
+| `cycles` | Number of [CPU](#cpu) cycles to advance the timer by. |
 
 **Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
 
@@ -60,24 +54,15 @@ Number of CPU cycles to advance the timer by.
 
 Read from a Game Boy Timer register.
 
-address
+- **address**: The register address to read from.
 
-
-The register address to read from. 
-
-
-
-The value read.
+**Returns:** The value read.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `address` | The register address to read from. |
-
-#### Returns
-
-The value read.
 
 **Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
 
@@ -87,18 +72,9 @@ The value read.
 
 Write to a Game Boy Timer register.
 
-address
+- **address**: The register address to write to.
 
-
-The register address to write to. 
-
-
-
-
-value
-
-
-The value to write.
+- **value**: The value to write.
 
 #### Parameters
 
@@ -115,10 +91,7 @@ The value to write.
 
 Set the state of the Game Boy Timer from a serializable structure.
 
-state
-
-
-The state to set.
+- **state**: The state to set.
 
 #### Parameters
 
@@ -134,11 +107,7 @@ The state to set.
 
 Get the current Game Boy Timer state as a serializable structure.
 
-The current Game Boy Timer state.
-
-#### Returns
-
-The current Game Boy Timer state.
+**Returns:** The current Game Boy Timer state.
 
 **Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
 
@@ -148,11 +117,7 @@ The current Game Boy Timer state.
 
 Read the timer input selected by TAC and the divider.
 
-The selected timer input signal.
-
-#### Returns
-
-The selected timer input signal.
+**Returns:** The selected timer input signal.
 
 **Source:** `src/emulators/timer/game_boy_timer/GameBoyTimer.hh`
 

@@ -2,7 +2,7 @@
 
 **Type:** struct
 
-Serializable state of a Z80 CPU.
+Serializable state of a [Z80](#z80) [CPU](#cpu).
 
 Register arrays use the encoding order B, C, D, E, H, L, F, A (index 6 holds the flags, which is never a register operand).
 

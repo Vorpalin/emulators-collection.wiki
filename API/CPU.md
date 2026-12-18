@@ -12,11 +12,7 @@ Abstract interface for an emulated processor: fetch/decode/execute cycle, reset,
 
 Execute the next instruction.
 
-The number of cycles the executed instruction consumed.
-
-#### Returns
-
-The number of cycles the executed instruction consumed.
+**Returns:** The number of cycles the executed instruction consumed.
 
 **Source:** `src/emulators/cpu/CPU.hh`
 
@@ -24,7 +20,7 @@ The number of cycles the executed instruction consumed.
 
 **Return type:** `void`
 
-Reset the CPU to its initial power-up state.
+Reset the [CPU](#cpu) to its initial power-up state.
 
 **Source:** `src/emulators/cpu/CPU.hh`
 
@@ -34,22 +30,11 @@ Reset the CPU to its initial power-up state.
 
 Read a byte from memory via the bus, accounting for elapsed cycles.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this access.
 
+- **address**: Address to read from.
 
-Running cycle counter, incremented by this access. 
-
-
-
-
-address
-
-
-Address to read from. 
-
-
-
-The byte value at that address.
+**Returns:** The byte value at that address.
 
 #### Parameters
 
@@ -57,10 +42,6 @@ The byte value at that address.
 |---|---|
 | `cycles` | Running cycle counter, incremented by this access. |
 | `address` | Address to read from. |
-
-#### Returns
-
-The byte value at that address.
 
 **Source:** `src/emulators/cpu/CPU.hh`
 
@@ -70,26 +51,11 @@ The byte value at that address.
 
 Write a byte to memory via the bus, accounting for elapsed cycles.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this access.
 
+- **address**: Address to write to.
 
-Running cycle counter, incremented by this access. 
-
-
-
-
-address
-
-
-Address to write to. 
-
-
-
-
-value
-
-
-Byte value to write.
+- **value**: Byte value to write.
 
 #### Parameters
 

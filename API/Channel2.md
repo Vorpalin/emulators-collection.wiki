@@ -30,7 +30,7 @@ NR24 (0xFF19) - Trigger bit, length-enable bit, and upper 3 bits of the 11-bit p
 
 ### `int timer`
 
-Frequency timer, in APU clock ticks, counting down to the next waveform step (duty cycle advance).
+Frequency timer, in [APU](#apu) clock ticks, counting down to the next waveform step (duty cycle advance).
 
 ### `int duty`
 

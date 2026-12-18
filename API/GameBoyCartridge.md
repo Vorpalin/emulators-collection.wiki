@@ -4,7 +4,7 @@
 
 Cartridge with memory bank controller (MBC) emulation.
 
-Holds the ROM image and external RAM, and translates CPU accesses in 0x0000-0x7FFF (ROM) and 0xA000-0xBFFF (external RAM) into accesses to the currently selected banks. Writes to the ROM area are interpreted as MBC register writes (RAM enable, bank select, mode select, RTC latch...).
+Holds the ROM image and external RAM, and translates [CPU](#cpu) accesses in 0x0000-0x7FFF (ROM) and 0xA000-0xBFFF (external RAM) into accesses to the currently selected banks. Writes to the ROM area are interpreted as MBC register writes (RAM enable, bank select, mode select, RTC latch...).
 
 ## Functions
 
@@ -20,10 +20,7 @@ Constructs an empty cartridge (no ROM loaded).
 
 Loads a ROM file and configures the MBC from its header.
 
-filename
-
-
-Path to the ROM file.
+- **filename**: Path to the ROM file.
 
 #### Parameters
 
@@ -39,22 +36,11 @@ Path to the ROM file.
 
 Load a ROM image from memory (no file system needed).
 
-data
+- **data**: Pointer to the ROM bytes.
 
+- **size**: Number of bytes (must at least cover the 0x150-byte header).
 
-Pointer to the ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes (must at least cover the 0x150-byte header). 
-
-
-
-false if the image is too small to be a Game Boy ROM.
+**Returns:** false if the image is too small to be a Game Boy ROM.
 
 #### Parameters
 
@@ -62,10 +48,6 @@ false if the image is too small to be a Game Boy ROM.
 |---|---|
 | `data` | Pointer to the ROM bytes. |
 | `size` | Number of bytes (must at least cover the 0x150-byte header). |
-
-#### Returns
-
-false if the image is too small to be a Game Boy ROM.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
@@ -83,24 +65,15 @@ Resets all MBC registers and banks to their power-on values.
 
 Reads a byte from the cartridge.
 
-address
+- **address**: Raw CPU/bus address (0x0000-0x7FFF for ROM, 0xA000-0xBFFF for external RAM); this class does its own offsetting.
 
-
-Raw CPU/bus address (0x0000-0x7FFF for ROM, 0xA000-0xBFFF for external RAM); this class does its own offsetting. 
-
-
-
-The byte read (0xFF for disabled/absent RAM).
+**Returns:** The byte read (0xFF for disabled/absent RAM).
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `address` | Raw CPU/bus address (0x0000-0x7FFF for ROM, 0xA000-0xBFFF for external RAM); this class does its own offsetting. |
-
-#### Returns
-
-The byte read (0xFF for disabled/absent RAM).
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
@@ -112,19 +85,9 @@ Writes a byte to the cartridge.
 
 Addresses in 0x0000-0x7FFF drive the MBC registers; addresses in 0xA000-0xBFFF write external RAM (or RTC registers on MBC3).
 
+- **address**: Raw CPU/bus address.
 
-address
-
-
-Raw CPU/bus address. 
-
-
-
-
-value
-
-
-Value written.
+- **value**: Value written.
 
 #### Parameters
 
@@ -141,7 +104,7 @@ Value written.
 
 Returns the ROM bank currently mapped at 0x4000-0x7FFF.
 
-Intended for debugging.
+**Note:** Intended for debugging.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
@@ -151,7 +114,7 @@ Intended for debugging.
 
 Returns the external RAM bank currently mapped at 0xA000-0xBFFF.
 
-Intended for debugging.
+**Note:** Intended for debugging.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
@@ -161,11 +124,7 @@ Intended for debugging.
 
 Returns the current state of the cartridge for serialization.
 
-A GameBoyCartridgeState object representing the current state.
-
-#### Returns
-
-A GameBoyCartridgeState object representing the current state.
+**Returns:** A [GameBoyCartridgeState](#gameboycartridgestate) object representing the current state.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
@@ -191,7 +150,7 @@ Battery RAM contents (raw bytes, same layout as a .sav file).
 
 Restores battery RAM. Fails if there is no battery or the size differs.
 
-Does not mark the RAM as modified.
+**Note:** Does not mark the RAM as modified.
 
 **Source:** `src/emulators/cartridge/game_boy_cartridge/GameBoyCartridge.hh`
 
@@ -267,7 +226,7 @@ RTC: seconds, minutes, hours, day-low, day-high.
 
 ### `uint8_t rtcLatchedRegs`
 
-Latched copy of rtcRegs, read by the CPU.
+Latched copy of [rtcRegs](#rtcregs), read by the [CPU](#cpu).
 
 ### `uint8_t rtcLatchState`
 
@@ -295,7 +254,7 @@ Cartridge type includes a battery.
 
 ### `bool ramDirty_`
 
-RAM changed since consumeRamDirty().
+RAM changed since [consumeRamDirty()](#consumeramdirty).
 
 ### `MBCType mbcType`
 

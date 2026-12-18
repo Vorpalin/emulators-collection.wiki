@@ -36,7 +36,7 @@ Halted by STOP until an interrupt.
 
 ### `bool halted`
 
-Double bus fault: CPU stopped for good.
+Double bus fault: [CPU](#cpu) stopped for good.
 
 ### `int irqLevel`
 

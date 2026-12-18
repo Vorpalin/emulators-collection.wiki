@@ -14,7 +14,7 @@ GxROM: one register selecting a 32 KiB PRG bank (bits 4-5) and an 8 KiB CHR bank
 
 **Return type:** `uint8_t`
 
-CPU read in $4020-$FFFF.
+[CPU](#cpu) read in $4020-$FFFF.
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper066.hh`
 
@@ -22,7 +22,7 @@ CPU read in $4020-$FFFF.
 
 **Return type:** `void`
 
-CPU write in $4020-$FFFF.
+[CPU](#cpu) write in $4020-$FFFF.
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper066.hh`
 
@@ -60,7 +60,7 @@ Serialize the mutable state (PRG-RAM, CHR-RAM and bank registers).
 
 **Return type:** `void`
 
-Restore a state produced by SaveState().
+Restore a state produced by [SaveState()](#savestate).
 
 **Source:** `src/emulators/cartridge/nes_cartridge/mapper/Mapper066.hh`
 

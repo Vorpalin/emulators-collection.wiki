@@ -2,35 +2,37 @@
 
 **Type:** class
 
-ROM banking for the 0x0000-0xBFFF region of the Z80 address space.
+ROM banking for the 0x0000-0xBFFF region of the [Z80](#z80) address space.
 
 The address space is split in three 16 KiB slots, each showing one 16 KiB ROM page.
-Sega mapper (almost every game). Registers live at the top of RAM and are written together with it:
 
-Address   
-Effect    
+**Sega mapper** (almost every game). Registers live at the top of RAM and are written together with it:
 
+Address
 
-0xFFFC   
-bit 3: map cartridge RAM into slot 2, bit 2: RAM bank 0/1    
+Effect
 
+0xFFFC
 
-0xFFFD   
-page shown in slot 0 (the first 1 KiB always shows page 0)    
+bit 3: map cartridge RAM into slot 2, bit 2: RAM bank 0/1
 
+0xFFFD
 
-0xFFFE   
-page shown in slot 1    
+page shown in slot 0 (the first 1 KiB always shows page 0)
 
+0xFFFE
 
-0xFFFF   
-page shown in slot 2   
+page shown in slot 1
 
+0xFFFF
 
+page shown in slot 2
 
-Codemasters mapper (detected from the ROM header checksum at 0x7FE0): the page of slot 0, 1 and 2 is selected by writing to 0x0000, 0x4000 and 0x8000. The extra RAM of "Cosmic Spacehead" is not emulated.
+**Codemasters mapper** (detected from the ROM header checksum at 0x7FE0): the page of slot 0, 1 and 2 is selected by writing to 0x0000, 0x4000 and 0x8000. The extra RAM of "Cosmic Spacehead" is not emulated.
+
 ROMs with a 512-byte copier header are accepted; the header is dropped. Page numbers wrap around the actual ROM size.
-The cartridge always exposes 32 KiB of RAM through the battery API, since the ROM format does not say whether a game saves; a front-end only has to persist it when consumeRamDirty() reports a change.
+
+The cartridge always exposes 32 KiB of RAM through the battery API, since the ROM format does not say whether a game saves; a front-end only has to persist it when [consumeRamDirty()](#consumeramdirty) reports a change.
 
 ## Functions
 
@@ -72,11 +74,7 @@ True if the game changed RAM since the last call.
 
 Loads a ROM image from memory and resets the mapper.
 
-false (see error()) if the image is empty or too large (> 4 MiB).
-
-#### Returns
-
-false (see error()) if the image is empty or too large (> 4 MiB).
+**Returns:** false (see [error()](#error)) if the image is empty or too large (> 4 MiB).
 
 **Source:** `src/emulators/cartridge/sega_cartridge/SegaCartridge.hh`
 

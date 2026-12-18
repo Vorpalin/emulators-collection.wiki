@@ -50,7 +50,7 @@ Background colour RAM.
 
 ### `std::array< uint8_t, 64 > objPalette`
 
-Sprite colour RAM.
+[Sprite](#sprite) colour RAM.
 
 ### `std::array< uint16_t, SCREEN_WIDTH *SCREEN_HEIGHT > colorFramebuffer`
 

@@ -4,28 +4,26 @@
 
 WebAssembly bridge exposing the emulator core to JavaScript.
 
-EmulatorWrapper provides the interface between the C++ emulator implementations and the web frontend through Emscripten bindings.
-It is responsible for:
-Instantiating the requested emulator.
-Loading ROM data received from JavaScript.
-Forwarding input, reset and frame execution requests.
-Exposing the video framebuffer to JavaScript.
-Exposing generated audio samples to JavaScript.
-Configuring the audio sample rate.
+[EmulatorWrapper](#emulatorwrapper) provides the interface between the C++ emulator implementations and the web frontend through Emscripten bindings.
 
+It is responsible for:- Instantiating the requested emulator.
+- Loading ROM data received from JavaScript.
+- Forwarding input, reset and frame execution requests.
+- Exposing the video framebuffer to JavaScript.
+- Exposing generated audio samples to JavaScript.
+- Configuring the audio sample rate.
 
 The underlying emulator is owned through a std::unique_ptr and can be replaced when loading a different console type.
-Supported emulator types are:
-"chip8": CHIP-8.
-"atari2600": Atari 2600.
-"gameboy": Game Boy.
-"nes": Nintendo Entertainment System.
-"mastersystem": Sega Master System.
-"gamegear": Sega Game Gear.
-"megadrive": Sega Mega Drive / Genesis.
 
+Supported emulator types are:- `"chip8"`: CHIP-8.
+- `"atari2600"`: Atari 2600.
+- `"gameboy"`: Game Boy.
+- `"nes"`: Nintendo Entertainment System.
+- `"mastersystem"`: Sega Master System.
+- `"gamegear"`: Sega Game Gear.
+- `"megadrive"`: Sega Mega Drive / Genesis.
 
-The pointers returned by framebufferPtr() and audioPtr() are addresses in the WebAssembly linear memory. They must be interpreted by the JavaScript side using the appropriate typed array.
+**Note:** The pointers returned by [framebufferPtr()](#framebufferptr) and [audioPtr()](#audioptr) are addresses in the WebAssembly linear memory. They must be interpreted by the JavaScript side using the appropriate typed array.
 
 ## Functions
 
@@ -35,42 +33,21 @@ The pointers returned by framebufferPtr() and audioPtr() are addresses in the We
 
 Creates and loads an emulator from a JavaScript ROM buffer.
 
-The emulator implementation is selected from type. The ROM data contained in rom is copied to a C++ byte vector before being passed to the emulator.
-If an audio sample rate has previously been configured with setSampleRate(), it is applied to the newly created emulator.
-The new emulator only replaces the current one once the ROM has been accepted. If loading fails, the previously loaded emulator (if any) is left untouched, so a rejected ROM can never leave a half-initialised machine behind that stepFrame() would then run.
+The emulator implementation is selected from `type`. The ROM data contained in `rom` is copied to a C++ byte vector before being passed to the emulator.
 
+If an audio sample rate has previously been configured with [setSampleRate()](#setsamplerate), it is applied to the newly created emulator.
 
-type
+The new emulator only replaces the current one once the ROM has been accepted. If loading fails, the previously loaded emulator (if any) is left untouched, so a rejected ROM can never leave a half-initialised machine behind that [stepFrame()](#stepframe) would then run.
 
+- **type**: Emulator type to instantiate.
 
-Emulator type to instantiate. 
+- **rom**: JavaScript array containing the ROM binary data.
 
+**Returns:** true if the emulator type is supported and the ROM was loaded successfully, false otherwise.
 
+- **false**: If `type` does not correspond to a supported emulator.
 
-
-rom
-
-
-JavaScript array containing the ROM binary data.
-
-
-
-true if the emulator type is supported and the ROM was loaded successfully, false otherwise.
-
-
-
-false
-
-
-If type does not correspond to a supported emulator. 
-
-
-
-
-false
-
-
-If the selected emulator fails to load the ROM.
+- **false**: If the selected emulator fails to load the ROM.
 
 #### Parameters
 
@@ -78,10 +55,6 @@ If the selected emulator fails to load the ROM.
 |---|---|
 | `type` | Emulator type to instantiate. |
 | `rom` | JavaScript array containing the ROM binary data. |
-
-#### Returns
-
-true if the emulator type is supported and the ROM was loaded successfully, false otherwise.
 
 **Source:** `src/wasm/bindings.cc`
 
@@ -93,11 +66,7 @@ Configures the audio sample rate.
 
 The configured sample rate is stored so that it can also be applied to emulators loaded after this call.
 
-
-hz
-
-
-Audio sample rate in Hertz.
+- **hz**: Audio sample rate in Hertz.
 
 #### Parameters
 
@@ -133,18 +102,9 @@ Does nothing if no emulator has been loaded.
 
 Updates the state of an emulator input.
 
-key
+- **key**: Key identifier understood by the currently loaded emulator.
 
-
-Key identifier understood by the currently loaded emulator. 
-
-
-
-
-pressed
-
-
-true if the key is pressed, false if it is released.
+- **pressed**: true if the key is pressed, false if it is released.
 
 #### Parameters
 
@@ -162,11 +122,8 @@ true if the key is pressed, false if it is released.
 Checks whether the current emulator has halted.
 
 An unloaded emulator is considered halted.
-true if no emulator is loaded or if the current emulator is halted, false otherwise.
 
-#### Returns
-
-true if no emulator is loaded or if the current emulator is halted, false otherwise.
+**Returns:** true if no emulator is loaded or if the current emulator is halted, false otherwise.
 
 **Source:** `src/wasm/bindings.cc`
 
@@ -176,11 +133,7 @@ true if no emulator is loaded or if the current emulator is halted, false otherw
 
 Returns the width of the current framebuffer.
 
-Framebuffer width in pixels, or 0 if no emulator is loaded.
-
-#### Returns
-
-Framebuffer width in pixels, or 0 if no emulator is loaded.
+**Returns:** Framebuffer width in pixels, or 0 if no emulator is loaded.
 
 **Source:** `src/wasm/bindings.cc`
 
@@ -190,11 +143,7 @@ Framebuffer width in pixels, or 0 if no emulator is loaded.
 
 Returns the height of the current framebuffer.
 
-Framebuffer height in pixels, or 0 if no emulator is loaded.
-
-#### Returns
-
-Framebuffer height in pixels, or 0 if no emulator is loaded.
+**Returns:** Framebuffer height in pixels, or 0 if no emulator is loaded.
 
 **Source:** `src/wasm/bindings.cc`
 
@@ -205,13 +154,10 @@ Framebuffer height in pixels, or 0 if no emulator is loaded.
 Returns the address of the current video framebuffer.
 
 The returned value is a byte address in WebAssembly linear memory. JavaScript can use this address to create a typed array view over the framebuffer.
-WebAssembly memory address of the framebuffer, or 0 if no emulator is loaded.
 
-The returned address is only valid while the underlying framebuffer remains allocated at that location.
+**Returns:** WebAssembly memory address of the framebuffer, or 0 if no emulator is loaded.
 
-#### Returns
-
-WebAssembly memory address of the framebuffer, or 0 if no emulator is loaded.
+**Warning:** The returned address is only valid while the underlying framebuffer remains allocated at that location.
 
 **Source:** `src/wasm/bindings.cc`
 
@@ -221,11 +167,7 @@ WebAssembly memory address of the framebuffer, or 0 if no emulator is loaded.
 
 Returns the number of audio frames currently available.
 
-Number of audio frames, or 0 if no emulator is loaded.
-
-#### Returns
-
-Number of audio frames, or 0 if no emulator is loaded.
+**Returns:** Number of audio frames, or 0 if no emulator is loaded.
 
 **Source:** `src/wasm/bindings.cc`
 
@@ -236,13 +178,10 @@ Number of audio frames, or 0 if no emulator is loaded.
 Returns the address of the generated audio samples.
 
 The returned value is a byte address in WebAssembly linear memory. JavaScript can use this address to access the generated audio samples.
-WebAssembly memory address of the audio buffer, or 0 if no emulator is loaded.
 
-The returned address is only valid while the underlying audio buffer remains allocated at that location.
+**Returns:** WebAssembly memory address of the audio buffer, or 0 if no emulator is loaded.
 
-#### Returns
-
-WebAssembly memory address of the audio buffer, or 0 if no emulator is loaded.
+**Warning:** The returned address is only valid while the underlying audio buffer remains allocated at that location.
 
 **Source:** `src/wasm/bindings.cc`
 
@@ -282,12 +221,9 @@ The returned array owns its data (it does not alias WebAssembly memory), so it s
 
 **Return type:** `bool`
 
-Restores battery RAM previously returned by saveRam().
+Restores battery RAM previously returned by [saveRam()](#saveram).
 
-false
-
-
-If there is no battery or the size does not match.
+- **false**: If there is no battery or the size does not match.
 
 **Source:** `src/wasm/bindings.cc`
 

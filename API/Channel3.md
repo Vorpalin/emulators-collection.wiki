@@ -34,7 +34,7 @@ NR34 (0xFF1E) - Trigger bit, length-enable bit, and upper 3 bits of the 11-bit p
 
 ### `int timer`
 
-Frequency timer, in APU clock ticks, counting down to the next wave sample advance.
+Frequency timer, in [APU](#apu) clock ticks, counting down to the next wave sample advance.
 
 ### `int length`
 

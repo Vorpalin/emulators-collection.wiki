@@ -40,7 +40,7 @@ Game Gear stereo mask.
 
 ### `int cycleRemainder`
 
-CPU cycles not yet ticked (0-15).
+[CPU](#cpu) cycles not yet ticked (0-15).
 
 ### `double phase`
 

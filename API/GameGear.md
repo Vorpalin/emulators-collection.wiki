@@ -2,9 +2,9 @@
 
 **Type:** class
 
-A MasterSystem running in Game Gear mode: 160x144 viewport cut out of the 256x192 VDP picture, 12-bit palette, Start button on port 0 and the PSG stereo register.
+A [MasterSystem](#mastersystem) running in Game Gear mode: 160x144 viewport cut out of the 256x192 VDP picture, 12-bit palette, Start button on port 0 and the PSG stereo register.
 
-Same key layout as MasterSystem; Start is the real Start button.
+Same key layout as [MasterSystem](#mastersystem); Start is the real Start button.
 
 ## Inheritance
 

@@ -2,7 +2,7 @@
 
 **Type:** class
 
-Emulates a MOS 6502-compatible CPU: registers, status flags, addressing modes, and the full documented + illegal instruction set, driven via a Bus for all memory access.
+Emulates a MOS 6502-compatible [CPU](#cpu): registers, status flags, addressing modes, and the full documented + illegal instruction set, driven via a [Bus](#bus) for all memory access.
 
 ## Inheritance
 
@@ -16,18 +16,9 @@ Emulates a MOS 6502-compatible CPU: registers, status flags, addressing modes, a
 
 ISC/ISB: increment memory then SBC.
 
-addr
+- **addr**: Effective address of the memory operand.
 
-
-Effective address of the memory operand. 
-
-
-
-
-cycles
-
-
-Running cycle counter, incremented by this access.
+- **cycles**: Running cycle counter, incremented by this access.
 
 #### Parameters
 
@@ -44,18 +35,9 @@ Running cycle counter, incremented by this access.
 
 SLO: shift memory left then OR into the accumulator.
 
-addr
+- **addr**: Effective address of the memory operand.
 
-
-Effective address of the memory operand. 
-
-
-
-
-cycles
-
-
-Running cycle counter, incremented by this access.
+- **cycles**: Running cycle counter, incremented by this access.
 
 #### Parameters
 
@@ -72,18 +54,9 @@ Running cycle counter, incremented by this access.
 
 RLA: rotate memory left then AND into the accumulator.
 
-addr
+- **addr**: Effective address of the memory operand.
 
-
-Effective address of the memory operand. 
-
-
-
-
-cycles
-
-
-Running cycle counter, incremented by this access.
+- **cycles**: Running cycle counter, incremented by this access.
 
 #### Parameters
 
@@ -100,18 +73,9 @@ Running cycle counter, incremented by this access.
 
 SRE: shift memory right then EOR into the accumulator.
 
-addr
+- **addr**: Effective address of the memory operand.
 
-
-Effective address of the memory operand. 
-
-
-
-
-cycles
-
-
-Running cycle counter, incremented by this access.
+- **cycles**: Running cycle counter, incremented by this access.
 
 #### Parameters
 
@@ -128,18 +92,9 @@ Running cycle counter, incremented by this access.
 
 RRA: rotate memory right then ADC into the accumulator.
 
-addr
+- **addr**: Effective address of the memory operand.
 
-
-Effective address of the memory operand. 
-
-
-
-
-cycles
-
-
-Running cycle counter, incremented by this access.
+- **cycles**: Running cycle counter, incremented by this access.
 
 #### Parameters
 
@@ -156,18 +111,9 @@ Running cycle counter, incremented by this access.
 
 AHX/SHA: store (A & X & high-byte-of-address+1) to memory.
 
-addr
+- **addr**: High-order byte source for the unstable high-address AND.
 
-
-High-order byte source for the unstable high-address AND. 
-
-
-
-
-high
-
-
-High byte of the effective address, used in the AND.
+- **high**: High byte of the effective address, used in the AND.
 
 #### Parameters
 
@@ -184,10 +130,7 @@ High byte of the effective address, used in the AND.
 
 SHY: store (Y & high-byte-of-address+1) to memory.
 
-addr
-
-
-Effective address to write to.
+- **addr**: Effective address to write to.
 
 #### Parameters
 
@@ -203,10 +146,7 @@ Effective address to write to.
 
 SHX: store (X & high-byte-of-address+1) to memory.
 
-addr
-
-
-Effective address to write to.
+- **addr**: Effective address to write to.
 
 #### Parameters
 
@@ -222,10 +162,7 @@ Effective address to write to.
 
 TAS/SHS: transfer (A & X) to SP, then store (SP & high-byte+1).
 
-addr
-
-
-Effective address to write to.
+- **addr**: Effective address to write to.
 
 #### Parameters
 
@@ -241,10 +178,7 @@ Effective address to write to.
 
 XAA/ANE: unstable AND of A, X and an immediate value.
 
-value
-
-
-Immediate operand.
+- **value**: Immediate operand.
 
 #### Parameters
 
@@ -260,18 +194,9 @@ Immediate operand.
 
 DCP: decrement memory then compare with the accumulator.
 
-addr
+- **addr**: Effective address of the memory operand.
 
-
-Effective address of the memory operand. 
-
-
-
-
-cycles
-
-
-Running cycle counter, incremented by this access.
+- **cycles**: Running cycle counter, incremented by this access.
 
 #### Parameters
 
@@ -288,10 +213,7 @@ Running cycle counter, incremented by this access.
 
 ALR/ASR: AND accumulator with immediate, then LSR the result.
 
-value
-
-
-Immediate operand.
+- **value**: Immediate operand.
 
 #### Parameters
 
@@ -307,10 +229,7 @@ Immediate operand.
 
 ARR: AND accumulator with immediate, then ROR with special flags.
 
-value
-
-
-Immediate operand.
+- **value**: Immediate operand.
 
 #### Parameters
 
@@ -326,10 +245,7 @@ Immediate operand.
 
 AXS/SBX: AND A with X, subtract immediate, store in X.
 
-value
-
-
-Immediate operand.
+- **value**: Immediate operand.
 
 #### Parameters
 
@@ -345,18 +261,9 @@ Immediate operand.
 
 LAS/LAR: AND memory with SP, load result into A, X and SP.
 
-addr
+- **addr**: Effective address of the memory operand.
 
-
-Effective address of the memory operand. 
-
-
-
-
-cycles
-
-
-Running cycle counter, incremented by this access.
+- **cycles**: Running cycle counter, incremented by this access.
 
 #### Parameters
 
@@ -373,10 +280,7 @@ Running cycle counter, incremented by this access.
 
 ANC: AND accumulator with immediate, copy bit 7 into carry.
 
-value
-
-
-Immediate operand.
+- **value**: Immediate operand.
 
 #### Parameters
 
@@ -388,18 +292,15 @@ Immediate operand.
 
 ### `CPU65(Bus *bus)`
 
-Construct the CPU bound to a system bus.
+Construct the [CPU](#cpu) bound to a system bus.
 
-bus
-
-
-Bus used for all memory reads/writes. Not owned.
+- **bus**: [Bus](#bus) used for all memory reads/writes. Not owned.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `bus` | Bus used for all memory reads/writes. Not owned. |
+| `bus` | [Bus](#bus) used for all memory reads/writes. Not owned. |
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -407,7 +308,7 @@ Bus used for all memory reads/writes. Not owned.
 
 **Return type:** `void`
 
-Reset the CPU per the CPU interface (delegates to resetCPU()).
+Reset the [CPU](#cpu) per the [CPU](#cpu) interface (delegates to [resetCPU()](#resetcpu)).
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -425,11 +326,7 @@ Reset registers, flags and the program counter (read from the reset vector) to t
 
 Fetch, decode and execute the next instruction.
 
-Number of CPU cycles consumed by the instruction.
-
-#### Returns
-
-Number of CPU cycles consumed by the instruction.
+**Returns:** Number of [CPU](#cpu) cycles consumed by the instruction.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -439,22 +336,11 @@ Number of CPU cycles consumed by the instruction.
 
 Read a byte from memory via the bus, accounting for cycles.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this access.
 
+- **address**: Address to read from.
 
-Running cycle counter, incremented by this access. 
-
-
-
-
-address
-
-
-Address to read from. 
-
-
-
-The byte value at that address.
+**Returns:** The byte value at that address.
 
 #### Parameters
 
@@ -462,10 +348,6 @@ The byte value at that address.
 |---|---|
 | `cycles` | Running cycle counter, incremented by this access. |
 | `address` | Address to read from. |
-
-#### Returns
-
-The byte value at that address.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -475,26 +357,11 @@ The byte value at that address.
 
 Write a byte to memory via the bus, accounting for cycles.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this access.
 
+- **address**: Address to write to.
 
-Running cycle counter, incremented by this access. 
-
-
-
-
-address
-
-
-Address to write to. 
-
-
-
-
-value
-
-
-Byte value to write.
+- **value**: Byte value to write.
 
 #### Parameters
 
@@ -512,18 +379,9 @@ Byte value to write.
 
 Write a byte to memory via the bus without cycle accounting.
 
-address
+- **address**: Address to write to.
 
-
-Address to write to. 
-
-
-
-
-value
-
-
-Byte value to write.
+- **value**: Byte value to write.
 
 #### Parameters
 
@@ -540,12 +398,7 @@ Byte value to write.
 
 Enable or disable BCD arithmetic when the D flag is set.
 
-The NES CPU (Ricoh 2A03) has no decimal mode: SED/CLD still toggle the flag but ADC/SBC always work in binary. Enabled by default (Atari 2600, MOS 6507). 
-
-enabled
-
-
-True to honour the D flag, false to ignore it.
+The NES [CPU](#cpu) (Ricoh 2A03) has no decimal mode: SED/CLD still toggle the flag but ADC/SBC always work in binary. Enabled by default (Atari 2600, MOS 6507). - **enabled**: True to honour the D flag, false to ignore it.
 
 #### Parameters
 
@@ -561,11 +414,7 @@ True to honour the D flag, false to ignore it.
 
 Service a non-maskable interrupt (vector $FFFA).
 
-Cycles consumed (7).
-
-#### Returns
-
-Cycles consumed (7).
+**Returns:** Cycles consumed (7).
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -575,14 +424,9 @@ Cycles consumed (7).
 
 Service a maskable interrupt (vector $FFFE) if the I flag is clear.
 
-ignoreMask
+- **ignoreMask**: Take the interrupt even if I is set (for callers that emulate the one-instruction polling delay of CLI/SEI/PLP).
 
-
-Take the interrupt even if I is set (for callers that emulate the one-instruction polling delay of CLI/SEI/PLP). 
-
-
-
-Cycles consumed (7), or 0 if the interrupt is masked.
+**Returns:** Cycles consumed (7), or 0 if the interrupt is masked.
 
 #### Parameters
 
@@ -590,22 +434,15 @@ Cycles consumed (7), or 0 if the interrupt is masked.
 |---|---|
 | `ignoreMask` | Take the interrupt even if I is set (for callers that emulate the one-instruction polling delay of CLI/SEI/PLP). |
 
-#### Returns
-
-Cycles consumed (7), or 0 if the interrupt is masked.
-
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
 ### `setState(const CPU65State &state)`
 
 **Return type:** `void`
 
-Set the current CPU state from a serializable structure.
+Set the current [CPU](#cpu) state from a serializable structure.
 
-state
-
-
-The state to restore.
+- **state**: The state to restore.
 
 #### Parameters
 
@@ -619,13 +456,9 @@ The state to restore.
 
 **Return type:** `CPU65State`
 
-Get the current CPU state as a serializable structure.
+Get the current [CPU](#cpu) state as a serializable structure.
 
-The current CPU state.
-
-#### Returns
-
-The current CPU state.
+**Returns:** The current [CPU](#cpu) state.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -635,24 +468,15 @@ The current CPU state.
 
 Push PC and status, set I and jump through an interrupt vector.
 
-vector
+- **vector**: Address of the 16-bit vector ($FFFA NMI, $FFFE IRQ).
 
-
-Address of the 16-bit vector ($FFFA NMI, $FFFE IRQ). 
-
-
-
-Cycles consumed.
+**Returns:** Cycles consumed.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `vector` | Address of the 16-bit vector ($FFFA NMI, $FFFE IRQ). |
-
-#### Returns
-
-Cycles consumed.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -662,18 +486,9 @@ Cycles consumed.
 
 Compute a zero-page,X address, wrapping within the zero page.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this addressing mode.
 
-
-Running cycle counter, incremented by this addressing mode. 
-
-
-
-
-address
-
-
-In/out: base zero-page address, updated to the indexed address.
+- **address**: In/out: base zero-page address, updated to the indexed address.
 
 #### Parameters
 
@@ -690,18 +505,9 @@ In/out: base zero-page address, updated to the indexed address.
 
 Compute a zero-page,Y address, wrapping within the zero page.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this addressing mode.
 
-
-Running cycle counter, incremented by this addressing mode. 
-
-
-
-
-address
-
-
-In/out: base zero-page address, updated to the indexed address.
+- **address**: In/out: base zero-page address, updated to the indexed address.
 
 #### Parameters
 
@@ -718,24 +524,15 @@ In/out: base zero-page address, updated to the indexed address.
 
 Fetch the byte at PC and advance PC by one.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this fetch.
 
-
-Running cycle counter, incremented by this fetch. 
-
-
-
-The fetched byte.
+**Returns:** The fetched byte.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `cycles` | Running cycle counter, incremented by this fetch. |
-
-#### Returns
-
-The fetched byte.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -745,24 +542,15 @@ The fetched byte.
 
 Fetch a little-endian 16-bit word at PC and advance PC by two.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this fetch.
 
-
-Running cycle counter, incremented by this fetch. 
-
-
-
-The fetched 16-bit value.
+**Returns:** The fetched 16-bit value.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `cycles` | Running cycle counter, incremented by this fetch. |
-
-#### Returns
-
-The fetched 16-bit value.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -780,18 +568,9 @@ Update Z/N flags after an LDA.
 
 Update C/V/Z/N flags after an ADC.
 
-value
+- **value**: Operand added to the accumulator.
 
-
-Operand added to the accumulator. 
-
-
-
-
-result
-
-
-Full-width result of the addition, before truncation.
+- **result**: Full-width result of the addition, before truncation.
 
 #### Parameters
 
@@ -816,10 +595,7 @@ Update Z/N flags after an AND.
 
 Update C/Z/N flags after an ASL.
 
-cycles
-
-
-Running cycle counter (unused for flag computation, kept for symmetry).
+- **cycles**: Running cycle counter (unused for flag computation, kept for symmetry).
 
 #### Parameters
 
@@ -835,10 +611,7 @@ Running cycle counter (unused for flag computation, kept for symmetry).
 
 Update Z/V/N flags after a BIT test.
 
-value
-
-
-Memory operand tested against the accumulator.
+- **value**: Memory operand tested against the accumulator.
 
 #### Parameters
 
@@ -854,10 +627,7 @@ Memory operand tested against the accumulator.
 
 Update C/Z/N flags after a CMP.
 
-value
-
-
-Memory operand compared against the accumulator.
+- **value**: Memory operand compared against the accumulator.
 
 #### Parameters
 
@@ -873,10 +643,7 @@ Memory operand compared against the accumulator.
 
 Update C/Z/N flags after a CPX.
 
-value
-
-
-Memory operand compared against X.
+- **value**: Memory operand compared against X.
 
 #### Parameters
 
@@ -892,10 +659,7 @@ Memory operand compared against X.
 
 Update C/Z/N flags after a CPY.
 
-value
-
-
-Memory operand compared against Y.
+- **value**: Memory operand compared against Y.
 
 #### Parameters
 
@@ -911,10 +675,7 @@ Memory operand compared against Y.
 
 Update Z/N flags after a DEC.
 
-value
-
-
-Decremented memory value.
+- **value**: Decremented memory value.
 
 #### Parameters
 
@@ -954,10 +715,7 @@ Update Z/N flags after an EOR.
 
 Update Z/N flags after an INC.
 
-value
-
-
-Incremented memory value.
+- **value**: Incremented memory value.
 
 #### Parameters
 
@@ -1005,10 +763,7 @@ Update Z/N flags after an LDY.
 
 Update C/Z/N flags after an LSR.
 
-cycles
-
-
-Running cycle counter (kept for symmetry with aslSetFlags).
+- **cycles**: Running cycle counter (kept for symmetry with aslSetFlags).
 
 #### Parameters
 
@@ -1040,10 +795,7 @@ Update Z/N flags after a PLA.
 
 Restore processor status flags after a PLP.
 
-value
-
-
-Status byte pulled from the stack.
+- **value**: Status byte pulled from the stack.
 
 #### Parameters
 
@@ -1059,10 +811,7 @@ Status byte pulled from the stack.
 
 Update C/Z/N flags after a ROL.
 
-cycles
-
-
-Running cycle counter (kept for symmetry).
+- **cycles**: Running cycle counter (kept for symmetry).
 
 #### Parameters
 
@@ -1078,10 +827,7 @@ Running cycle counter (kept for symmetry).
 
 Update C/Z/N flags after a ROR.
 
-cycles
-
-
-Running cycle counter (kept for symmetry).
+- **cycles**: Running cycle counter (kept for symmetry).
 
 #### Parameters
 
@@ -1097,10 +843,7 @@ Running cycle counter (kept for symmetry).
 
 Restore flags and PC after an RTI.
 
-cycles
-
-
-Running cycle counter, incremented by the stack pulls.
+- **cycles**: Running cycle counter, incremented by the stack pulls.
 
 #### Parameters
 
@@ -1116,26 +859,11 @@ Running cycle counter, incremented by the stack pulls.
 
 Update C/V/Z/N flags after an SBC.
 
-oldA
+- **oldA**: Accumulator value before the subtraction.
 
+- **value**: Operand subtracted from the accumulator.
 
-Accumulator value before the subtraction. 
-
-
-
-
-value
-
-
-Operand subtracted from the accumulator. 
-
-
-
-
-result
-
-
-Full-width result of the subtraction, before truncation.
+- **result**: Full-width result of the subtraction, before truncation.
 
 #### Parameters
 
@@ -1193,18 +921,9 @@ Update Z/N flags after a TYA.
 
 Push a byte onto the stack and decrement SP.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this access.
 
-
-Running cycle counter, incremented by this access. 
-
-
-
-
-v
-
-
-Byte value to push.
+- **v**: Byte value to push.
 
 #### Parameters
 
@@ -1221,24 +940,15 @@ Byte value to push.
 
 Increment SP and pull a byte from the stack.
 
-cycles
+- **cycles**: Running cycle counter, incremented by this access.
 
-
-Running cycle counter, incremented by this access. 
-
-
-
-The pulled byte.
+**Returns:** The pulled byte.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `cycles` | Running cycle counter, incremented by this access. |
-
-#### Returns
-
-The pulled byte.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -1248,24 +958,15 @@ The pulled byte.
 
 Arithmetic shift left, updating carry from the vacated bit.
 
-v
+- **v**: Value to shift.
 
-
-Value to shift. 
-
-
-
-Shifted value.
+**Returns:** Shifted value.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `v` | Value to shift. |
-
-#### Returns
-
-Shifted value.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -1275,24 +976,15 @@ Shifted value.
 
 Logical shift right, updating carry from the vacated bit.
 
-v
+- **v**: Value to shift.
 
-
-Value to shift. 
-
-
-
-Shifted value.
+**Returns:** Shifted value.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `v` | Value to shift. |
-
-#### Returns
-
-Shifted value.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -1302,24 +994,15 @@ Shifted value.
 
 Rotate left through carry.
 
-v
+- **v**: Value to rotate.
 
-
-Value to rotate. 
-
-
-
-Rotated value.
+**Returns:** Rotated value.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `v` | Value to rotate. |
-
-#### Returns
-
-Rotated value.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -1329,24 +1012,15 @@ Rotated value.
 
 Rotate right through carry.
 
-v
+- **v**: Value to rotate.
 
-
-Value to rotate. 
-
-
-
-Rotated value.
+**Returns:** Rotated value.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `v` | Value to rotate. |
-
-#### Returns
-
-Rotated value.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -1356,10 +1030,7 @@ Rotated value.
 
 Add with carry into the accumulator, updating flags.
 
-v
-
-
-Operand to add.
+- **v**: Operand to add.
 
 #### Parameters
 
@@ -1375,10 +1046,7 @@ Operand to add.
 
 Subtract with carry (borrow) from the accumulator, updating flags.
 
-v
-
-
-Operand to subtract.
+- **v**: Operand to subtract.
 
 #### Parameters
 
@@ -1394,30 +1062,13 @@ Operand to subtract.
 
 Resolve an absolute,X or absolute,Y indexed address, adding the extra page-crossing cycle when the access is a read.
 
-cycles
+- **cycles**: Running cycle counter, incremented as needed.
 
+- **idx**: Index register value (X or Y) to add to the base address.
 
-Running cycle counter, incremented as needed. 
+- **write**: True if this address is for a write (no penalty-cycle skip).
 
-
-
-
-idx
-
-
-Index register value (X or Y) to add to the base address. 
-
-
-
-
-write
-
-
-True if this address is for a write (no penalty-cycle skip). 
-
-
-
-The resolved effective address.
+**Returns:** The resolved effective address.
 
 #### Parameters
 
@@ -1427,30 +1078,17 @@ The resolved effective address.
 | `idx` | Index register value (X or Y) to add to the base address. |
 | `write` | True if this address is for a write (no penalty-cycle skip). |
 
-#### Returns
-
-The resolved effective address.
-
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
 ### `branch(uint32_t &cycles, bool cond)`
 
 **Return type:** `void`
 
-Perform a relative branch if cond is true, consuming extra cycles when the branch is taken and/or crosses a page.
+Perform a relative branch if `cond` is true, consuming extra cycles when the branch is taken and/or crosses a page.
 
-cycles
+- **cycles**: Running cycle counter, incremented as needed.
 
-
-Running cycle counter, incremented as needed. 
-
-
-
-
-cond
-
-
-Condition controlling whether the branch is taken.
+- **cond**: Condition controlling whether the branch is taken.
 
 #### Parameters
 
@@ -1467,24 +1105,15 @@ Condition controlling whether the branch is taken.
 
 Build the processor status byte from the individual flags.
 
-breakFlag
+- **breakFlag**: Value to encode in the Break bit (differs for BRK/PHP vs IRQ).
 
-
-Value to encode in the Break bit (differs for BRK/PHP vs IRQ). 
-
-
-
-The packed status byte.
+**Returns:** The packed status byte.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `breakFlag` | Value to encode in the Break bit (differs for BRK/PHP vs IRQ). |
-
-#### Returns
-
-The packed status byte.
 
 **Source:** `src/emulators/cpu/CPU65/CPU65.hh`
 
@@ -1544,7 +1173,7 @@ Negative Flag.
 
 ### `bool halted`
 
-True if the CPU has hit a KIL/JAM instruction.
+True if the [CPU](#cpu) has hit a KIL/JAM instruction.
 
 ### `bool decimalEnabled`
 

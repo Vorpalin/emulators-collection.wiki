@@ -34,7 +34,7 @@ Set the output sample rate (mono samples are produced at this rate).
 
 **Return type:** `void`
 
-Advance the APU by cpuCycles CPU cycles.
+Advance the [APU](#apu) by `cpuCycles` [CPU](#cpu) cycles.
 
 **Source:** `src/emulators/audio/nes_apu/NesAPU.hh`
 
@@ -64,7 +64,7 @@ Write $4000-$4013, $4015 or $4017.
 
 **Return type:** `const std::vector< float > &`
 
-Mono samples produced since the last clearSamples().
+Mono samples produced since the last [clearSamples()](#clearsamples).
 
 **Source:** `src/emulators/audio/nes_apu/NesAPU.hh`
 

@@ -4,7 +4,7 @@
 
 Scanline-rendered PPU: VRAM, OAM, LCD registers and rendering.
 
-Each scanline lasts 456 dots and goes through OAM scan, drawing and HBlank; lines 144-153 are VBlank. CPU access restrictions are enforced for VRAM, OAM and CGB palette RAM. The PPU renders each scanline (background, window, sprites) into a 160x144 framebuffer, and notifies the rest of the system through callbacks (frame ready, VBlank and STAT interrupts).
+Each scanline lasts 456 dots and goes through OAM scan, drawing and HBlank; lines 144-153 are VBlank. [CPU](#cpu) access restrictions are enforced for VRAM, OAM and CGB palette RAM. The PPU renders each scanline (background, window, sprites) into a 160x144 framebuffer, and notifies the rest of the system through callbacks (frame ready, VBlank and STAT interrupts).
 
 ## Functions
 
@@ -76,10 +76,7 @@ Resets registers, memories, framebuffer and timing.
 
 Advances the PPU state machine.
 
-cycles
-
-
-Number of dots (PPU clock cycles) elapsed.
+- **cycles**: Number of dots (PPU clock cycles) elapsed.
 
 #### Parameters
 
@@ -95,24 +92,15 @@ Number of dots (PPU clock cycles) elapsed.
 
 Reads from the PPU-owned address space (VRAM, OAM, registers).
 
-address
+- **address**: [Bus](#bus) address.
 
-
-Bus address. 
-
-
-
-Byte read.
+**Returns:** Byte read.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `address` | Bus address. |
-
-#### Returns
-
-Byte read.
+| `address` | [Bus](#bus) address. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -122,24 +110,15 @@ Byte read.
 
 Writes to the PPU-owned address space (VRAM, OAM, registers).
 
-address
+- **address**: [Bus](#bus) address.
 
-
-Bus address. 
-
-
-
-
-value
-
-
-Byte to write.
+- **value**: Byte to write.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `address` | Bus address. |
+| `address` | [Bus](#bus) address. |
 | `value` | Byte to write. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
@@ -150,16 +129,13 @@ Byte to write.
 
 Reads VRAM.
 
-addr
-
-
-Bus address in 0x8000-0x9FFF.
+- **addr**: [Bus](#bus) address in 0x8000-0x9FFF.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `addr` | Bus address in 0x8000-0x9FFF. |
+| `addr` | [Bus](#bus) address in 0x8000-0x9FFF. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -169,24 +145,15 @@ Bus address in 0x8000-0x9FFF.
 
 Writes VRAM.
 
-addr
+- **addr**: [Bus](#bus) address in 0x8000-0x9FFF.
 
-
-Bus address in 0x8000-0x9FFF.
-
-
-
-
-value
-
-
-Byte to write.
+- **value**: Byte to write.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `addr` | Bus address in 0x8000-0x9FFF. |
+| `addr` | [Bus](#bus) address in 0x8000-0x9FFF. |
 | `value` | Byte to write. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
@@ -197,16 +164,13 @@ Byte to write.
 
 Reads OAM.
 
-addr
-
-
-Bus address in 0xFE00-0xFE9F.
+- **addr**: [Bus](#bus) address in 0xFE00-0xFE9F.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `addr` | Bus address in 0xFE00-0xFE9F. |
+| `addr` | [Bus](#bus) address in 0xFE00-0xFE9F. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -216,24 +180,15 @@ Bus address in 0xFE00-0xFE9F.
 
 Writes OAM.
 
-addr
+- **addr**: [Bus](#bus) address in 0xFE00-0xFE9F.
 
-
-Bus address in 0xFE00-0xFE9F.
-
-
-
-
-value
-
-
-Byte to write.
+- **value**: Byte to write.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `addr` | Bus address in 0xFE00-0xFE9F. |
+| `addr` | [Bus](#bus) address in 0xFE00-0xFE9F. |
 | `value` | Byte to write. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
@@ -260,16 +215,13 @@ Writes OAM as a DMA master, bypassing CPU/PPU access locks.
 
 Reads a PPU register.
 
-addr
-
-
-Bus address in 0xFF40-0xFF4B.
+- **addr**: [Bus](#bus) address in 0xFF40-0xFF4B.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `addr` | Bus address in 0xFF40-0xFF4B. |
+| `addr` | [Bus](#bus) address in 0xFF40-0xFF4B. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -279,24 +231,15 @@ Bus address in 0xFF40-0xFF4B.
 
 Writes a PPU register.
 
-addr
+- **addr**: [Bus](#bus) address in 0xFF40-0xFF4B.
 
-
-Bus address in 0xFF40-0xFF4B. 
-
-
-
-
-value
-
-
-Byte to write.
+- **value**: Byte to write.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
-| `addr` | Bus address in 0xFF40-0xFF4B. |
+| `addr` | [Bus](#bus) address in 0xFF40-0xFF4B. |
 | `value` | Byte to write. |
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
@@ -307,11 +250,7 @@ Byte to write.
 
 Returns the current framebuffer.
 
-160x144 array, one byte per pixel (palette-resolved shade).
-
-#### Returns
-
-160x144 array, one byte per pixel (palette-resolved shade).
+**Returns:** 160x144 array, one byte per pixel (palette-resolved shade).
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -321,10 +260,7 @@ Returns the current framebuffer.
 
 Registers a callback invoked when a full frame has been rendered.
 
-callback
-
-
-Function to call at the start of VBlank.
+- **callback**: Function to call at the start of VBlank.
 
 #### Parameters
 
@@ -356,7 +292,7 @@ Read-only access to the PPU registers.
 
 Enables or disables Game Boy Color rendering.
 
-In CGB mode the PPU exposes VRAM bank 1, the colour palette RAM (BCPS/BCPD/OCPS/OCPD), OPRI, and renders into colorFramebuffer(). When disabled the PPU behaves exactly like a DMG.
+In CGB mode the PPU exposes VRAM bank 1, the colour palette RAM (BCPS/BCPD/OCPS/OCPD), OPRI, and renders into [colorFramebuffer()](#colorframebuffer). When disabled the PPU behaves exactly like a DMG.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -374,7 +310,7 @@ True when rendering in Game Boy Color mode.
 
 CGB output: one RGB555 value (0bBBBBBGGGGGRRRRR) per pixel.
 
-Only meaningful when cgbMode() is true.
+**Note:** Only meaningful when [cgbMode()](#cgbmode) is true.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -384,10 +320,7 @@ Only meaningful when cgbMode() is true.
 
 Sets the PPU state from a serializable structure.
 
-state
-
-
-The state to set.
+- **state**: The state to set.
 
 #### Parameters
 
@@ -403,11 +336,7 @@ The state to set.
 
 Gets the current PPU state as a serializable structure.
 
-The current PPU state.
-
-#### Returns
-
-The current PPU state.
+**Returns:** The current PPU state.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -415,7 +344,7 @@ The current PPU state.
 
 **Return type:** `bool`
 
-Whether CPU accesses to VRAM are currently permitted.
+Whether [CPU](#cpu) accesses to VRAM are currently permitted.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -423,7 +352,7 @@ Whether CPU accesses to VRAM are currently permitted.
 
 **Return type:** `bool`
 
-Whether CPU accesses to OAM are currently permitted.
+Whether [CPU](#cpu) accesses to OAM are currently permitted.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -431,7 +360,7 @@ Whether CPU accesses to OAM are currently permitted.
 
 **Return type:** `bool`
 
-Whether CPU accesses to CGB palette RAM are currently permitted.
+Whether [CPU](#cpu) accesses to CGB palette RAM are currently permitted.
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -457,10 +386,7 @@ Renders the current scanline (BG, window, then sprites).
 
 Renders the background for one line.
 
-line
-
-
-Scanline (0-143).
+- **line**: Scanline (0-143).
 
 #### Parameters
 
@@ -476,10 +402,7 @@ Scanline (0-143).
 
 Renders the window layer for one line.
 
-line
-
-
-Scanline (0-143).
+- **line**: Scanline (0-143).
 
 #### Parameters
 
@@ -495,10 +418,7 @@ Scanline (0-143).
 
 Renders visible sprites for one line.
 
-line
-
-
-Scanline (0-143).
+- **line**: Scanline (0-143).
 
 #### Parameters
 
@@ -530,22 +450,11 @@ Updates the combined STAT interrupt signal and requests only its rising edge.
 
 Maps a 2-bit color index through a palette register.
 
-paletteReg
+- **paletteReg**: BGP, OBP0 or OBP1 value.
 
+- **colorIndex**: Color index (0-3).
 
-BGP, OBP0 or OBP1 value. 
-
-
-
-
-colorIndex
-
-
-Color index (0-3). 
-
-
-
-Resulting shade (0-3).
+**Returns:** Resulting shade (0-3).
 
 #### Parameters
 
@@ -553,10 +462,6 @@ Resulting shade (0-3).
 |---|---|
 | `paletteReg` | BGP, OBP0 or OBP1 value. |
 | `colorIndex` | Color index (0-3). |
-
-#### Returns
-
-Resulting shade (0-3).
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -566,30 +471,13 @@ Resulting shade (0-3).
 
 Decodes one pixel of a tile.
 
-tileDataAddr
+- **tileDataAddr**: VRAM address of the tile's first byte.
 
+- **tileX**: Pixel column within the tile (0-7).
 
-VRAM address of the tile's first byte. 
+- **tileY**: Pixel row within the tile (0-7).
 
-
-
-
-tileX
-
-
-Pixel column within the tile (0-7). 
-
-
-
-
-tileY
-
-
-Pixel row within the tile (0-7). 
-
-
-
-2-bit color index (0-3).
+**Returns:** 2-bit color index (0-3).
 
 #### Parameters
 
@@ -598,10 +486,6 @@ Pixel row within the tile (0-7).
 | `tileDataAddr` | VRAM address of the tile's first byte. |
 | `tileX` | Pixel column within the tile (0-7). |
 | `tileY` | Pixel row within the tile (0-7). |
-
-#### Returns
-
-2-bit color index (0-3).
 
 **Source:** `src/emulators/ppu/game_boy_ppu/GameBoyPPU.hh`
 
@@ -617,7 +501,7 @@ Video RAM (0x8000-0x9FFF).
 
 ### `std::array< uint8_t, 0xA0 > oam`
 
-Sprite attribute table (0xFE00-0xFE9F).
+[Sprite](#sprite) attribute table (0xFE00-0xFE9F).
 
 ### `std::array< uint8_t, SCREEN_WIDTH *SCREEN_HEIGHT > framebuffer_`
 
@@ -629,7 +513,7 @@ Dot counter within the current line (0-455).
 
 ### `int windowLineCounter_`
 
-Internal window line counter: advances only on lines where the window is really drawn, and restarts every frame. It is NOT simply LY - WY: a game that parks the window off-screen (WX >= 167) or toggles it mid-frame resumes from where the window left off.
+Internal window line counter: advances only on lines where the window is really drawn, and restarts every frame. It is NOT simply `LY - WY`: a game that parks the window off-screen (WX >= 167) or toggles it mid-frame resumes from where the window left off.
 
 ### `bool cgbMode_`
 

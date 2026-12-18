@@ -2,37 +2,42 @@
 
 **Type:** class
 
-Console front-end around MasterSystemBus: frame stepping, RGBA output, stereo audio, battery RAM and save states.
+[Console](#console) front-end around [MasterSystemBus](#mastersystembus): frame stepping, RGBA output, stereo audio, battery RAM and save states.
 
 Key indices (same layout as the Game Boy and NES so front-ends can share their mappings): 0 Right, 1 Left, 2 Up, 3 Down, 4 A, 5 B, 6 Select, 7 Start.
 
-Key   
-Master System   
-Game Gear    
+Key
 
+Master System
 
-A   
-Button 1   
-Button 1    
+Game Gear
 
+A
 
-B   
-Button 2   
-Button 2    
+Button 1
 
+Button 1
 
-Start   
-Pause (NMI)   
-Start    
+B
 
+Button 2
 
-Select   
-unused   
-unused   
+Button 2
 
+Start
 
+Pause (NMI)
 
-Only controller 1 is exposed through setKey().
+Start
+
+Select
+
+unused
+
+unused
+
+Only controller 1 is exposed through [setKey()](#setkey).
+
 The picture size follows the VDP: 256x192 (256x224 / 256x240 when a game selects the taller modes) on the Master System, 160x144 on the Game Gear. Timing is NTSC (60 Hz) unless setPAL(true) is called.
 
 ## Inheritance
@@ -55,22 +60,11 @@ The picture size follows the VDP: 256x192 (256x224 / 256x240 when a game selects
 
 Load a program/ROM from memory and reset the machine.
 
-data
+- **data**: Pointer to the ROM bytes.
 
+- **size**: Number of bytes.
 
-Pointer to the ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes. 
-
-
-
-false if the ROM is invalid or too large.
+**Returns:** false if the ROM is invalid or too large.
 
 #### Parameters
 
@@ -78,10 +72,6 @@ false if the ROM is invalid or too large.
 |---|---|
 | `data` | Pointer to the ROM bytes. |
 | `size` | Number of bytes. |
-
-#### Returns
-
-false if the ROM is invalid or too large.
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -115,18 +105,9 @@ True when the program ended (exit opcode, fatal error...).
 
 Update the state of a key/button.
 
-key
+- **key**: Emulator-specific key index.
 
-
-Emulator-specific key index. 
-
-
-
-
-pressed
-
-
-True when pressed, false when released.
+- **pressed**: True when pressed, false when released.
 
 #### Parameters
 
@@ -157,7 +138,7 @@ Current display height in pixels (may change at runtime).
 
 **Return type:** `const uint8_t *`
 
-RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to stepFrame() / reset() / loadProgram().
+RGBA framebuffer ([width()](#width) * [height()](#height) * 4 bytes). Valid until the next call to [stepFrame()](#stepframe) / [reset()](#reset) / [loadProgram()](#loadprogram).
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -165,12 +146,9 @@ RGBA framebuffer (width() * height() * 4 bytes). Valid until the next call to st
 
 **Return type:** `void`
 
-Set the output sample rate. Call before the first stepFrame().
+Set the output sample rate. Call before the first [stepFrame()](#stepframe).
 
-hz
-
-
-Sample rate in Hz (e.g. 44100 or 48000).
+- **hz**: Sample rate in Hz (e.g. 44100 or 48000).
 
 #### Parameters
 
@@ -184,7 +162,7 @@ Sample rate in Hz (e.g. 44100 or 48000).
 
 **Return type:** `std::size_t`
 
-Number of stereo frames produced by the last stepFrame().
+Number of stereo frames produced by the last [stepFrame()](#stepframe).
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -192,7 +170,7 @@ Number of stereo frames produced by the last stepFrame().
 
 **Return type:** `const float *`
 
-Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 floats. Valid until the next stepFrame().
+Interleaved stereo samples (L,R,L,R...) in [-1, 1], with [audioFrameCount()](#audioframecount) * 2 floats. Valid until the next [stepFrame()](#stepframe).
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -202,11 +180,7 @@ Interleaved stereo samples (L,R,L,R...) in [-1, 1], with audioFrameCount() * 2 f
 
 Save the current state of the emulator to a stream.
 
-A string containing the serialized state.
-
-#### Returns
-
-A string containing the serialized state.
+**Returns:** A string containing the serialized state.
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -216,24 +190,15 @@ A string containing the serialized state.
 
 Load the state of the emulator from a stream.
 
-json
+- **json**: A string containing the serialized state.
 
-
-A string containing the serialized state. 
-
-
-
-true if the state was successfully loaded, false otherwise.
+**Returns:** true if the state was successfully loaded, false otherwise.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `json` | A string containing the serialized state. |
-
-#### Returns
-
-true if the state was successfully loaded, false otherwise.
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -249,7 +214,7 @@ True if the loaded cartridge keeps its RAM with a battery.
 
 **Return type:** `std::vector< uint8_t >`
 
-Copy of the battery RAM (raw bytes, same layout as a .sav file).
+Copy of the battery RAM (raw bytes, same layout as a `.sav` file).
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -257,7 +222,7 @@ Copy of the battery RAM (raw bytes, same layout as a .sav file).
 
 **Return type:** `bool`
 
-Restores battery RAM. Call after loadProgram(); the size must match.
+Restores battery RAM. Call after [loadProgram()](#loadprogram); the size must match.
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -281,7 +246,7 @@ Selects 50 Hz (PAL) or 60 Hz (NTSC) timing.
 
 **Return type:** `const std::string &`
 
-Reason of the last failed loadProgram().
+Reason of the last failed [loadProgram()](#loadprogram).
 
 **Source:** `src/emulators/console/master_system/MasterSystem.hh`
 
@@ -305,7 +270,7 @@ Reason of the last failed loadProgram().
 
 ### `std::array< uint8_t, kMaxWidth *kMaxHeight *4 > framebuffer_`
 
-RGBA, laid out with the current width() as the row pitch.
+RGBA, laid out with the *current* [width()](#width) as the row pitch.
 
 ### `std::vector< float > audio_`
 

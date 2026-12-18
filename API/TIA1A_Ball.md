@@ -2,7 +2,7 @@
 
 **Type:** struct
 
-Ball sprite state.
+[Ball](#ball) sprite state.
 
 ## Variables
 

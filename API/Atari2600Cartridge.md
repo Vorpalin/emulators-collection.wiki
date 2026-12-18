@@ -2,7 +2,7 @@
 
 **Type:** class
 
-Holds a loaded ROM image and services CPU reads/writes into the cartridge address space, including bank-switching writes.
+Holds a loaded ROM image and services [CPU](#cpu) reads/writes into the cartridge address space, including bank-switching writes.
 
 ## Functions
 
@@ -18,10 +18,7 @@ Construct an empty cartridge (no ROM loaded).
 
 Load a ROM image from disk into memory.
 
-filename
-
-
-Path to the ROM file to load.
+- **filename**: Path to the ROM file to load.
 
 #### Parameters
 
@@ -37,22 +34,11 @@ Path to the ROM file to load.
 
 Load a ROM image from memory (no file system needed).
 
-data
+- **data**: Pointer to the ROM bytes.
 
+- **size**: Number of bytes (2K, 4K or 8K images are supported).
 
-Pointer to the ROM bytes. 
-
-
-
-
-size
-
-
-Number of bytes (2K, 4K or 8K images are supported). 
-
-
-
-false if the image is empty or larger than 8K (unsupported bank-switching scheme); the previous ROM is then kept.
+**Returns:** false if the image is empty or larger than 8K (unsupported bank-switching scheme); the previous ROM is then kept.
 
 #### Parameters
 
@@ -60,10 +46,6 @@ false if the image is empty or larger than 8K (unsupported bank-switching scheme
 |---|---|
 | `data` | Pointer to the ROM bytes. |
 | `size` | Number of bytes (2K, 4K or 8K images are supported). |
-
-#### Returns
-
-false if the image is empty or larger than 8K (unsupported bank-switching scheme); the previous ROM is then kept.
 
 **Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
@@ -81,24 +63,15 @@ Reset cartridge state (e.g. current bank) to its default.
 
 Read a byte from the cartridge, honoring the current bank.
 
-address
+- **address**: Address within the cartridge address space.
 
-
-Address within the cartridge address space. 
-
-
-
-The byte value at that address.
+**Returns:** The byte value at that address.
 
 #### Parameters
 
 | Name | Description |
 |---|---|
 | `address` | Address within the cartridge address space. |
-
-#### Returns
-
-The byte value at that address.
 
 **Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 
@@ -108,18 +81,9 @@ The byte value at that address.
 
 Write to the cartridge address space; used to trigger bank switching on cartridges that support it.
 
-address
+- **address**: Address within the cartridge address space.
 
-
-Address within the cartridge address space. 
-
-
-
-
-value
-
-
-Byte value written (may be ignored, depending on the bank-switching scheme).
+- **value**: Byte value written (may be ignored, depending on the bank-switching scheme).
 
 #### Parameters
 
@@ -136,10 +100,7 @@ Byte value written (may be ignored, depending on the bank-switching scheme).
 
 Set the current state of the cartridge for deserialization.
 
-state
-
-
-The state to set the cartridge to.
+- **state**: The state to set the cartridge to.
 
 #### Parameters
 
@@ -155,11 +116,7 @@ The state to set the cartridge to.
 
 Get the current state of the cartridge for serialization.
 
-The current state of the cartridge.
-
-#### Returns
-
-The current state of the cartridge.
+**Returns:** The current state of the cartridge.
 
 **Source:** `src/emulators/cartridge/atari2600_cartridge/Atari2600Cartridge.hh`
 

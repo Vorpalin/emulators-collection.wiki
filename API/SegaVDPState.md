@@ -64,7 +64,7 @@ Current scanline.
 
 ### `int lineCycles`
 
-CPU cycles elapsed in the line.
+[CPU](#cpu) cycles elapsed in the line.
 
 ### `int hintCounter`
 

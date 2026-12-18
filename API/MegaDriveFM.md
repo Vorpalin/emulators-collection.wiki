@@ -2,7 +2,7 @@
 
 **Type:** class
 
-FM sound chip (YM2612) as seen by the buses.
+FM sound chip ([YM2612](#ym2612)) as seen by the buses.
 
 ## Functions
 

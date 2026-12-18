@@ -2,9 +2,9 @@
 
 **Type:** struct
 
-Serializable state of an LR35902 CPU.
+Serializable state of an [LR35902](#lr35902) [CPU](#cpu).
 
-This structure holds the state of the CPU for the purpose of saving and loading the CPU's state.
+This structure holds the state of the [CPU](#cpu) for the purpose of saving and loading the [CPU](#cpu)'s state.
 
 ## Variables
 

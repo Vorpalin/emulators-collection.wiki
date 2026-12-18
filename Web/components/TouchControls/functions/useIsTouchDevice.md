@@ -2,7 +2,7 @@
 
 > **useIsTouchDevice**(): `boolean`
 
-Defined in: [components/TouchControls.tsx:40](https://github.com/Vorpalin/emulators-collection/blob/62ac977ac85bcf3f65de182c408d4e629b05b70c/web/src/components/TouchControls.tsx#L40)
+Defined in: [components/TouchControls.tsx:40](https://github.com/Vorpalin/emulators-collection/blob/658735d19c0f2e15538ad9c3e4f3ef2f4b9a0a75/web/src/components/TouchControls.tsx#L40)
 
 Custom hook to determine if the current device is a touch device.
 

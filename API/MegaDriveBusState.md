@@ -2,7 +2,7 @@
 
 **Type:** struct
 
-Serializable state of the bus (RAM, Z80 arbitration, pad latches).
+Serializable state of the bus (RAM, [Z80](#z80) arbitration, pad latches).
 
 ## Variables
 
@@ -12,19 +12,19 @@ Serializable state of the bus (RAM, Z80 arbitration, pad latches).
 
 ### `std::array< uint8_t, 0x2000 > zram`
 
-Z80 sound RAM.
+[Z80](#z80) sound RAM.
 
 ### `uint16_t z80Bank`
 
-Bits 23-15 of the Z80 window.
+Bits 23-15 of the [Z80](#z80) window.
 
 ### `bool busRequested`
 
-68000 holds the Z80 bus.
+68000 holds the [Z80](#z80) bus.
 
 ### `bool z80Reset`
 
-Z80 /RESET asserted.
+[Z80](#z80) /RESET asserted.
 
 ### `std::array< uint8_t, 3 > padData`
 

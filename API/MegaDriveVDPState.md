@@ -80,11 +80,11 @@ Master clocks of DMA still running.
 
 ### `int z80IrqClocks`
 
-Master clocks the Z80 /INT stays.
+Master clocks the [Z80](#z80) /INT stays.
 
 ### `uint32_t dmaStallClocks`
 
-CPU stall owed to the last DMA.
+[CPU](#cpu) stall owed to the last DMA.
 
 ### `bool pal`
 
