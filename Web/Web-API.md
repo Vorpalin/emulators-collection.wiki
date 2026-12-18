@@ -10,6 +10,7 @@
 - [components/GameCard](components/GameCard/Web-API.md)
 - [components/LanguageSwitcher](components/LanguageSwitcher/Web-API.md)
 - [components/Layout](components/Layout/Web-API.md)
+- [components/RetroGhostMascot](components/RetroGhostMascot/Web-API.md)
 - [components/TouchControls](components/TouchControls/Web-API.md)
 - [components/UpdatePrompt](components/UpdatePrompt/Web-API.md)
 - [emulator/emulators-wasm](emulator/emulators-wasm/Web-API.md)

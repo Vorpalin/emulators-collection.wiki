@@ -2,7 +2,7 @@
 
 > **useProfile**(): `object`
 
-Defined in: [hooks/useProfile.ts:13](https://github.com/Vorpalin/emulators-collection/blob/658735d19c0f2e15538ad9c3e4f3ef2f4b9a0a75/web/src/hooks/useProfile.ts#L13)
+Defined in: [hooks/useProfile.ts:13](https://github.com/Vorpalin/emulators-collection/blob/35d99e6399e485defb8e7227cd31e5a928086082/web/src/hooks/useProfile.ts#L13)
 
 A custom React hook for managing the user's profile information.
 It fetches the username of the currently authenticated user from the Supabase database.

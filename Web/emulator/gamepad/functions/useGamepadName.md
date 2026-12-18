@@ -2,7 +2,7 @@
 
 > **useGamepadName**(): `string` \| `null`
 
-Defined in: [emulator/gamepad.ts:7](https://github.com/Vorpalin/emulators-collection/blob/658735d19c0f2e15538ad9c3e4f3ef2f4b9a0a75/web/src/emulator/gamepad.ts#L7)
+Defined in: [emulator/gamepad.ts:7](https://github.com/Vorpalin/emulators-collection/blob/35d99e6399e485defb8e7227cd31e5a928086082/web/src/emulator/gamepad.ts#L7)
 
 Returns the first connected controller name, or null when none is connected.
 
