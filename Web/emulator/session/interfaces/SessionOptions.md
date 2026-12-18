@@ -1,6 +1,6 @@
 # Interface: SessionOptions
 
-Defined in: [emulator/session.ts:59](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/emulator/session.ts#L59)
+Defined in: [emulator/session.ts:57](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/emulator/session.ts#L57)
 
 Options for creating an emulator session.
 
@@ -26,7 +26,7 @@ volume The initial volume level (0 to 100).
 
 > **bindings**: `Record`\<`string`, [`KeyBinding`](../../../types/type-aliases/KeyBinding.md)\>
 
-Defined in: [emulator/session.ts:71](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/emulator/session.ts#L71)
+Defined in: [emulator/session.ts:69](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/emulator/session.ts#L69)
 
 A record mapping action IDs to keyboard key codes.
 
@@ -36,7 +36,7 @@ A record mapping action IDs to keyboard key codes.
 
 > **canvas**: `HTMLCanvasElement`
 
-Defined in: [emulator/session.ts:63](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/emulator/session.ts#L63)
+Defined in: [emulator/session.ts:61](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/emulator/session.ts#L61)
 
 The HTML canvas element where the emulator will render its output.
 
@@ -46,7 +46,7 @@ The HTML canvas element where the emulator will render its output.
 
 > `optional` **onBatterySave?**: (`data`) => `void`
 
-Defined in: [emulator/session.ts:80](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/emulator/session.ts#L80)
+Defined in: [emulator/session.ts:78](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/emulator/session.ts#L78)
 
 Called with the cartridge's battery RAM (a `.sav` image) after the game has
 saved. Only used by cartridges that have a battery.
@@ -67,7 +67,7 @@ saved. Only used by cartridges that have a battery.
 
 > **system**: [`SystemDef`](../../systems/interfaces/SystemDef.md)
 
-Defined in: [emulator/session.ts:67](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/emulator/session.ts#L67)
+Defined in: [emulator/session.ts:65](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/emulator/session.ts#L65)
 
 The system definition for the emulator (e.g., Game Boy, Atari 2600).
 
@@ -77,6 +77,6 @@ The system definition for the emulator (e.g., Game Boy, Atari 2600).
 
 > **volume**: `number`
 
-Defined in: [emulator/session.ts:75](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/emulator/session.ts#L75)
+Defined in: [emulator/session.ts:73](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/emulator/session.ts#L73)
 
 The initial volume level (0 to 100).

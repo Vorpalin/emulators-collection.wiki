@@ -2,7 +2,7 @@
 
 > **setErrorTranslator**(`next`): `void`
 
-Defined in: [lib/errors.ts:22](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/lib/errors.ts#L22)
+Defined in: [lib/errors.ts:22](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/errors.ts#L22)
 
 Registers the function used to translate error messages. Called by `I18nProvider` each time
 the displayed language changes.

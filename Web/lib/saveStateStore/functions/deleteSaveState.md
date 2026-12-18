@@ -2,7 +2,7 @@
 
 > **deleteSaveState**(`gameId`, `slotId`): `Promise`\<`void`\>
 
-Defined in: [lib/saveStateStore.ts:96](https://github.com/Vorpalin/emulators-collection/blob/ebb5c1e1c6ce8db8911f624614c5570e45252f34/web/src/lib/saveStateStore.ts#L96)
+Defined in: [lib/saveStateStore.ts:96](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L96)
 
 Deletes a local save-state slot.
 
