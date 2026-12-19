@@ -2,11 +2,13 @@
 
 > **default**(`__namedParameters`): `Element`
 
-Defined in: [components/RetroGhostMascot.tsx:21](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/components/RetroGhostMascot.tsx#L21)
+Defined in: [components/RetroGhostMascot.tsx:25](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/components/RetroGhostMascot.tsx#L25)
 
-A small ghost-shaped retro robot mascot.
-The hero/companion variants play longer, story-like animation scenes;
-the logo remains compact and keeps its subtle legacy motion.
+Digital Spirit mascot.
+
+The approved master SVG is the single source of truth for the character's
+silhouette, proportions, palette, and default expression. Motion is kept
+on the surrounding HTML layer so the SVG remains reusable and crisp.
 
 ## Parameters
 
@@ -15,6 +17,14 @@ the logo remains compact and keeps its subtle legacy motion.
 #### animated?
 
 `boolean` = `...`
+
+#### expression?
+
+`MascotExpression` = `'happy'`
+
+#### pose?
+
+`MascotPose` = `'neutral'`
 
 #### variant?
 

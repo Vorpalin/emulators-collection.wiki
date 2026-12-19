@@ -1,6 +1,6 @@
 # Interface: SaveStateRecord
 
-Defined in: [lib/saveStateStore.ts:5](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L5)
+Defined in: [lib/saveStateStore.ts:5](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/saveStateStore.ts#L5)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [lib/saveStateStore.ts:5](https://github.com/Vorpalin/emulators-coll
 
 > **createdAt**: `number`
 
-Defined in: [lib/saveStateStore.ts:10](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L10)
+Defined in: [lib/saveStateStore.ts:10](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/saveStateStore.ts#L10)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [lib/saveStateStore.ts:10](https://github.com/Vorpalin/emulators-col
 
 > **data**: `string`
 
-Defined in: [lib/saveStateStore.ts:9](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L9)
+Defined in: [lib/saveStateStore.ts:9](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/saveStateStore.ts#L9)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [lib/saveStateStore.ts:9](https://github.com/Vorpalin/emulators-coll
 
 > **gameId**: `string`
 
-Defined in: [lib/saveStateStore.ts:6](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L6)
+Defined in: [lib/saveStateStore.ts:6](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/saveStateStore.ts#L6)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [lib/saveStateStore.ts:6](https://github.com/Vorpalin/emulators-coll
 
 > **name**: `string`
 
-Defined in: [lib/saveStateStore.ts:8](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L8)
+Defined in: [lib/saveStateStore.ts:8](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/saveStateStore.ts#L8)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [lib/saveStateStore.ts:8](https://github.com/Vorpalin/emulators-coll
 
 > **slotId**: `string`
 
-Defined in: [lib/saveStateStore.ts:7](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L7)
+Defined in: [lib/saveStateStore.ts:7](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/saveStateStore.ts#L7)
 
 ***
 
@@ -48,4 +48,4 @@ Defined in: [lib/saveStateStore.ts:7](https://github.com/Vorpalin/emulators-coll
 
 > **updatedAt**: `number`
 
-Defined in: [lib/saveStateStore.ts:11](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/saveStateStore.ts#L11)
+Defined in: [lib/saveStateStore.ts:11](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/saveStateStore.ts#L11)

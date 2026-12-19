@@ -2,7 +2,7 @@
 
 > **deleteRom**(`gameId`): `Promise`\<`void`\>
 
-Defined in: [lib/romStore.ts:97](https://github.com/Vorpalin/emulators-collection/blob/a4aa1c0b786c08e269471537c7828b0be28f40be/web/src/lib/romStore.ts#L97)
+Defined in: [lib/romStore.ts:97](https://github.com/Vorpalin/emulators-collection/blob/31923838f7c56e5b0c4f44ea87a9776f75673e0e/web/src/lib/romStore.ts#L97)
 
 Deletes a ROM from this browser.
 
