@@ -1,16 +1,14 @@
 # Function: AuthProvider()
 
-> **AuthProvider**(`children`): `Element`
+> **AuthProvider**(`__namedParameters`): `Element`
 
-Defined in: [auth/AuthProvider.tsx:39](https://github.com/Vorpalin/emulators-collection/blob/9be33c06d8a08fa7e5a62a2c0fea1fa3dc3ce919/web/src/auth/AuthProvider.tsx#L39)
+Defined in: [auth/AuthProvider.tsx:30](https://github.com/Vorpalin/emulators-collection/blob/949ea1b6f8819fd15bd64b4d2f60a28a3ba36180/web/src/auth/AuthProvider.tsx#L30)
 
-Provides authentication context to its children.
+Provides the Better Auth session to the application.
 
 ## Parameters
 
-### children
-
-The children to render within the authentication context.
+### \_\_namedParameters
 
 #### children
 
@@ -19,5 +17,3 @@ The children to render within the authentication context.
 ## Returns
 
 `Element`
-
-The authentication context provider.

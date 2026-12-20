@@ -1,6 +1,6 @@
 # Interface: IntegerScaleSize
 
-Defined in: [lib/integerScale.ts:1](https://github.com/Vorpalin/emulators-collection/blob/9be33c06d8a08fa7e5a62a2c0fea1fa3dc3ce919/web/src/lib/integerScale.ts#L1)
+Defined in: [lib/integerScale.ts:1](https://github.com/Vorpalin/emulators-collection/blob/949ea1b6f8819fd15bd64b4d2f60a28a3ba36180/web/src/lib/integerScale.ts#L1)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [lib/integerScale.ts:1](https://github.com/Vorpalin/emulators-collec
 
 > **height**: `string`
 
-Defined in: [lib/integerScale.ts:3](https://github.com/Vorpalin/emulators-collection/blob/9be33c06d8a08fa7e5a62a2c0fea1fa3dc3ce919/web/src/lib/integerScale.ts#L3)
+Defined in: [lib/integerScale.ts:3](https://github.com/Vorpalin/emulators-collection/blob/949ea1b6f8819fd15bd64b4d2f60a28a3ba36180/web/src/lib/integerScale.ts#L3)
 
 ***
 
@@ -16,4 +16,4 @@ Defined in: [lib/integerScale.ts:3](https://github.com/Vorpalin/emulators-collec
 
 > **width**: `string`
 
-Defined in: [lib/integerScale.ts:2](https://github.com/Vorpalin/emulators-collection/blob/9be33c06d8a08fa7e5a62a2c0fea1fa3dc3ce919/web/src/lib/integerScale.ts#L2)
+Defined in: [lib/integerScale.ts:2](https://github.com/Vorpalin/emulators-collection/blob/949ea1b6f8819fd15bd64b4d2f60a28a3ba36180/web/src/lib/integerScale.ts#L2)
