@@ -1,6 +1,6 @@
 # Interface: AdvanceFramesCommand
 
-Defined in: [emulator/protocol.ts:29](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L29)
+Defined in: [emulator/protocol.ts:29](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L29)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [emulator/protocol.ts:29](https://github.com/Vorpalin/emulators-coll
 
 > **frames**: `number`
 
-Defined in: [emulator/protocol.ts:32](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L32)
+Defined in: [emulator/protocol.ts:32](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L32)
 
 Bounded batch size; runtimes must reject values outside 1..300.
 
@@ -18,4 +18,4 @@ Bounded batch size; runtimes must reject values outside 1..300.
 
 > **kind**: `"advance_frames"`
 
-Defined in: [emulator/protocol.ts:30](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L30)
+Defined in: [emulator/protocol.ts:30](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L30)

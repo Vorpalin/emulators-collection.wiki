@@ -1,6 +1,6 @@
 # Interface: EventEnvelope
 
-Defined in: [emulator/protocol.ts:74](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L74)
+Defined in: [emulator/protocol.ts:74](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L74)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [emulator/protocol.ts:74](https://github.com/Vorpalin/emulators-coll
 
 > **event**: [`EmulatorEvent`](../type-aliases/EmulatorEvent.md)
 
-Defined in: [emulator/protocol.ts:81](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L81)
+Defined in: [emulator/protocol.ts:81](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L81)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [emulator/protocol.ts:81](https://github.com/Vorpalin/emulators-coll
 
 > **event\_id**: `string`
 
-Defined in: [emulator/protocol.ts:77](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L77)
+Defined in: [emulator/protocol.ts:77](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L77)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [emulator/protocol.ts:77](https://github.com/Vorpalin/emulators-coll
 
 > **message\_type**: `"event"`
 
-Defined in: [emulator/protocol.ts:76](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L76)
+Defined in: [emulator/protocol.ts:76](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L76)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [emulator/protocol.ts:76](https://github.com/Vorpalin/emulators-coll
 
 > **occurred\_at**: `string`
 
-Defined in: [emulator/protocol.ts:80](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L80)
+Defined in: [emulator/protocol.ts:80](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L80)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [emulator/protocol.ts:80](https://github.com/Vorpalin/emulators-coll
 
 > **protocol\_version**: `"1.0"`
 
-Defined in: [emulator/protocol.ts:75](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L75)
+Defined in: [emulator/protocol.ts:75](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L75)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [emulator/protocol.ts:75](https://github.com/Vorpalin/emulators-coll
 
 > **sequence**: `number`
 
-Defined in: [emulator/protocol.ts:79](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L79)
+Defined in: [emulator/protocol.ts:79](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L79)
 
 ***
 
@@ -56,4 +56,4 @@ Defined in: [emulator/protocol.ts:79](https://github.com/Vorpalin/emulators-coll
 
 > **session\_id**: `string`
 
-Defined in: [emulator/protocol.ts:78](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L78)
+Defined in: [emulator/protocol.ts:78](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L78)

@@ -2,7 +2,7 @@
 
 > **default**(`param0`): `Element`
 
-Defined in: [components/AddGameForm.tsx:46](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/components/AddGameForm.tsx#L46)
+Defined in: [components/AddGameForm.tsx:46](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/components/AddGameForm.tsx#L46)
 
 AddGameForm component allows users to add a new game by uploading a ROM file, specifying a title, and selecting a system.
 

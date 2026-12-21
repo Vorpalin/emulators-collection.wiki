@@ -2,7 +2,7 @@
 
 > **localizedMessage**(`key`, `fallback`, `values?`): `string`
 
-Defined in: [lib/errors.ts:34](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/lib/errors.ts#L34)
+Defined in: [lib/errors.ts:34](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/lib/errors.ts#L34)
 
 Returns a message in the current language.
 

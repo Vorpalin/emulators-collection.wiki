@@ -2,7 +2,7 @@
 
 > **useSaveSlots**(`__namedParameters`): `object`
 
-Defined in: [hooks/useSaveSlots.ts:28](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/hooks/useSaveSlots.ts#L28)
+Defined in: [hooks/useSaveSlots.ts:28](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/hooks/useSaveSlots.ts#L28)
 
 Manages a game's local save-state slots and their CRUD/load operations.
 

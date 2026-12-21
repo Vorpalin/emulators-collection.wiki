@@ -1,6 +1,6 @@
 # Interface: BrowserRuntimeBridgeOptions
 
-Defined in: [emulator/browserRuntime.ts:8](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L8)
+Defined in: [emulator/browserRuntime.ts:8](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L8)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [emulator/browserRuntime.ts:8](https://github.com/Vorpalin/emulators
 
 > **actions**: `ReadonlySet`\<`string`\>
 
-Defined in: [emulator/browserRuntime.ts:21](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L21)
+Defined in: [emulator/browserRuntime.ts:21](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L21)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [emulator/browserRuntime.ts:21](https://github.com/Vorpalin/emulator
 
 > **emit**: (`event`) => `void`
 
-Defined in: [emulator/browserRuntime.ts:23](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L23)
+Defined in: [emulator/browserRuntime.ts:23](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L23)
 
 #### Parameters
 
@@ -34,7 +34,7 @@ Defined in: [emulator/browserRuntime.ts:23](https://github.com/Vorpalin/emulator
 
 > **getControlLease**: () => [`ControlLease`](../../protocol/interfaces/ControlLease.md) \| `null`
 
-Defined in: [emulator/browserRuntime.ts:22](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L22)
+Defined in: [emulator/browserRuntime.ts:22](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L22)
 
 #### Returns
 
@@ -46,7 +46,7 @@ Defined in: [emulator/browserRuntime.ts:22](https://github.com/Vorpalin/emulator
 
 > `optional` **initialEventSequence?**: `number`
 
-Defined in: [emulator/browserRuntime.ts:27](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L27)
+Defined in: [emulator/browserRuntime.ts:27](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L27)
 
 Sequence already used by runtime.ready or other bootstrap events.
 
@@ -56,7 +56,7 @@ Sequence already used by runtime.ready or other bootstrap events.
 
 > **onScreenshot**: (`requestId`, `image`) => `void` \| `Promise`\<`void`\>
 
-Defined in: [emulator/browserRuntime.ts:25](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L25)
+Defined in: [emulator/browserRuntime.ts:25](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L25)
 
 Screenshot bytes travel out-of-band; only metadata is sent in the event envelope.
 
@@ -80,7 +80,7 @@ Screenshot bytes travel out-of-band; only metadata is sent in the event envelope
 
 > **session**: `Pick`\<[`EmulatorSession`](../../session/classes/EmulatorSession.md), `"isDestroyed"` \| `"isPaused"` \| `"currentFrameNumber"` \| `"pause"` \| `"resume"` \| `"setActionPressed"` \| `"advanceFrames"` \| `"captureScreenshot"`\>
 
-Defined in: [emulator/browserRuntime.ts:10](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L10)
+Defined in: [emulator/browserRuntime.ts:10](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L10)
 
 ***
 
@@ -88,4 +88,4 @@ Defined in: [emulator/browserRuntime.ts:10](https://github.com/Vorpalin/emulator
 
 > **sessionId**: `string`
 
-Defined in: [emulator/browserRuntime.ts:9](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/browserRuntime.ts#L9)
+Defined in: [emulator/browserRuntime.ts:9](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L9)

@@ -2,7 +2,7 @@
 
 > **loadRom**(`game`): `Promise`\<`Uint8Array`\<`ArrayBufferLike`\>\>
 
-Defined in: [hooks/useGames.ts:95](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/hooks/useGames.ts#L95)
+Defined in: [hooks/useGames.ts:90](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/hooks/useGames.ts#L90)
 
 ## Parameters
 

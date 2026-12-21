@@ -2,7 +2,7 @@
 
 > **useProfile**(): `object`
 
-Defined in: [hooks/useProfile.ts:9](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/hooks/useProfile.ts#L9)
+Defined in: [hooks/useProfile.ts:8](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/hooks/useProfile.ts#L8)
 
 Loads the authenticated user's profile from the Cloudflare account API.
 

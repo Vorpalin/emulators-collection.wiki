@@ -1,6 +1,6 @@
 # Interface: InputCommand
 
-Defined in: [emulator/protocol.ts:23](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L23)
+Defined in: [emulator/protocol.ts:23](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L23)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [emulator/protocol.ts:23](https://github.com/Vorpalin/emulators-coll
 
 > **action\_id**: `string`
 
-Defined in: [emulator/protocol.ts:25](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L25)
+Defined in: [emulator/protocol.ts:25](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L25)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [emulator/protocol.ts:25](https://github.com/Vorpalin/emulators-coll
 
 > **kind**: `"input"`
 
-Defined in: [emulator/protocol.ts:24](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L24)
+Defined in: [emulator/protocol.ts:24](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L24)
 
 ***
 
@@ -24,4 +24,4 @@ Defined in: [emulator/protocol.ts:24](https://github.com/Vorpalin/emulators-coll
 
 > **pressed**: `boolean`
 
-Defined in: [emulator/protocol.ts:26](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L26)
+Defined in: [emulator/protocol.ts:26](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L26)

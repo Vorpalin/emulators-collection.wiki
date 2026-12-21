@@ -1,6 +1,6 @@
 # Interface: RequestScreenshotCommand
 
-Defined in: [emulator/protocol.ts:40](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L40)
+Defined in: [emulator/protocol.ts:40](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L40)
 
 ## Properties
 
@@ -8,4 +8,4 @@ Defined in: [emulator/protocol.ts:40](https://github.com/Vorpalin/emulators-coll
 
 > **kind**: `"request_screenshot"`
 
-Defined in: [emulator/protocol.ts:41](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L41)
+Defined in: [emulator/protocol.ts:41](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L41)

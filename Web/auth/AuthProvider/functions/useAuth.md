@@ -2,9 +2,9 @@
 
 > **useAuth**(): `AuthState`
 
-Defined in: [auth/AuthProvider.tsx:72](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/auth/AuthProvider.tsx#L72)
+Defined in: [auth/AuthProvider.tsx:62](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/auth/AuthProvider.tsx#L62)
 
-Hook to access the current Better Auth user and sign-out action.
+Hook to access the optional Better Auth user and sign-out action.
 
 ## Returns
 

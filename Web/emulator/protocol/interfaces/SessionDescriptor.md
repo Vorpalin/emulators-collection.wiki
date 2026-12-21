@@ -1,6 +1,6 @@
 # Interface: SessionDescriptor
 
-Defined in: [emulator/protocol.ts:84](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L84)
+Defined in: [emulator/protocol.ts:84](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L84)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [emulator/protocol.ts:84](https://github.com/Vorpalin/emulators-coll
 
 > **created\_at**: `string`
 
-Defined in: [emulator/protocol.ts:91](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L91)
+Defined in: [emulator/protocol.ts:91](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L91)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [emulator/protocol.ts:91](https://github.com/Vorpalin/emulators-coll
 
 > **frame\_rate**: `number`
 
-Defined in: [emulator/protocol.ts:90](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L90)
+Defined in: [emulator/protocol.ts:90](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L90)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [emulator/protocol.ts:90](https://github.com/Vorpalin/emulators-coll
 
 > **protocol\_version**: `"1.0"`
 
-Defined in: [emulator/protocol.ts:85](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L85)
+Defined in: [emulator/protocol.ts:85](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L85)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [emulator/protocol.ts:85](https://github.com/Vorpalin/emulators-coll
 
 > **runtime**: [`RuntimeKind`](../type-aliases/RuntimeKind.md)
 
-Defined in: [emulator/protocol.ts:87](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L87)
+Defined in: [emulator/protocol.ts:87](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L87)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [emulator/protocol.ts:87](https://github.com/Vorpalin/emulators-coll
 
 > **session\_id**: `string`
 
-Defined in: [emulator/protocol.ts:86](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L86)
+Defined in: [emulator/protocol.ts:86](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L86)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [emulator/protocol.ts:86](https://github.com/Vorpalin/emulators-coll
 
 > **status**: [`SessionStatus`](../type-aliases/SessionStatus.md)
 
-Defined in: [emulator/protocol.ts:88](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L88)
+Defined in: [emulator/protocol.ts:88](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L88)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [emulator/protocol.ts:88](https://github.com/Vorpalin/emulators-coll
 
 > **system\_id**: `string`
 
-Defined in: [emulator/protocol.ts:89](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L89)
+Defined in: [emulator/protocol.ts:89](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L89)
 
 ***
 
@@ -64,4 +64,4 @@ Defined in: [emulator/protocol.ts:89](https://github.com/Vorpalin/emulators-coll
 
 > **updated\_at**: `string`
 
-Defined in: [emulator/protocol.ts:92](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/emulator/protocol.ts#L92)
+Defined in: [emulator/protocol.ts:92](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/protocol.ts#L92)

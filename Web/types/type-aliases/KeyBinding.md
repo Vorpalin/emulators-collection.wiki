@@ -2,4 +2,4 @@
 
 > **KeyBinding** = `string` \| `string`[]
 
-Defined in: [types.ts:12](https://github.com/Vorpalin/emulators-collection/blob/03cbf9288f024c25240671373bffea1565b9228f/web/src/types.ts#L12)
+Defined in: [types.ts:12](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/types.ts#L12)

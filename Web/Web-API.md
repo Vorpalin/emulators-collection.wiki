@@ -46,6 +46,7 @@
 - [lib/gameStore](lib/gameStore/Web-API.md)
 - [lib/integerScale](lib/integerScale/Web-API.md)
 - [lib/oauth](lib/oauth/Web-API.md)
+- [lib/pwaRoutes](lib/pwaRoutes/Web-API.md)
 - [lib/redirect](lib/redirect/Web-API.md)
 - [lib/restoreSaveState](lib/restoreSaveState/Web-API.md)
 - [lib/romStore](lib/romStore/Web-API.md)
