@@ -1,4 +1,4 @@
-# components/LanguageSwitcher
+# components/LanguageSelector
 
 ## Functions
 
