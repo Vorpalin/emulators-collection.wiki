@@ -2,7 +2,7 @@
 
 > **useIntegerScaleCanvas**(`canvas`, `enabled`): `void`
 
-Defined in: [hooks/useIntegerScaleCanvas.ts:7](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/hooks/useIntegerScaleCanvas.ts#L7)
+Defined in: [hooks/useIntegerScaleCanvas.ts:7](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/hooks/useIntegerScaleCanvas.ts#L7)
 
 Keep the emulator canvas at an integer pixel scale when the screen allows it.
 

@@ -2,7 +2,7 @@
 
 > **default**(`__namedParameters`): `Element` \| `null`
 
-Defined in: [components/DisplayPanel.tsx:17](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/components/DisplayPanel.tsx#L17)
+Defined in: [components/DisplayPanel.tsx:17](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/components/DisplayPanel.tsx#L17)
 
 Display preferences for the currently loaded emulator system.
 

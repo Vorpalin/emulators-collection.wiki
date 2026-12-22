@@ -2,7 +2,7 @@
 
 > **useDisplaySettings**(`system`): `object`
 
-Defined in: [hooks/useDisplaySettings.ts:27](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/hooks/useDisplaySettings.ts#L27)
+Defined in: [hooks/useDisplaySettings.ts:27](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/hooks/useDisplaySettings.ts#L27)
 
 Keeps per-system display preferences in local storage.
 

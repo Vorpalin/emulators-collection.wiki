@@ -1,6 +1,6 @@
 # Interface: PublicOAuthClient
 
-Defined in: [lib/oauth.ts:28](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/lib/oauth.ts#L28)
+Defined in: [lib/oauth.ts:28](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/lib/oauth.ts#L28)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [lib/oauth.ts:28](https://github.com/Vorpalin/emulators-collection/b
 
 > `optional` **client\_name?**: `string`
 
-Defined in: [lib/oauth.ts:29](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/lib/oauth.ts#L29)
+Defined in: [lib/oauth.ts:29](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/lib/oauth.ts#L29)
 
 ***
 
@@ -16,4 +16,4 @@ Defined in: [lib/oauth.ts:29](https://github.com/Vorpalin/emulators-collection/b
 
 > `optional` **client\_uri?**: `string`
 
-Defined in: [lib/oauth.ts:30](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/lib/oauth.ts#L30)
+Defined in: [lib/oauth.ts:30](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/lib/oauth.ts#L30)

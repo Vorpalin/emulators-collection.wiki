@@ -2,7 +2,7 @@
 
 > **transitionPressedActions**(`current`, `actionId`, `pressed`): `Set`\<`string`\> \| `null`
 
-Defined in: [emulator/touchInput.ts:6](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/touchInput.ts#L6)
+Defined in: [emulator/touchInput.ts:6](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/emulator/touchInput.ts#L6)
 
 Apply one touch-control transition without mutating the current set.
 Returns null for duplicate press/release events so callers can avoid

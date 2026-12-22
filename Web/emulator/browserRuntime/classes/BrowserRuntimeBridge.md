@@ -1,6 +1,6 @@
 # Class: BrowserRuntimeBridge
 
-Defined in: [emulator/browserRuntime.ts:36](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L36)
+Defined in: [emulator/browserRuntime.ts:36](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/emulator/browserRuntime.ts#L36)
 
 Executes protocol v1 commands against the already-running browser EmulatorSession.
 
@@ -13,7 +13,7 @@ accepts commands while the caller supplies a current, unexpired agent lease.
 
 > **new BrowserRuntimeBridge**(`options`): `BrowserRuntimeBridge`
 
-Defined in: [emulator/browserRuntime.ts:44](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L44)
+Defined in: [emulator/browserRuntime.ts:44](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/emulator/browserRuntime.ts#L44)
 
 #### Parameters
 
@@ -31,7 +31,7 @@ Defined in: [emulator/browserRuntime.ts:44](https://github.com/Vorpalin/emulator
 
 > **handleCommand**(`envelope`): `Promise`\<readonly [`EventEnvelope`](../../protocol/interfaces/EventEnvelope.md)[]\>
 
-Defined in: [emulator/browserRuntime.ts:49](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L49)
+Defined in: [emulator/browserRuntime.ts:49](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/emulator/browserRuntime.ts#L49)
 
 #### Parameters
 
@@ -49,7 +49,7 @@ Defined in: [emulator/browserRuntime.ts:49](https://github.com/Vorpalin/emulator
 
 > **revokeControl**(): `void`
 
-Defined in: [emulator/browserRuntime.ts:59](https://github.com/Vorpalin/emulators-collection/blob/7b28141603ceb176761dea1a6388c16167f3742c/web/src/emulator/browserRuntime.ts#L59)
+Defined in: [emulator/browserRuntime.ts:59](https://github.com/Vorpalin/emulators-collection/blob/2c221249183c7cbe3cb4d5b13e57b267efe6c988/web/src/emulator/browserRuntime.ts#L59)
 
 Releases every action pressed by the agent. Call when a lease is revoked or expires.
 
