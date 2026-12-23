@@ -1,6 +1,6 @@
 # Interface: SetPausedCommand
 
-Defined in: [emulator/protocol.ts:35](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/emulator/protocol.ts#L35)
+Defined in: [emulator/protocol.ts:35](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/emulator/protocol.ts#L35)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [emulator/protocol.ts:35](https://github.com/Vorpalin/emulators-coll
 
 > **kind**: `"set_paused"`
 
-Defined in: [emulator/protocol.ts:36](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/emulator/protocol.ts#L36)
+Defined in: [emulator/protocol.ts:36](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/emulator/protocol.ts#L36)
 
 ***
 
@@ -16,4 +16,4 @@ Defined in: [emulator/protocol.ts:36](https://github.com/Vorpalin/emulators-coll
 
 > **paused**: `boolean`
 
-Defined in: [emulator/protocol.ts:37](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/emulator/protocol.ts#L37)
+Defined in: [emulator/protocol.ts:37](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/emulator/protocol.ts#L37)

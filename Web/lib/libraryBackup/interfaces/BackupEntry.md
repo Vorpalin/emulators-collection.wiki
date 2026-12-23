@@ -1,6 +1,6 @@
 # Interface: BackupEntry
 
-Defined in: [lib/libraryBackup.ts:13](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/lib/libraryBackup.ts#L13)
+Defined in: [lib/libraryBackup.ts:13](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/lib/libraryBackup.ts#L13)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [lib/libraryBackup.ts:13](https://github.com/Vorpalin/emulators-coll
 
 > **battery**: `Uint8Array`\<`ArrayBufferLike`\> \| `null`
 
-Defined in: [lib/libraryBackup.ts:16](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/lib/libraryBackup.ts#L16)
+Defined in: [lib/libraryBackup.ts:16](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/lib/libraryBackup.ts#L16)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [lib/libraryBackup.ts:16](https://github.com/Vorpalin/emulators-coll
 
 > **game**: [`Game`](../../../types/interfaces/Game.md)
 
-Defined in: [lib/libraryBackup.ts:14](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/lib/libraryBackup.ts#L14)
+Defined in: [lib/libraryBackup.ts:14](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/lib/libraryBackup.ts#L14)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [lib/libraryBackup.ts:14](https://github.com/Vorpalin/emulators-coll
 
 > **rom**: `Blob`
 
-Defined in: [lib/libraryBackup.ts:15](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/lib/libraryBackup.ts#L15)
+Defined in: [lib/libraryBackup.ts:15](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/lib/libraryBackup.ts#L15)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [lib/libraryBackup.ts:15](https://github.com/Vorpalin/emulators-coll
 
 > **saveStates**: [`SaveStatePayload`](../../saveStateValidation/interfaces/SaveStatePayload.md)[]
 
-Defined in: [lib/libraryBackup.ts:17](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/lib/libraryBackup.ts#L17)
+Defined in: [lib/libraryBackup.ts:17](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/lib/libraryBackup.ts#L17)
