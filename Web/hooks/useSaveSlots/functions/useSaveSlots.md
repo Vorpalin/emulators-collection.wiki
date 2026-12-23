@@ -2,7 +2,7 @@
 
 > **useSaveSlots**(`__namedParameters`): `object`
 
-Defined in: [hooks/useSaveSlots.ts:28](https://github.com/Vorpalin/emulators-collection/blob/80795090903dcf1bdcc6ff3110d0ac4979455b44/web/src/hooks/useSaveSlots.ts#L28)
+Defined in: [hooks/useSaveSlots.ts:29](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/hooks/useSaveSlots.ts#L29)
 
 Manages a game's local save-state slots and their CRUD/load operations.
 
@@ -46,7 +46,7 @@ Manages a game's local save-state slots and their CRUD/load operations.
 
 ### saveDialog
 
-> **saveDialog**: `"delete"` \| `"create"` \| `null`
+> **saveDialog**: `"delete"` \| `"manage"` \| `"create"` \| `null`
 
 ### saveSlots
 
@@ -70,7 +70,7 @@ Manages a game's local save-state slots and their CRUD/load operations.
 
 ### setSaveDialog
 
-> **setSaveDialog**: `Dispatch`\<`SetStateAction`\<`"delete"` \| `"create"` \| `null`\>\>
+> **setSaveDialog**: `Dispatch`\<`SetStateAction`\<`"delete"` \| `"manage"` \| `"create"` \| `null`\>\>
 
 ### setSelectedSaveSlot
 

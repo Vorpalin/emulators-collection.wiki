@@ -2,12 +2,12 @@
 
 > **default**(): `Element`
 
-Defined in: [pages/PlayerPage.tsx:55](https://github.com/Vorpalin/emulators-collection/blob/80795090903dcf1bdcc6ff3110d0ac4979455b44/web/src/pages/PlayerPage.tsx#L55)
+Defined in: [pages/PlayerPage.tsx:39](https://github.com/Vorpalin/emulators-collection/blob/d2c89b09aedc0366854a70f9bf8d7f14f5adfa52/web/src/pages/PlayerPage.tsx#L39)
 
-PlayerPage component is responsible for rendering the game player interface. It manages the state of the game, including loading the ROM, handling user input, and controlling the emulator session. The component provides controls for pausing, muting, saving/loading states, and adjusting volume.
+Game player page. It only wires the player hooks to the player components.
 
 ## Returns
 
 `Element`
 
-A React component that renders the player page for playing games in the emulator.
+The player page.
