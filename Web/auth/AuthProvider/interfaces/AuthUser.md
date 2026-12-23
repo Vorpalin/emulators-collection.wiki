@@ -1,6 +1,6 @@
 # Interface: AuthUser
 
-Defined in: [auth/AuthProvider.tsx:5](https://github.com/Vorpalin/emulators-collection/blob/a79a5ef8d51f003f71b959b552aa9f68a8b8b2d5/web/src/auth/AuthProvider.tsx#L5)
+Defined in: [auth/AuthProvider.tsx:5](https://github.com/Vorpalin/emulators-collection/blob/80795090903dcf1bdcc6ff3110d0ac4979455b44/web/src/auth/AuthProvider.tsx#L5)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [auth/AuthProvider.tsx:5](https://github.com/Vorpalin/emulators-coll
 
 > **email**: `string`
 
-Defined in: [auth/AuthProvider.tsx:7](https://github.com/Vorpalin/emulators-collection/blob/a79a5ef8d51f003f71b959b552aa9f68a8b8b2d5/web/src/auth/AuthProvider.tsx#L7)
+Defined in: [auth/AuthProvider.tsx:7](https://github.com/Vorpalin/emulators-collection/blob/80795090903dcf1bdcc6ff3110d0ac4979455b44/web/src/auth/AuthProvider.tsx#L7)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [auth/AuthProvider.tsx:7](https://github.com/Vorpalin/emulators-coll
 
 > **id**: `string`
 
-Defined in: [auth/AuthProvider.tsx:6](https://github.com/Vorpalin/emulators-collection/blob/a79a5ef8d51f003f71b959b552aa9f68a8b8b2d5/web/src/auth/AuthProvider.tsx#L6)
+Defined in: [auth/AuthProvider.tsx:6](https://github.com/Vorpalin/emulators-collection/blob/80795090903dcf1bdcc6ff3110d0ac4979455b44/web/src/auth/AuthProvider.tsx#L6)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [auth/AuthProvider.tsx:6](https://github.com/Vorpalin/emulators-coll
 
 > `optional` **image?**: `string` \| `null`
 
-Defined in: [auth/AuthProvider.tsx:9](https://github.com/Vorpalin/emulators-collection/blob/a79a5ef8d51f003f71b959b552aa9f68a8b8b2d5/web/src/auth/AuthProvider.tsx#L9)
+Defined in: [auth/AuthProvider.tsx:9](https://github.com/Vorpalin/emulators-collection/blob/80795090903dcf1bdcc6ff3110d0ac4979455b44/web/src/auth/AuthProvider.tsx#L9)
 
 ***
 
@@ -32,4 +32,4 @@ Defined in: [auth/AuthProvider.tsx:9](https://github.com/Vorpalin/emulators-coll
 
 > `optional` **name?**: `string` \| `null`
 
-Defined in: [auth/AuthProvider.tsx:8](https://github.com/Vorpalin/emulators-collection/blob/a79a5ef8d51f003f71b959b552aa9f68a8b8b2d5/web/src/auth/AuthProvider.tsx#L8)
+Defined in: [auth/AuthProvider.tsx:8](https://github.com/Vorpalin/emulators-collection/blob/80795090903dcf1bdcc6ff3110d0ac4979455b44/web/src/auth/AuthProvider.tsx#L8)
