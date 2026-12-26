@@ -2,7 +2,7 @@
 
 > **useStateFiles**(`__namedParameters`): `object`
 
-Defined in: [hooks/player/useStateFiles.ts:17](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/player/useStateFiles.ts#L17)
+Defined in: [hooks/player/useStateFiles.ts:17](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/hooks/player/useStateFiles.ts#L17)
 
 Downloads and loads save states as files.
 

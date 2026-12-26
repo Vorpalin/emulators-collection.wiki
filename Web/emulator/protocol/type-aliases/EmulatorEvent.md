@@ -2,4 +2,4 @@
 
 > **EmulatorEvent** = \{ `kind`: `"runtime.ready"`; `runtime`: [`RuntimeKind`](RuntimeKind.md); \} \| \{ `kind`: `"session.status"`; `status`: [`SessionStatus`](SessionStatus.md); \} \| \{ `command_id`: `string`; `kind`: `"command.accepted"`; \} \| \{ `code`: `string`; `command_id`: `string`; `kind`: `"command.rejected"`; `message`: `string`; \} \| \{ `action_id`: `string`; `kind`: `"input.applied"`; `pressed`: `boolean`; \} \| \{ `frame_number`: `number`; `frames`: `number`; `kind`: `"frames.advanced"`; \} \| \{ `content_type`: `"image/png"` \| `"image/jpeg"` \| `"image/webp"`; `frame_number`: `number`; `kind`: `"screenshot.ready"`; `request_id`: `string`; \} \| \{ `code`: `string`; `kind`: `"runtime.error"`; `message`: `string`; `retryable`: `boolean`; \} \| \{ `kind`: `"session.closed"`; `reason`: `string`; \}
 
-Defined in: [emulator/protocol.ts:58](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/emulator/protocol.ts#L58)
+Defined in: [emulator/protocol.ts:58](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/emulator/protocol.ts#L58)

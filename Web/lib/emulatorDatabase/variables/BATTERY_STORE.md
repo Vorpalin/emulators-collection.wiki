@@ -2,4 +2,4 @@
 
 > `const` **BATTERY\_STORE**: `"battery"` = `'battery'`
 
-Defined in: [lib/emulatorDatabase.ts:10](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/lib/emulatorDatabase.ts#L10)
+Defined in: [lib/emulatorDatabase.ts:10](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/lib/emulatorDatabase.ts#L10)

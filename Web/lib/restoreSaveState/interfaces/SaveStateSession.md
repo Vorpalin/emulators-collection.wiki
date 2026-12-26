@@ -1,6 +1,6 @@
 # Interface: SaveStateSession
 
-Defined in: [lib/restoreSaveState.ts:2](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/lib/restoreSaveState.ts#L2)
+Defined in: [lib/restoreSaveState.ts:2](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/lib/restoreSaveState.ts#L2)
 
 Minimal session contract needed to restore a serialized save state.
 
@@ -10,7 +10,7 @@ Minimal session contract needed to restore a serialized save state.
 
 > `readonly` **isPaused**: `boolean`
 
-Defined in: [lib/restoreSaveState.ts:3](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/lib/restoreSaveState.ts#L3)
+Defined in: [lib/restoreSaveState.ts:3](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/lib/restoreSaveState.ts#L3)
 
 ## Methods
 
@@ -18,7 +18,7 @@ Defined in: [lib/restoreSaveState.ts:3](https://github.com/Vorpalin/emulators-co
 
 > **loadState**(`data`): `boolean`
 
-Defined in: [lib/restoreSaveState.ts:6](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/lib/restoreSaveState.ts#L6)
+Defined in: [lib/restoreSaveState.ts:6](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/lib/restoreSaveState.ts#L6)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: [lib/restoreSaveState.ts:6](https://github.com/Vorpalin/emulators-co
 
 > **pause**(): `void`
 
-Defined in: [lib/restoreSaveState.ts:4](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/lib/restoreSaveState.ts#L4)
+Defined in: [lib/restoreSaveState.ts:4](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/lib/restoreSaveState.ts#L4)
 
 #### Returns
 
@@ -48,7 +48,7 @@ Defined in: [lib/restoreSaveState.ts:4](https://github.com/Vorpalin/emulators-co
 
 > **resume**(): `void`
 
-Defined in: [lib/restoreSaveState.ts:5](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/lib/restoreSaveState.ts#L5)
+Defined in: [lib/restoreSaveState.ts:5](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/lib/restoreSaveState.ts#L5)
 
 #### Returns
 

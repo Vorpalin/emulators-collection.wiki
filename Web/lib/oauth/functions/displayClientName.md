@@ -2,7 +2,7 @@
 
 > **displayClientName**(`client`): `string` \| `undefined`
 
-Defined in: [lib/oauth.ts:34](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/lib/oauth.ts#L34)
+Defined in: [lib/oauth.ts:34](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/lib/oauth.ts#L34)
 
 Client-declared metadata is untrusted text: trim and bound it before showing it.
 

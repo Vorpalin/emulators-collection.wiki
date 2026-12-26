@@ -2,7 +2,7 @@
 
 > **default**(`__namedParameters`): `Element`
 
-Defined in: [components/player/RuntimeBanners.tsx:4](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/components/player/RuntimeBanners.tsx#L4)
+Defined in: [components/player/RuntimeBanners.tsx:4](https://github.com/Vorpalin/emulators-collection/blob/457529e28c8b2d52cdafeabe588c551270761041/web/src/components/player/RuntimeBanners.tsx#L4)
 
 ## Parameters
 
