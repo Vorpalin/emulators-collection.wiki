@@ -1,6 +1,6 @@
 # Interface: DisplaySettings
 
-Defined in: [hooks/useDisplaySettings.ts:4](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L4)
+Defined in: [hooks/useDisplaySettings.ts:4](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L4)
 
 ## Properties
 
@@ -8,7 +8,7 @@ Defined in: [hooks/useDisplaySettings.ts:4](https://github.com/Vorpalin/emulator
 
 > **blur**: `boolean`
 
-Defined in: [hooks/useDisplaySettings.ts:7](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L7)
+Defined in: [hooks/useDisplaySettings.ts:7](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L7)
 
 ***
 
@@ -16,7 +16,7 @@ Defined in: [hooks/useDisplaySettings.ts:7](https://github.com/Vorpalin/emulator
 
 > **curvature**: `boolean`
 
-Defined in: [hooks/useDisplaySettings.ts:6](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L6)
+Defined in: [hooks/useDisplaySettings.ts:6](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L6)
 
 ***
 
@@ -24,7 +24,7 @@ Defined in: [hooks/useDisplaySettings.ts:6](https://github.com/Vorpalin/emulator
 
 > **deviceFrame**: `string`
 
-Defined in: [hooks/useDisplaySettings.ts:11](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L11)
+Defined in: [hooks/useDisplaySettings.ts:11](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L11)
 
 ***
 
@@ -32,7 +32,7 @@ Defined in: [hooks/useDisplaySettings.ts:11](https://github.com/Vorpalin/emulato
 
 > **glow**: `boolean`
 
-Defined in: [hooks/useDisplaySettings.ts:12](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L12)
+Defined in: [hooks/useDisplaySettings.ts:12](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L12)
 
 ***
 
@@ -40,7 +40,7 @@ Defined in: [hooks/useDisplaySettings.ts:12](https://github.com/Vorpalin/emulato
 
 > **integerScale**: `boolean`
 
-Defined in: [hooks/useDisplaySettings.ts:8](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L8)
+Defined in: [hooks/useDisplaySettings.ts:8](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L8)
 
 ***
 
@@ -48,7 +48,7 @@ Defined in: [hooks/useDisplaySettings.ts:8](https://github.com/Vorpalin/emulator
 
 > **palette**: `string`
 
-Defined in: [hooks/useDisplaySettings.ts:10](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L10)
+Defined in: [hooks/useDisplaySettings.ts:10](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L10)
 
 ***
 
@@ -56,7 +56,7 @@ Defined in: [hooks/useDisplaySettings.ts:10](https://github.com/Vorpalin/emulato
 
 > **ratio**: `string`
 
-Defined in: [hooks/useDisplaySettings.ts:9](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L9)
+Defined in: [hooks/useDisplaySettings.ts:9](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L9)
 
 ***
 
@@ -64,4 +64,4 @@ Defined in: [hooks/useDisplaySettings.ts:9](https://github.com/Vorpalin/emulator
 
 > **scanlines**: `boolean`
 
-Defined in: [hooks/useDisplaySettings.ts:5](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/hooks/useDisplaySettings.ts#L5)
+Defined in: [hooks/useDisplaySettings.ts:5](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/hooks/useDisplaySettings.ts#L5)

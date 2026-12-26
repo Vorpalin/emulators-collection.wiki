@@ -2,7 +2,7 @@
 
 > `const` **PROTOCOL\_VERSION**: `"1.0"`
 
-Defined in: [emulator/protocol.ts:8](https://github.com/Vorpalin/emulators-collection/blob/9ab339e9358783422f5e2a20639025ad19e181b6/web/src/emulator/protocol.ts#L8)
+Defined in: [emulator/protocol.ts:8](https://github.com/Vorpalin/emulators-collection/blob/684cfc6e2a11cd596d1f2af15dd98ef322ecc005/web/src/emulator/protocol.ts#L8)
 
 Runtime-neutral PortalByte emulator control protocol.
 
